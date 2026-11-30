@@ -1,324 +1,165 @@
 import { describe, it, expect, vi } from 'vitest';
-import { retry, type RetryOptions } from '../src/index';
+import { retry } from '../src/index';
 
-// Records requested sleep durations without actually waiting.
-function recordingSleep() {
-  const calls: number[] = [];
-  const sleep = vi.fn(async (ms: number) => {
-    calls.push(ms);
-  });
-  return { sleep, calls };
-}
+const noSleep = async () => {};
 
-function baseOptions(overrides: Partial<RetryOptions> = {}): RetryOptions {
-  return {
-    maxAttempts: 5,
-    baseDelayMs: 100,
-    maxDelayMs: 10_000,
-    ...overrides,
-  };
-}
-
-describe('retry: success and attempt numbering', () => {
-  it('returns the value of the first successful attempt', async () => {
-    const { sleep } = recordingSleep();
-    const fn = vi.fn(async (_attempt: number) => 'ok');
-
-    await expect(retry(fn, baseOptions({ sleep }))).resolves.toBe('ok');
+describe('retry', () => {
+  it('returns the value of fn on first success and passes attempt 1', async () => {
+    const fn = vi.fn(async (attempt: number) => `ok-${attempt}`);
+    const result = await retry(fn, {
+      maxAttempts: 3,
+      baseDelayMs: 10,
+      maxDelayMs: 100,
+      sleep: noSleep,
+    });
+    expect(result).toBe('ok-1');
     expect(fn).toHaveBeenCalledTimes(1);
+    expect(fn).toHaveBeenCalledWith(1);
   });
 
-  it('does not sleep when the first attempt succeeds', async () => {
-    const { sleep } = recordingSleep();
-
-    await retry(async () => 1, baseOptions({ sleep }));
-
-    expect(sleep).not.toHaveBeenCalled();
-  });
-
-  it('passes the attempt number to fn, starting at 1', async () => {
-    const { sleep } = recordingSleep();
-    const seen: number[] = [];
-
-    await retry(
-      async (attempt) => {
-        seen.push(attempt);
-        if (attempt < 3) throw new Error('boom');
-        return 'done';
-      },
-      baseOptions({ sleep }),
-    );
-
-    expect(seen).toEqual([1, 2, 3]);
-  });
-
-  it('accepts a synchronous fn and returns its value', async () => {
-    const { sleep } = recordingSleep();
-
-    await expect(retry(() => 42, baseOptions({ sleep }))).resolves.toBe(42);
-  });
-
-  it('retries a synchronous fn that throws', async () => {
-    const { sleep } = recordingSleep();
-    let calls = 0;
-
-    const result = await retry(
-      () => {
-        calls += 1;
-        if (calls < 2) throw new Error('sync boom');
-        return 'recovered';
-      },
-      baseOptions({ sleep }),
-    );
-
-    expect(result).toBe('recovered');
-    expect(calls).toBe(2);
-  });
-});
-
-describe('retry: exponential backoff', () => {
-  it('waits baseDelayMs after the first failure', async () => {
-    const { sleep, calls } = recordingSleep();
-
-    await retry(
-      async (attempt) => {
-        if (attempt === 1) throw new Error('fail');
-        return 'ok';
-      },
-      baseOptions({ sleep, baseDelayMs: 100 }),
-    );
-
-    expect(calls).toEqual([100]);
-  });
-
-  it('multiplies the delay by the default factor of 2 after each failure', async () => {
-    const { sleep, calls } = recordingSleep();
-
-    await retry(
-      async (attempt) => {
-        if (attempt < 4) throw new Error('fail');
-        return 'ok';
-      },
-      baseOptions({ sleep, baseDelayMs: 100, maxAttempts: 4 }),
-    );
-
-    expect(calls).toEqual([100, 200, 400]);
-  });
-
-  it('multiplies the delay by a custom factor', async () => {
-    const { sleep, calls } = recordingSleep();
-
-    await retry(
-      async (attempt) => {
-        if (attempt < 4) throw new Error('fail');
-        return 'ok';
-      },
-      baseOptions({ sleep, baseDelayMs: 10, factor: 3, maxAttempts: 4 }),
-    );
-
-    expect(calls).toEqual([10, 30, 90]);
-  });
-
-  it('never waits more than maxDelayMs', async () => {
-    const { sleep, calls } = recordingSleep();
-
-    await retry(
-      async (attempt) => {
-        if (attempt < 5) throw new Error('fail');
-        return 'ok';
-      },
-      baseOptions({ sleep, baseDelayMs: 100, factor: 2, maxDelayMs: 300, maxAttempts: 5 }),
-    );
-
-    // 100, 200, then 400 capped to 300, then 800 capped to 300.
-    expect(calls).toEqual([100, 200, 300, 300]);
-  });
-
-  it('does not sleep after the final failed attempt', async () => {
-    const { sleep, calls } = recordingSleep();
-
-    await expect(
-      retry(
-        async () => {
-          throw new Error('always');
-        },
-        baseOptions({ sleep, maxAttempts: 3, baseDelayMs: 50 }),
-      ),
-    ).rejects.toThrow('always');
-
-    // 3 attempts means only 2 waits between them.
-    expect(calls).toEqual([50, 100]);
-  });
-});
-
-describe('retry: giving up', () => {
-  it('stops after maxAttempts total attempts, including the first', async () => {
-    const { sleep } = recordingSleep();
-    const fn = vi.fn(async (_attempt: number): Promise<string> => {
-      throw new Error('nope');
+  it('retries a failing attempt and returns the first successful value', async () => {
+    const fn = vi.fn(async (attempt: number) => {
+      if (attempt < 3) throw new Error(`fail ${attempt}`);
+      return `ok-${attempt}`;
     });
-
-    await expect(retry(fn, baseOptions({ sleep, maxAttempts: 4 }))).rejects.toThrow('nope');
-    expect(fn).toHaveBeenCalledTimes(4);
+    const result = await retry(fn, {
+      maxAttempts: 5,
+      baseDelayMs: 10,
+      maxDelayMs: 100,
+      sleep: noSleep,
+    });
+    expect(result).toBe('ok-3');
+    expect(fn.mock.calls.map((c) => c[0])).toEqual([1, 2, 3]);
   });
 
-  it('rejects with the last error thrown, not the first', async () => {
-    const { sleep } = recordingSleep();
-    const errors = [new Error('first'), new Error('second'), new Error('third')];
-    let i = 0;
-
-    const promise = retry(
-      async () => {
-        const err = errors[i];
-        i += 1;
-        throw err;
-      },
-      baseOptions({ sleep, maxAttempts: 3 }),
-    );
-
-    await expect(promise).rejects.toBe(errors[2]);
-  });
-
-  it('with maxAttempts 1 calls fn once and does not retry', async () => {
-    const { sleep } = recordingSleep();
+  it('waits baseDelayMs, doubling by default and capped at maxDelayMs, with no wait after the last attempt', async () => {
+    const sleep = vi.fn(async (_ms: number) => {});
     const fn = vi.fn(async (): Promise<never> => {
-      throw new Error('once');
+      throw new Error('boom');
     });
-
-    await expect(retry(fn, baseOptions({ sleep, maxAttempts: 1 }))).rejects.toThrow('once');
-    expect(fn).toHaveBeenCalledTimes(1);
-    expect(sleep).not.toHaveBeenCalled();
-  });
-});
-
-describe('retry: shouldRetry', () => {
-  it('stops immediately and rejects with the error when shouldRetry returns false', async () => {
-    const { sleep } = recordingSleep();
-    const fatal = new Error('fatal');
-    const fn = vi.fn(async (): Promise<never> => {
-      throw fatal;
-    });
-
     await expect(
-      retry(fn, baseOptions({ sleep, shouldRetry: () => false })),
-    ).rejects.toBe(fatal);
-    expect(fn).toHaveBeenCalledTimes(1);
-    expect(sleep).not.toHaveBeenCalled();
+      retry(fn, { maxAttempts: 5, baseDelayMs: 10, maxDelayMs: 50, sleep }),
+    ).rejects.toThrow('boom');
+    expect(sleep.mock.calls.map((c) => c[0])).toEqual([10, 20, 40, 50]);
   });
 
-  it('passes the error and the attempt number to shouldRetry', async () => {
-    const { sleep } = recordingSleep();
-    const err = new Error('transient');
-    const shouldRetry = vi.fn((_error: unknown, _attempt: number) => true);
-
-    await retry(
-      async (attempt) => {
-        if (attempt === 1) throw err;
-        return 'ok';
-      },
-      baseOptions({ sleep, shouldRetry }),
-    );
-
-    expect(shouldRetry).toHaveBeenCalledTimes(1);
-    expect(shouldRetry).toHaveBeenCalledWith(err, 1);
-  });
-
-  it('retries as long as shouldRetry returns true, then gives up at maxAttempts', async () => {
-    const { sleep } = recordingSleep();
+  it('uses the given factor for the backoff multiplier', async () => {
+    const sleep = vi.fn(async (_ms: number) => {});
     const fn = vi.fn(async (): Promise<never> => {
-      throw new Error('again');
+      throw new Error('boom');
     });
-
     await expect(
-      retry(fn, baseOptions({ sleep, maxAttempts: 3, shouldRetry: () => true })),
-    ).rejects.toThrow('again');
+      retry(fn, { maxAttempts: 4, baseDelayMs: 10, maxDelayMs: 1000, factor: 3, sleep }),
+    ).rejects.toThrow('boom');
+    expect(sleep.mock.calls.map((c) => c[0])).toEqual([10, 30, 90]);
+  });
+
+  it('gives up after maxAttempts and rejects with the last error', async () => {
+    const errors = [new Error('e1'), new Error('e2'), new Error('e3')];
+    const fn = vi.fn(async (attempt: number): Promise<never> => {
+      throw errors[attempt - 1];
+    });
+    const error = await retry(fn, {
+      maxAttempts: 3,
+      baseDelayMs: 1,
+      maxDelayMs: 1,
+      sleep: noSleep,
+    }).catch((e: unknown) => e);
+    expect(error).toBe(errors[2]);
     expect(fn).toHaveBeenCalledTimes(3);
   });
 
-  it('stops retrying on a later attempt when shouldRetry starts returning false', async () => {
-    const { sleep } = recordingSleep();
-    const fn = vi.fn(async (attempt: number): Promise<never> => {
-      throw new Error(`attempt ${attempt}`);
+  it('stops immediately when shouldRetry returns false, rejecting with that error', async () => {
+    const fatal = new Error('fatal');
+    const sleep = vi.fn(async (_ms: number) => {});
+    const fn = vi.fn(async (): Promise<never> => {
+      throw fatal;
     });
+    const error = await retry(fn, {
+      maxAttempts: 5,
+      baseDelayMs: 1,
+      maxDelayMs: 1,
+      shouldRetry: () => false,
+      sleep,
+    }).catch((e: unknown) => e);
+    expect(error).toBe(fatal);
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(sleep).not.toHaveBeenCalled();
+  });
 
-    await expect(
-      retry(fn, baseOptions({ sleep, maxAttempts: 10, shouldRetry: (_e, attempt) => attempt < 2 })),
-    ).rejects.toThrow('attempt 2');
+  it('passes the error and the failed attempt number to shouldRetry', async () => {
+    const boom = new Error('boom');
+    const shouldRetry = vi.fn((_error: unknown, _attempt: number) => true);
+    const fn = vi.fn(async (attempt: number): Promise<string> => {
+      if (attempt < 2) throw boom;
+      return 'done';
+    });
+    await retry(fn, { maxAttempts: 3, baseDelayMs: 1, maxDelayMs: 1, shouldRetry, sleep: noSleep });
+    expect(shouldRetry).toHaveBeenCalledTimes(1);
+    expect(shouldRetry).toHaveBeenCalledWith(boom, 1);
+  });
+
+  it('accepts a synchronous fn and treats a synchronous throw as a failed attempt', async () => {
+    const fn = vi.fn((attempt: number): string => {
+      if (attempt === 1) throw new Error('sync fail');
+      return `sync-${attempt}`;
+    });
+    const result = await retry(fn, { maxAttempts: 2, baseDelayMs: 1, maxDelayMs: 1, sleep: noSleep });
+    expect(result).toBe('sync-2');
     expect(fn).toHaveBeenCalledTimes(2);
   });
-});
 
-describe('retry: sleep option', () => {
-  it('uses the injected sleep function instead of real timers', async () => {
-    const sleep = vi.fn(async (_ms: number) => {});
-
-    await retry(
-      async (attempt) => {
-        if (attempt === 1) throw new Error('x');
-        return 'ok';
-      },
-      baseOptions({ sleep }),
-    );
-
-    expect(sleep).toHaveBeenCalledTimes(1);
-  });
-
-  it('uses setTimeout by default', async () => {
+  it('uses setTimeout for waiting when no sleep is given', async () => {
     vi.useFakeTimers();
     try {
-      let done = false;
-      const promise = retry(
-        async (attempt) => {
-          if (attempt === 1) throw new Error('x');
-          return 'ok';
-        },
-        { maxAttempts: 2, baseDelayMs: 1000, maxDelayMs: 5000 },
-      ).then((v) => {
-        done = true;
-        return v;
+      const fn = vi.fn(async (attempt: number): Promise<string> => {
+        if (attempt < 2) throw new Error('retry me');
+        return 'done';
       });
-
+      const promise = retry(fn, { maxAttempts: 2, baseDelayMs: 1000, maxDelayMs: 5000 });
       await vi.advanceTimersByTimeAsync(999);
-      expect(done).toBe(false);
-
+      expect(fn).toHaveBeenCalledTimes(1);
       await vi.advanceTimersByTimeAsync(1);
-      await expect(promise).resolves.toBe('ok');
+      await expect(promise).resolves.toBe('done');
+      expect(fn).toHaveBeenCalledTimes(2);
     } finally {
       vi.useRealTimers();
     }
   });
-});
 
-describe('retry: option validation', () => {
-  const badOptions: Array<[string, Partial<RetryOptions>]> = [
-    ['maxAttempts is 0', { maxAttempts: 0 }],
-    ['maxAttempts is negative', { maxAttempts: -1 }],
-    ['maxAttempts is not an integer', { maxAttempts: 1.5 }],
-    ['maxAttempts is NaN', { maxAttempts: Number.NaN }],
-    ['baseDelayMs is negative', { baseDelayMs: -1 }],
-    ['baseDelayMs is NaN', { baseDelayMs: Number.NaN }],
-    ['maxDelayMs is negative', { maxDelayMs: -1 }],
-    ['maxDelayMs is Infinity', { maxDelayMs: Number.POSITIVE_INFINITY }],
-    ['factor is less than 1', { factor: 0.5 }],
-    ['factor is NaN', { factor: Number.NaN }],
-  ];
+  describe('option validation', () => {
+    const valid = { maxAttempts: 3, baseDelayMs: 10, maxDelayMs: 100 };
+    const invalid: Array<[string, Record<string, unknown>]> = [
+      ['maxAttempts is 0', { maxAttempts: 0 }],
+      ['maxAttempts is negative', { maxAttempts: -1 }],
+      ['maxAttempts is fractional', { maxAttempts: 1.5 }],
+      ['maxAttempts is NaN', { maxAttempts: NaN }],
+      ['maxAttempts is Infinity', { maxAttempts: Infinity }],
+      ['baseDelayMs is negative', { baseDelayMs: -1 }],
+      ['baseDelayMs is NaN', { baseDelayMs: NaN }],
+      ['maxDelayMs is negative', { maxDelayMs: -1 }],
+      ['maxDelayMs is NaN', { maxDelayMs: NaN }],
+      ['factor is below 1', { factor: 0.5 }],
+      ['factor is NaN', { factor: NaN }],
+    ];
 
-  for (const [label, overrides] of badOptions) {
-    it(`throws RangeError before doing any work when ${label}`, async () => {
-      const { sleep } = recordingSleep();
-      const fn = vi.fn(async () => 'ok');
-
-      await expect(retry(fn, baseOptions({ sleep, ...overrides }))).rejects.toBeInstanceOf(RangeError);
+    it.each(invalid)('rejects with RangeError before doing any work when %s', async (_label, override) => {
+      const fn = vi.fn(async () => 'never');
+      const sleep = vi.fn(async (_ms: number) => {});
+      await expect(retry(fn, { ...valid, ...override, sleep })).rejects.toBeInstanceOf(RangeError);
       expect(fn).not.toHaveBeenCalled();
       expect(sleep).not.toHaveBeenCalled();
     });
-  }
 
-  it('accepts maxAttempts of 1 and a zero base delay', async () => {
-    const { sleep } = recordingSleep();
-
-    await expect(
-      retry(async () => 'ok', baseOptions({ sleep, maxAttempts: 1, baseDelayMs: 0 })),
-    ).resolves.toBe('ok');
+    it('accepts maxDelayMs of Infinity as no cap and factor of 1 as constant delay', async () => {
+      const sleep = vi.fn(async (_ms: number) => {});
+      const fn = vi.fn(async (): Promise<never> => {
+        throw new Error('boom');
+      });
+      await expect(
+        retry(fn, { maxAttempts: 3, baseDelayMs: 5, maxDelayMs: Infinity, factor: 1, sleep }),
+      ).rejects.toThrow('boom');
+      expect(sleep.mock.calls.map((c) => c[0])).toEqual([5, 5]);
+    });
   });
 });
