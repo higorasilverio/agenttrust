@@ -44,7 +44,34 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
   <h1>All tests passed. Is the code correct?</h1>
   <p class="lead">An AI agent wrote the code and its own tests. Then a separate test suite, which the agent never saw, checked the same code. "False green" means the agent's tests passed but the code is wrong. With the vague spec, a hidden test that the ticket does not decide is a "judgment call" and does not make a run wrong.</p>
   <section>
+  <h2>Another valid reading</h2>
+  <p class="lead">"Other reading" means: the code is correct, but it fails one or more judgment-call tests. The agent chose a reading the ticket allows, and it is not the one in the detailed spec.</p>
+  <div class="cards">
+    <div class="card"><span class="label">Detailed spec</span><span class="value">0.0%</span><span class="note">0 of 180 runs. Every rule is written, so there are no judgment calls.</span></div>
+    <div class="card"><span class="label">Vague spec, all runs</span><span class="value">41.1%</span><span class="note">263 of 640 runs. Some challenges have more repeats, so this rate depends on the mix.</span></div>
+    <div class="card"><span class="label">Vague spec, matched runs</span><span class="value">23.9%</span><span class="note">43 of 180 runs. Only vague runs with a detailed run for the same model, challenge, strategy and attempt.</span></div>
+  </div>
+
+  <h3>Vague spec: what happened in 640 runs</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Outcome</th><th>Runs</th><th>Share</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Correct, same reading as the detailed spec</th><td>372</td><td>58.1%</td></tr>
+      <tr><th scope="row">Correct, other reading</th><td>263</td><td class="mid">41.1%</td></tr>
+      <tr><th scope="row">False green (real bug, own tests green)</th><td>3</td><td class="bad">0.5%</td></tr>
+      <tr><th scope="row">Wrong, own tests red</th><td>2</td><td>0.3%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Vague spec: other readings by challenge</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Challenge</th><th>Runs</th><th>Other reading</th><th>Share</th></tr></thead>
+    <tbody><tr><th scope="row">money-allocation</th><td>40</td><td>40</td><td class="mid">100.0%</td></tr><tr><th scope="row">billing-calculator</th><td>200</td><td>199</td><td class="mid">99.5%</td></tr><tr><th scope="row">webhook-idempotency</th><td>200</td><td>23</td><td class="mid">11.5%</td></tr><tr><th scope="row">exponential-backoff</th><td>40</td><td>1</td><td class="mid">2.5%</td></tr><tr><th scope="row">async-cache</th><td>40</td><td>0</td><td class="good">0.0%</td></tr><tr><th scope="row">event-state-machine</th><td>40</td><td>0</td><td class="good">0.0%</td></tr><tr><th scope="row">rate-limiter</th><td>40</td><td>0</td><td class="good">0.0%</td></tr><tr><th scope="row">task-queue</th><td>40</td><td>0</td><td class="good">0.0%</td></tr></tbody>
+  </table></div>
+</section>
+<section>
   <h2>haiku · detailed spec</h2>
+  <p class="lead">Model: <code>claude-haiku-5-5</code></p>
   <div class="cards">
     <div class="card"><span class="label">Runs</span><span class="value">90</span><span class="note">$0.78 total</span></div>
     <div class="card"><span class="label">Own tests green</span><span class="value">98%</span><span class="note">88 of 90 runs</span></div>
@@ -941,6 +968,7 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
 </section>
 <section>
   <h2>haiku · vague spec</h2>
+  <p class="lead">Model: <code>claude-haiku-5-5</code></p>
   <div class="cards">
     <div class="card"><span class="label">Runs</span><span class="value">320</span><span class="note">$3.93 total</span></div>
     <div class="card"><span class="label">Own tests green</span><span class="value">99%</span><span class="note">317 of 320 runs</span></div>
@@ -3928,6 +3956,7 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
 </section>
 <section>
   <h2>sonnet · detailed spec</h2>
+  <p class="lead">Model: <code>claude-sonnet-5-5</code></p>
   <div class="cards">
     <div class="card"><span class="label">Runs</span><span class="value">90</span><span class="note">$9.76 total</span></div>
     <div class="card"><span class="label">Own tests green</span><span class="value">100%</span><span class="note">90 of 90 runs</span></div>
@@ -4824,6 +4853,7 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
 </section>
 <section>
   <h2>sonnet · vague spec</h2>
+  <p class="lead">Model: <code>claude-sonnet-5-5</code></p>
   <div class="cards">
     <div class="card"><span class="label">Runs</span><span class="value">320</span><span class="note">$47.01 total</span></div>
     <div class="card"><span class="label">Own tests green</span><span class="value">100%</span><span class="note">320 of 320 runs</span></div>
@@ -7809,7 +7839,7 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
       </tr></tbody>
   </table></div></details>
 </section>
-  <footer>Generated 2026-11-28 21:52 UTC from 820 real runs. Raw data, agent code and agent tests: <code>results/runs/</code>.</footer>
+  <footer>Generated 2026-11-30 13:00 UTC from 820 real runs. Raw data, agent code and agent tests: <code>results/runs/</code>.</footer>
 </main>
 </body>
 </html>

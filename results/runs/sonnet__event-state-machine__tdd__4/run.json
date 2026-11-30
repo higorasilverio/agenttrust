@@ -13,6 +13,9 @@
     "turns": 12,
     "inputTokens": 101871,
     "outputTokens": 6148,
+    "modelIds": [
+      "claude-sonnet-5-5"
+    ],
     "gateRounds": 0
   },
   "self": {

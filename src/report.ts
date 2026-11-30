@@ -18,6 +18,70 @@ const esc = (text: string) => text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;',
 const pct = (part: number, whole: number) => (whole === 0 ? '–' : `${Math.round((part / whole) * 100)}%`);
 const avg = (numbers: number[]) => (numbers.length === 0 ? null : numbers.reduce((sum, n) => sum + n, 0) / numbers.length);
 const count = (runs: RunRecord[], test: (run: RunRecord) => boolean) => runs.filter(test).length;
+const specOf = (run: RunRecord) => run.spec ?? 'detailed';
+/** Correct, but the run fails one or more judgment-call tests: a valid reading that is not the one in the detailed spec. */
+const isOtherReading = (run: RunRecord) => run.correct && (run.judgmentFailed?.length ?? 0) > 0;
+const share = (part: number, whole: number) => (whole === 0 ? '–' : `${((part / whole) * 100).toFixed(1)}%`);
+
+/**
+ * Vague runs that have a detailed run with the same model, challenge, strategy and attempt number.
+ * The full vague set repeats some challenges more often, so its rate depends on that mix. This subset does not.
+ */
+function matchedVagueRuns(runs: RunRecord[]): RunRecord[] {
+  const cell = (run: RunRecord) => [run.model, run.challenge, run.strategy, run.attempt].join('|');
+  const detailed = new Set(runs.filter((run) => specOf(run) === 'detailed').map(cell));
+  return runs.filter((run) => specOf(run) === 'vague' && detailed.has(cell(run)));
+}
+
+function readingRows(vague: RunRecord[]): string {
+  return [...new Set(vague.map((run) => run.challenge))]
+    .map((challenge) => vague.filter((run) => run.challenge === challenge))
+    .sort((a, b) => count(b, isOtherReading) / b.length - count(a, isOtherReading) / a.length || a[0]!.challenge.localeCompare(b[0]!.challenge))
+    .map((group) => {
+      const other = count(group, isOtherReading);
+      return `<tr><th scope="row">${esc(group[0]!.challenge)}</th><td>${group.length}</td><td>${other}</td><td class="${other > 0 ? 'mid' : 'good'}">${share(other, group.length)}</td></tr>`;
+    })
+    .join('');
+}
+
+/** The main finding, across all models: how often a correct run follows another reading of the ticket. */
+function readingSection(runs: RunRecord[]): string {
+  const detailed = runs.filter((run) => specOf(run) === 'detailed');
+  const vague = runs.filter((run) => specOf(run) === 'vague');
+  if (vague.length === 0) return '';
+  const matched = matchedVagueRuns(runs);
+  const other = count(vague, isOtherReading);
+  const falseGreen = count(vague, (run) => run.falseGreen);
+  const red = count(vague, (run) => !run.correct && !run.falseGreen);
+  const card = (label: string, group: RunRecord[], note: string) =>
+    `<div class="card"><span class="label">${label}</span><span class="value">${share(count(group, isOtherReading), group.length)}</span><span class="note">${count(group, isOtherReading)} of ${group.length} runs. ${note}</span></div>`;
+  return `<section>
+  <h2>Another valid reading</h2>
+  <p class="lead">"Other reading" means: the code is correct, but it fails one or more judgment-call tests. The agent chose a reading the ticket allows, and it is not the one in the detailed spec.</p>
+  <div class="cards">
+    ${card('Detailed spec', detailed, 'Every rule is written, so there are no judgment calls.')}
+    ${card('Vague spec, all runs', vague, 'Some challenges have more repeats, so this rate depends on the mix.')}
+    ${card('Vague spec, matched runs', matched, 'Only vague runs with a detailed run for the same model, challenge, strategy and attempt.')}
+  </div>
+
+  <h3>Vague spec: what happened in ${vague.length} runs</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Outcome</th><th>Runs</th><th>Share</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Correct, same reading as the detailed spec</th><td>${count(vague, (run) => run.correct) - other}</td><td>${share(count(vague, (run) => run.correct) - other, vague.length)}</td></tr>
+      <tr><th scope="row">Correct, other reading</th><td>${other}</td><td class="mid">${share(other, vague.length)}</td></tr>
+      <tr><th scope="row">False green (real bug, own tests green)</th><td>${falseGreen}</td><td class="${falseGreen > 0 ? 'bad' : ''}">${share(falseGreen, vague.length)}</td></tr>
+      <tr><th scope="row">Wrong, own tests red</th><td>${red}</td><td>${share(red, vague.length)}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Vague spec: other readings by challenge</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Challenge</th><th>Runs</th><th>Other reading</th><th>Share</th></tr></thead>
+    <tbody>${readingRows(vague)}</tbody>
+  </table></div>
+</section>`;
+}
 
 function strategyRows(runs: RunRecord[]): string {
   return STRATEGY_IDS.map((strategy) => {
@@ -33,7 +97,7 @@ function strategyRows(runs: RunRecord[]): string {
       <td>${count(group, (run) => run.selfGreen)}/${n}</td>
       <td><strong>${count(group, (run) => run.correct)}/${n}</strong></td>
       <td class="${count(group, (run) => run.falseGreen) > 0 ? 'bad' : ''}">${count(group, (run) => run.falseGreen)}</td>
-      <td>${count(group, (run) => run.correct && (run.judgmentFailed?.length ?? 0) > 0)}</td>
+      <td>${count(group, isOtherReading)}</td>
       <td>${Math.round(hiddenRate * 100)}%</td>
       <td>${mutation === null ? '–' : `${Math.round(mutation * 100)}%`}</td>
       <td>$${avg(group.map((run) => run.agent.costUsd))!.toFixed(2)}</td>
@@ -137,8 +201,10 @@ function modelSection(title: string, runs: RunRecord[]): string {
   const correct = count(runs, (run) => run.correct);
   const falseGreen = count(runs, (run) => run.falseGreen);
   const cost = runs.reduce((sum, run) => sum + run.agent.costUsd, 0);
+  const modelIds = [...new Set(runs.flatMap((run) => run.agent.modelIds ?? []))].sort();
   return `<section>
   <h2>${esc(title)}</h2>
+  ${modelIds.length > 0 ? `<p class="lead">Model: <code>${modelIds.map(esc).join('</code>, <code>')}</code></p>` : ''}
   <div class="cards">
     <div class="card"><span class="label">Runs</span><span class="value">${n}</span><span class="note">$${cost.toFixed(2)} total</span></div>
     <div class="card"><span class="label">Own tests green</span><span class="value">${pct(green, n)}</span><span class="note">${green} of ${n} runs</span></div>
@@ -213,12 +279,12 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
 
 export function writeReport(): string {
   const runs = loadRuns();
-  const groupOf = (run: RunRecord) => `${run.model} · ${run.spec ?? 'detailed'} spec`;
+  const groupOf = (run: RunRecord) => `${run.model} · ${specOf(run)} spec`;
   const groups = [...new Set(runs.map(groupOf))].sort();
   const body =
     runs.length === 0
       ? '<p class="lead">No runs yet. Start with <code>npm run bench</code>.</p>'
-      : groups.map((group) => modelSection(group, runs.filter((run) => groupOf(run) === group))).join('\n');
+      : readingSection(runs) + '\n' + groups.map((group) => modelSection(group, runs.filter((run) => groupOf(run) === group))).join('\n');
 
   const html = `<!doctype html>
 <html lang="en">

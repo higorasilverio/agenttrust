@@ -31,7 +31,7 @@ The experiment was built so it could prove this wrong. It did, in part.
 
 ## Results
 
-820 agent runs, two models (Claude Sonnet and Claude Haiku, through the Claude Code CLI), 8 challenges, 4 strategies, 2 kinds of spec. Total cost: $61.48.
+820 agent runs, two models (`claude-sonnet-5-5` and `claude-haiku-5-5`, through the Claude Code CLI), 8 challenges, 4 strategies, 2 kinds of spec. Total cost: $61.48.
 
 | Spec | Runs | Own tests green | Correct | False green (real bug) | Correct, but another reading than ours |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ What the numbers say:
 
 1. **Detailed spec: 0 false greens in 180 runs.** When every rule is written, green tests meant correct code.
 2. **Vague ticket: 3 real bugs behind green tests in 640 runs** (0.5%). 1 Sonnet, 2 Haiku.
-3. **Vague ticket: 263 of 640 runs (41%) chose another valid reading of the ticket.** The code is defensible and the agent's tests are green, but the behavior is not the one the detailed spec has. For 163 of these the only difference is `quantity: 0` in billing. For the other 100 the difference changes real results (money, retries).
+3. **Vague ticket: 263 of 640 runs (41%) chose another valid reading of the ticket.** The code is defensible and the agent's tests are green, but the behavior is not the one the detailed spec has. For 163 of these the only difference is `quantity: 0` in billing. For the other 100 the difference changes real results (money, retries). Billing and webhook have more repeats, so 41% depends on that mix. In the matched comparison (only vague runs that have a detailed run with the same model, challenge, strategy and attempt) it is **43 of 180 runs (24%)**, against 0 of 180 with the detailed spec.
 4. **No strategy stood out.** TDD, the guarded gate and the independent reviewer agent all ended at 77 to 80 correct runs out of 80 per model. The gate fired 0 times in 210 guarded runs.
 5. **The original hypothesis is not supported.** Green tests almost never hid a real bug. What they hide is the agent's *reading* of an unclear ticket.
 
@@ -181,8 +181,8 @@ This is isolation by folder and tool permissions. It is not a sandbox. Run the b
 ## Limits
 
 - The tasks are small and self-contained. Real repositories are harder.
-- One vendor, two models, one day, one CLI version. The model names are the CLI aliases `sonnet` and `haiku`.
-- 5 repeats per cell for 6 of the 8 challenges. Only billing and webhook have 25. Report counts, not big claims.
+- One vendor, two models, one day, one CLI version. The runs used the CLI aliases `sonnet` and `haiku`. The exact IDs were recovered afterwards from the local CLI session logs and are saved as `agent.modelIds` in each `run.json`.
+- 5 repeats per cell for 6 of the 8 challenges. Only billing and webhook have 25. Report counts, not big claims, and prefer the matched comparison over rates on all vague runs.
 - The judgment-call tags were added after the first results, when failing runs were read one by one. Each tag has a written reason, but the choice is a human decision. A stricter reader could count some "other readings" as bugs.
 - The hidden suites and the vague tickets were written by hand and can have gaps too. The mutation score of the hidden suites was not measured.
 - `guarded` gets extra information (the basic acceptance tests). That is part of the treatment, but it is not a pure prompt-only comparison.
