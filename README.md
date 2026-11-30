@@ -5,6 +5,8 @@
 
 **All tests passed. Is the code correct?**
 
+**[See the live dashboard](https://higorasilverio.github.io/agenttrust/)**
+
 A small, reproducible benchmark. An AI coding agent writes code and its own tests. Then a separate test suite, which the agent never saw, checks the same code.
 
 > Green tests prove the agent's reading of the ticket. They do not prove it is your reading.
@@ -48,7 +50,7 @@ What the numbers say:
 4. **No strategy stood out.** TDD, the guarded gate and the independent reviewer agent all ended at 79 or 80 correct runs out of 80 per model. The gate fired 0 times in 210 guarded runs.
 5. **The original hypothesis is not supported.** Green tests almost never hid a real bug. What they hide is the agent's *reading* of an unclear ticket.
 
-The full analysis, with every table, the 3 bugs read one by one and the mistakes made along the way, is in [REPORT.md](REPORT.md). The raw data for all 820 runs is in [`results/runs/`](results/runs), and [`results/dashboard.html`](results/dashboard.html) shows it as one page (download the file and open it in a browser).
+The full analysis, with every table, the 3 bugs read one by one and the mistakes made along the way, is in [REPORT.md](REPORT.md). The raw data for all 820 runs is in [`results/runs/`](results/runs), and the [live dashboard](https://higorasilverio.github.io/agenttrust/) shows it as one page (source: [`results/dashboard.html`](results/dashboard.html)).
 
 ## How it works
 
