@@ -19,6 +19,8 @@ export type RunRecord = {
     turns: number;
     inputTokens: number;
     outputTokens: number;
+    /** Exact model IDs behind the `model` alias. Old records: recovered from the local CLI session logs. */
+    modelIds?: string[];
     /** Guarded only: times the gate sent the agent back. */
     gateRounds: number;
   };

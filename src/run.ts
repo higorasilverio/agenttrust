@@ -92,6 +92,7 @@ function addRound(agent: RunningAgent, retry: AgentResult): void {
   agent.turns += retry.turns;
   agent.inputTokens += retry.inputTokens;
   agent.outputTokens += retry.outputTokens;
+  agent.modelIds = [...new Set([...(agent.modelIds ?? []), ...(retry.modelIds ?? [])])].sort();
 }
 
 const sameFile = (a: string, b: string) => fs.existsSync(a) && fs.existsSync(b) && fs.readFileSync(a, 'utf8') === fs.readFileSync(b, 'utf8');

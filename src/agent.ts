@@ -10,6 +10,8 @@ export type AgentResult = {
   turns: number;
   inputTokens: number;
   outputTokens: number;
+  /** Exact model IDs the CLI reports usage for. The --model value is only an alias. */
+  modelIds?: string[];
 };
 
 export type AgentRequest = {
@@ -95,6 +97,7 @@ export function runAgent(request: AgentRequest): Promise<AgentResult> {
             Number(usage.cache_creation_input_tokens ?? 0) +
             Number(usage.cache_read_input_tokens ?? 0),
           outputTokens: Number(usage.output_tokens ?? 0),
+          modelIds: Object.keys(out.modelUsage ?? {}).sort(),
         });
       } catch {
         resolve(fail(`exit ${code}: ${(stderr || stdout).slice(0, 500)}`));

@@ -14,6 +14,9 @@
     "turns": 19,
     "inputTokens": 237236,
     "outputTokens": 17777,
+    "modelIds": [
+      "claude-haiku-5-5"
+    ],
     "gateRounds": 0
   },
   "self": {

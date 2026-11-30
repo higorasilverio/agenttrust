@@ -13,7 +13,7 @@
 | Number | Value |
 | --- | --- |
 | Agent runs | 820 |
-| Models | Claude Sonnet and Claude Haiku (Claude Code CLI 2.1.332, headless) |
+| Models | Claude Sonnet (`claude-sonnet-5-5`) and Claude Haiku (`claude-haiku-5-5`), Claude Code CLI 2.1.332, headless |
 | Challenges | 8 small backend tasks in TypeScript |
 | Strategies | 4: standard, TDD, guarded, reviewed |
 | Specs | 2: detailed (all rules listed), vague (a short ticket) |
@@ -236,6 +236,18 @@ Of 640 vague runs:
 - 163 differ only on `quantity: 0` in billing (all 200 billing runs accept quantity 0).
 - **100 differ in something that changes results.**
 
+One of the 263 is correct but ended with one of its own tests red (`haiku__vague__billing-calculator__reviewed__9`: a review test was left failing). Appendix A labels it "red, correct". That is why the appendix counts 262 "correct, other reading" and this section counts 263.
+
+**Matched comparison.** Billing and webhook have 25 repeats per cell, so 400 of the 640 vague runs come from two challenges, and billing alone gives 199 of the 263. The 41% depends on that mix. A fairer comparison takes only the vague runs that have a detailed run with the same model, challenge, strategy and attempt number: 180 vague runs against the 180 detailed runs.
+
+| Spec | Runs | Correct, other reading |
+| --- | --- | --- |
+| Detailed | 180 | 0 (0%) |
+| Vague, matched | 180 | 43 (23.9%) |
+| Vague, all | 640 | 263 (41.1%) |
+
+The 43 matched runs: 30 billing, 10 money allocation, 2 webhook, 1 backoff (22 Sonnet, 21 Haiku). The matched set has no `reviewed` runs, because the detailed spec was not run with that strategy. The effect is still large, but 24% is the better number to quote than 41%. Both are on the dashboard.
+
 | What the agent decided (vague ticket) | Sonnet runs | Haiku runs | Our detailed spec says |
 | --- | --- | --- | --- |
 | Billing: `quantity: 0` is valid, gives 0 cents | 100 of 100 | 100 of 100 | Throw `RangeError` |
@@ -455,8 +467,8 @@ Lesson for the article: **a hidden test suite is also one reading of the spec.**
 ## 10. Limits
 
 - Small, self-contained tasks. Real repositories are harder.
-- One vendor, two models, one day, one CLI version. The model names are the CLI aliases `sonnet` and `haiku`.
-- 5 repeats per cell for 6 of the 8 challenges. Only billing and webhook have 25.
+- One vendor, two models, one day, one CLI version. The runs used the CLI aliases `sonnet` and `haiku`. On that day they resolved to `claude-sonnet-5-5` and `claude-haiku-5-5`. The harness did not save this at run time: the IDs were recovered afterwards from the local CLI session logs (all 980 agent sessions, one model each) and written to `agent.modelIds` in each `run.json`. New runs save the IDs the CLI reports.
+- 5 repeats per cell for 6 of the 8 challenges. Only billing and webhook have 25. Rates over all vague runs depend on this mix (see the matched comparison in section 6.1).
 - Detailed spec was not run with the `reviewed` strategy, and the 3 new challenges ran only `standard` on the detailed spec.
 - **The judgment-call tags were added after I saw the results.** Each has a written reason, but the choice is a human decision. Please review `vague-judgment.json` in each challenge. A stricter reader could count some "other readings" as bugs.
 - The hidden suites were written by me and can have gaps. Their own mutation score was not measured.
