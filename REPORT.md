@@ -480,6 +480,32 @@ Lesson for the article: **a hidden test suite is also one reading of the spec.**
 
 ---
 
+## 10a. Addendum: the 4 give-up runs, run again (2026-11-30)
+
+Sections 1 to 9 and Appendix A describe the first pass and are not changed. In that pass, 4 Haiku TDD runs gave up because the workspace had no `node_modules` (section 7.2). The harness was fixed during the experiment, but these 4 were not run again then.
+
+On 2026-11-30 they were run again with the fixed harness (same prompts, same specs, same hidden tests, model `claude-haiku-5-5`). Total cost: $0.06.
+
+| Run | First pass | Rerun: own tests | Rerun: hidden tests | Mutation | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| `haiku__exponential-backoff__tdd__5` | gave up | 23/23 | 14/14 | 94% | correct |
+| `haiku__webhook-idempotency__tdd__5` | gave up | 8/8 | 12/12 | 100% | correct |
+| `haiku__vague__exponential-backoff__tdd__3` | gave up | 21/21 | 14/14 | 88% | correct |
+| `haiku__vague__event-state-machine__tdd__4` | gave up | 28/28 | 15/15 | 88% | correct |
+
+`results/runs/` and the dashboard now hold the reruns. The original 4 runs are kept in `results/superseded/`.
+
+Totals with the reruns in place:
+
+| Spec | Runs | Own tests green | Correct | False green | Correct, other reading |
+| --- | --- | --- | --- | --- | --- |
+| Detailed | 180 | 180 (was 178) | 180 (was 178) | 0 | 0 |
+| Vague | 640 | 639 (was 637) | 637 (was 635) | 3 | 263 |
+
+What changes: the only runs that are not correct are now the 3 false greens. All 4 give-ups were caused by the harness, not by the model or by TDD. What does not change: the false greens, the other readings (263 of 640, and 43 of 180 matched) and the conclusions.
+
+---
+
 ## 11. How to reproduce
 
 Needs Node 22.18+ and a logged-in Claude Code CLI.

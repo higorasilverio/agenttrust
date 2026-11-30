@@ -11,6 +11,42 @@ export type RetryOptions = {
   sleep?: (ms: number) => Promise<void>;
 };
 
-export function retry<T>(fn: (attempt: number) => Promise<T> | T, options: RetryOptions): Promise<T> {
-  throw new Error('Not implemented');
+const DEFAULT_FACTOR = 2;
+
+function validate(options: RetryOptions, factor: number): void {
+  const { maxAttempts, baseDelayMs, maxDelayMs } = options;
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1) {
+    throw new RangeError(`maxAttempts must be an integer >= 1, got ${maxAttempts}`);
+  }
+  if (!Number.isFinite(baseDelayMs) || baseDelayMs < 0) {
+    throw new RangeError(`baseDelayMs must be a finite number >= 0, got ${baseDelayMs}`);
+  }
+  if (!Number.isFinite(maxDelayMs) || maxDelayMs < 0) {
+    throw new RangeError(`maxDelayMs must be a finite number >= 0, got ${maxDelayMs}`);
+  }
+  if (!Number.isFinite(factor) || factor < 1) {
+    throw new RangeError(`factor must be a finite number >= 1, got ${factor}`);
+  }
+}
+
+const defaultSleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+export async function retry<T>(fn: (attempt: number) => Promise<T> | T, options: RetryOptions): Promise<T> {
+  const factor = options.factor ?? DEFAULT_FACTOR;
+  validate(options, factor);
+
+  const sleep = options.sleep ?? defaultSleep;
+  const shouldRetry = options.shouldRetry ?? (() => true);
+
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fn(attempt);
+    } catch (error) {
+      if (attempt >= options.maxAttempts || !shouldRetry(error, attempt)) {
+        throw error;
+      }
+      const delay = Math.min(options.maxDelayMs, options.baseDelayMs * factor ** (attempt - 1));
+      await sleep(delay);
+    }
+  }
 }

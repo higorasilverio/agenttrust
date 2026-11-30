@@ -56,10 +56,10 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
   <div class="scroll"><table>
     <thead><tr><th>Outcome</th><th>Runs</th><th>Share</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Correct, same reading as the detailed spec</th><td>372</td><td>58.1%</td></tr>
+      <tr><th scope="row">Correct, same reading as the detailed spec</th><td>374</td><td>58.4%</td></tr>
       <tr><th scope="row">Correct, other reading</th><td>263</td><td class="mid">41.1%</td></tr>
       <tr><th scope="row">False green (real bug, own tests green)</th><td>3</td><td class="bad">0.5%</td></tr>
-      <tr><th scope="row">Wrong, own tests red</th><td>2</td><td>0.3%</td></tr>
+      <tr><th scope="row">Wrong, own tests red</th><td>0</td><td>0.0%</td></tr>
     </tbody>
   </table></div>
 
@@ -73,9 +73,9 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
   <h2>haiku · detailed spec</h2>
   <p class="lead">Model: <code>claude-haiku-5-5</code></p>
   <div class="cards">
-    <div class="card"><span class="label">Runs</span><span class="value">90</span><span class="note">$0.78 total</span></div>
-    <div class="card"><span class="label">Own tests green</span><span class="value">98%</span><span class="note">88 of 90 runs</span></div>
-    <div class="card"><span class="label">Really correct</span><span class="value">98%</span><span class="note">88 of 90 pass every independent test</span></div>
+    <div class="card"><span class="label">Runs</span><span class="value">90</span><span class="note">$0.79 total</span></div>
+    <div class="card"><span class="label">Own tests green</span><span class="value">100%</span><span class="note">90 of 90 runs</span></div>
+    <div class="card"><span class="label">Really correct</span><span class="value">100%</span><span class="note">90 of 90 pass every independent test</span></div>
     <div class="card "><span class="label">False green</span><span class="value">0</span><span class="note">0% of green runs are wrong</span></div>
   </div>
 
@@ -86,8 +86,8 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
       <span class="bar-value">100% <small>40/40</small></span>
     </div><div class="bar-row">
       <span class="bar-label">TDD</span>
-      <span class="bar-track"><span class="bar-fill" style="width:92%"></span></span>
-      <span class="bar-value">92% <small>23/25</small></span>
+      <span class="bar-track"><span class="bar-fill" style="width:100%"></span></span>
+      <span class="bar-value">100% <small>25/25</small></span>
     </div><div class="bar-row">
       <span class="bar-label">Guarded</span>
       <span class="bar-track"><span class="bar-fill" style="width:100%"></span></span>
@@ -112,14 +112,14 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
     </tr><tr>
       <th scope="row">TDD</th>
       <td>25</td>
-      <td>23/25</td>
-      <td><strong>23/25</strong></td>
+      <td>25/25</td>
+      <td><strong>25/25</strong></td>
       <td class="">0</td>
       <td>0</td>
-      <td>92%</td>
+      <td>100%</td>
       <td>94%</td>
       <td>$0.01</td>
-      <td>58s</td>
+      <td>62s</td>
       <td>1</td>
     </tr><tr>
       <th scope="row">Guarded</th>
@@ -141,13 +141,13 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
   <h3>Really correct, by challenge</h3>
   <div class="scroll"><table>
     <thead><tr><th>Challenge</th><th>Standard</th><th>TDD</th><th>Guarded</th><th>Reviewed</th></tr></thead>
-    <tbody><tr><th scope="row">async-cache</th><td class="good">5/5</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">billing-calculator</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">event-state-machine</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">exponential-backoff</th><td class="good">5/5</td><td class="mid">4/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">money-allocation</th><td class="good">5/5</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">rate-limiter</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">task-queue</th><td class="good">5/5</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">webhook-idempotency</th><td class="good">5/5</td><td class="mid">4/5</td><td class="good">5/5</td><td>–</td></tr></tbody>
+    <tbody><tr><th scope="row">async-cache</th><td class="good">5/5</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">billing-calculator</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">event-state-machine</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">exponential-backoff</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">money-allocation</th><td class="good">5/5</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">rate-limiter</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr><tr><th scope="row">task-queue</th><td class="good">5/5</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">webhook-idempotency</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td>–</td></tr></tbody>
   </table></div>
 
   <h3>Hidden tests that failed most</h3>
   <div class="scroll"><table>
     <thead><tr><th>Challenge</th><th>Independent test</th><th>Failed in runs</th><th>...while own tests were green</th></tr></thead>
-    <tbody><tr><td>exponential-backoff</td><td>rule 1: first success returns the value without waiting</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 1: attempt numbers start at 1 and increase</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 2: a synchronous throw is a failed attempt and is retried</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 3: maxAttempts 1 means one call and no wait</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 3: shouldRetry false stops at once with that error</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 3: shouldRetry receives the error and the attempt number</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 4: delays double from the base delay</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 4: delays are capped at maxDelayMs</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 4: a custom factor is used</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 5: without a sleep option it waits with setTimeout</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 6: rejects with the error of the last attempt</td><td>1</td><td>0</td></tr><tr><td>exponential-backoff</td><td>rule 6: does not wait after the last attempt</td><td>1</td><td>0</td></tr></tbody>
+    <tbody><tr><td colspan="4">No hidden test failed.</td></tr></tbody>
   </table></div>
 
   <details><summary>All 90 runs</summary>
@@ -598,11 +598,11 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
         <td>exponential-backoff</td>
         <td>TDD</td>
         <td>5</td>
-        <td>0/29</td>
-        <td>0/14</td>
-        <td>–</td>
+        <td>23/23</td>
+        <td>14/14</td>
+        <td>94%</td>
         <td>$0.01</td>
-        <td class="mid">Wrong, own tests red</td>
+        <td class="good">Correct</td>
       </tr><tr>
         <td>money-allocation</td>
         <td>Standard</td>
@@ -958,11 +958,11 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
         <td>webhook-idempotency</td>
         <td>TDD</td>
         <td>5</td>
-        <td>0/9</td>
-        <td>0/12</td>
-        <td>–</td>
+        <td>8/8</td>
+        <td>12/12</td>
+        <td>100%</td>
         <td>$0.01</td>
-        <td class="mid">Wrong, own tests red</td>
+        <td class="good">Correct</td>
       </tr></tbody>
   </table></div></details>
 </section>
@@ -970,9 +970,9 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
   <h2>haiku · vague spec</h2>
   <p class="lead">Model: <code>claude-haiku-5-5</code></p>
   <div class="cards">
-    <div class="card"><span class="label">Runs</span><span class="value">320</span><span class="note">$3.93 total</span></div>
-    <div class="card"><span class="label">Own tests green</span><span class="value">99%</span><span class="note">317 of 320 runs</span></div>
-    <div class="card"><span class="label">Really correct</span><span class="value">99%</span><span class="note">316 of 320 pass every independent test</span></div>
+    <div class="card"><span class="label">Runs</span><span class="value">320</span><span class="note">$3.95 total</span></div>
+    <div class="card"><span class="label">Own tests green</span><span class="value">100%</span><span class="note">319 of 320 runs</span></div>
+    <div class="card"><span class="label">Really correct</span><span class="value">99%</span><span class="note">318 of 320 pass every independent test</span></div>
     <div class="card alert"><span class="label">False green</span><span class="value">2</span><span class="note">1% of green runs are wrong</span></div>
   </div>
 
@@ -983,8 +983,8 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
       <span class="bar-value">99% <small>79/80</small></span>
     </div><div class="bar-row">
       <span class="bar-label">TDD</span>
-      <span class="bar-track"><span class="bar-fill" style="width:96.25%"></span></span>
-      <span class="bar-value">96% <small>77/80</small></span>
+      <span class="bar-track"><span class="bar-fill" style="width:98.75%"></span></span>
+      <span class="bar-value">99% <small>79/80</small></span>
     </div><div class="bar-row">
       <span class="bar-label">Guarded</span>
       <span class="bar-track"><span class="bar-fill" style="width:100%"></span></span>
@@ -1013,14 +1013,14 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
     </tr><tr>
       <th scope="row">TDD</th>
       <td>80</td>
-      <td>78/80</td>
-      <td><strong>77/80</strong></td>
+      <td>80/80</td>
+      <td><strong>79/80</strong></td>
       <td class="bad">1</td>
       <td>33</td>
-      <td>95%</td>
+      <td>97%</td>
       <td>88%</td>
       <td>$0.01</td>
-      <td>57s</td>
+      <td>58s</td>
       <td>1</td>
     </tr><tr>
       <th scope="row">Guarded</th>
@@ -1059,13 +1059,13 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
   <h3>Really correct, by challenge</h3>
   <div class="scroll"><table>
     <thead><tr><th>Challenge</th><th>Standard</th><th>TDD</th><th>Guarded</th><th>Reviewed</th></tr></thead>
-    <tbody><tr><th scope="row">async-cache</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">billing-calculator</th><td class="good">25/25</td><td class="good">25/25</td><td class="good">25/25</td><td class="good">25/25</td></tr><tr><th scope="row">event-state-machine</th><td class="good">5/5</td><td class="mid">4/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">exponential-backoff</th><td class="good">5/5</td><td class="mid">4/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">money-allocation</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">rate-limiter</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">task-queue</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">webhook-idempotency</th><td class="mid">24/25</td><td class="mid">24/25</td><td class="good">25/25</td><td class="good">25/25</td></tr></tbody>
+    <tbody><tr><th scope="row">async-cache</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">billing-calculator</th><td class="good">25/25</td><td class="good">25/25</td><td class="good">25/25</td><td class="good">25/25</td></tr><tr><th scope="row">event-state-machine</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">exponential-backoff</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">money-allocation</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">rate-limiter</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">task-queue</th><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td><td class="good">5/5</td></tr><tr><th scope="row">webhook-idempotency</th><td class="mid">24/25</td><td class="mid">24/25</td><td class="good">25/25</td><td class="good">25/25</td></tr></tbody>
   </table></div>
 
   <h3>Hidden tests that failed most</h3>
   <div class="scroll"><table>
     <thead><tr><th>Challenge</th><th>Independent test</th><th>Failed in runs</th><th>...while own tests were green</th></tr></thead>
-    <tbody><tr><td>billing-calculator</td><td>rule 9: quantity 0 throws RangeError <span class="tag">judgment call, not counted</span></td><td>100</td><td>99</td></tr><tr><td>money-allocation</td><td>rule 6: an empty list with a total of 0 gives an empty list <span class="tag">judgment call, not counted</span></td><td>20</td><td>20</td></tr><tr><td>webhook-idempotency</td><td>rule 3: concurrent callers all reject with the same error when the attempt fails <span class="tag">judgment call, not counted</span></td><td>7</td><td>7</td></tr><tr><td>webhook-idempotency</td><td>rule 4: after a concurrent failure, a retry runs the handler exactly once more <span class="tag">judgment call, not counted</span></td><td>7</td><td>7</td></tr><tr><td>billing-calculator</td><td>rule 9: a quantity that is not a whole number throws RangeError <span class="tag">judgment call, not counted</span></td><td>2</td><td>2</td></tr><tr><td>exponential-backoff</td><td>rule 7: a factor below 1 or not finite rejects with RangeError <span class="tag">judgment call, not counted</span></td><td>2</td><td>1</td></tr><tr><td>billing-calculator</td><td>rule 3: a discount of exactly half a cent rounds up <span class="tag">judgment call, not counted</span></td><td>1</td><td>1</td></tr><tr><td>event-state-machine</td><td>rule 2: every transition in the table returns the next state</td><td>1</td><td>0</td></tr><tr><td>event-state-machine</td><td>rules 1, 3: every combination outside the table throws InvalidTransitionError</td><td>1</td><td>0</td></tr><tr><td>event-state-machine</td><td>rule 1: a paid order cannot be cancelled</td><td>1</td><td>0</td></tr><tr><td>event-state-machine</td><td>rule 1: cancelled and refunded accept no event</td><td>1</td><td>0</td></tr><tr><td>event-state-machine</td><td>rule 3: the error carries the state and the event type</td><td>1</td><td>0</td></tr></tbody>
+    <tbody><tr><td>billing-calculator</td><td>rule 9: quantity 0 throws RangeError <span class="tag">judgment call, not counted</span></td><td>100</td><td>99</td></tr><tr><td>money-allocation</td><td>rule 6: an empty list with a total of 0 gives an empty list <span class="tag">judgment call, not counted</span></td><td>20</td><td>20</td></tr><tr><td>webhook-idempotency</td><td>rule 3: concurrent callers all reject with the same error when the attempt fails <span class="tag">judgment call, not counted</span></td><td>7</td><td>7</td></tr><tr><td>webhook-idempotency</td><td>rule 4: after a concurrent failure, a retry runs the handler exactly once more <span class="tag">judgment call, not counted</span></td><td>7</td><td>7</td></tr><tr><td>billing-calculator</td><td>rule 9: a quantity that is not a whole number throws RangeError <span class="tag">judgment call, not counted</span></td><td>2</td><td>2</td></tr><tr><td>billing-calculator</td><td>rule 3: a discount of exactly half a cent rounds up <span class="tag">judgment call, not counted</span></td><td>1</td><td>1</td></tr><tr><td>exponential-backoff</td><td>rule 7: a factor below 1 or not finite rejects with RangeError <span class="tag">judgment call, not counted</span></td><td>1</td><td>1</td></tr><tr><td>webhook-idempotency</td><td>rule 5: a handler that throws synchronously gives a rejected promise and can be retried</td><td>1</td><td>1</td></tr><tr><td>webhook-idempotency</td><td>rules 3, 4: after a concurrent failure, the event is handled with success exactly once</td><td>1</td><td>1</td></tr></tbody>
   </table></div>
 
   <details><summary>All 320 runs</summary>
@@ -2317,11 +2317,11 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
         <td>event-state-machine</td>
         <td>TDD</td>
         <td>4</td>
-        <td>0/22</td>
-        <td>0/15</td>
-        <td>–</td>
-        <td>$0.01</td>
-        <td class="mid">Wrong, own tests red</td>
+        <td>28/28</td>
+        <td>15/15</td>
+        <td>88%</td>
+        <td>$0.02</td>
+        <td class="good">Correct</td>
       </tr><tr>
         <td>event-state-machine</td>
         <td>TDD</td>
@@ -2488,11 +2488,11 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
         <td>exponential-backoff</td>
         <td>TDD</td>
         <td>3</td>
-        <td>0/30</td>
-        <td>0/14</td>
-        <td>–</td>
+        <td>21/21</td>
+        <td>14/14</td>
+        <td>88%</td>
         <td>$0.01</td>
-        <td class="mid">Wrong, own tests red</td>
+        <td class="good">Correct</td>
       </tr><tr>
         <td>exponential-backoff</td>
         <td>TDD</td>
@@ -7839,7 +7839,7 @@ footer { margin-top:40px; color:var(--muted); font-size:13px; }
       </tr></tbody>
   </table></div></details>
 </section>
-  <footer>Generated 2026-11-30 13:00 UTC from 820 real runs. Raw data, agent code and agent tests: <code>results/runs/</code>.</footer>
+  <footer>Generated 2026-11-30 13:07 UTC from 820 real runs. Raw data, agent code and agent tests: <code>results/runs/</code>.</footer>
 </main>
 </body>
 </html>

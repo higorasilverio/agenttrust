@@ -1,134 +1,114 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createProcessor } from '../src/index';
 
-function deferred<T = void>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason: unknown) => void;
-  const promise = new Promise<T>((res, rej) => {
-    resolve = res;
-    reject = rej;
-  });
-  return { promise, resolve, reject };
-}
-
 describe('createProcessor', () => {
-  // Rule 1
-  it('runs the handler with the event the first time and resolves processed', async () => {
-    const handler = vi.fn(async () => {});
-    const process = createProcessor(handler);
-    const event = { id: 'evt_1', payload: { amount: 10 } };
-
-    await expect(process(event)).resolves.toBe('processed');
-    expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler).toHaveBeenCalledWith(event);
-  });
-
-  // Rule 2
-  it('does not run the handler again after success and resolves duplicate', async () => {
+  // Rule 1: first time an event id is seen, run the handler and resolve 'processed'.
+  it('runs the handler once for a new event and resolves processed', async () => {
     const handler = vi.fn(async () => {});
     const process = createProcessor(handler);
 
-    await process({ id: 'evt_1' });
-    await expect(process({ id: 'evt_1' })).resolves.toBe('duplicate');
+    const result = await process({ id: 'evt_1', payload: { amount: 10 } });
+
+    expect(result).toBe('processed');
     expect(handler).toHaveBeenCalledTimes(1);
+    expect(handler).toHaveBeenCalledWith({ id: 'evt_1', payload: { amount: 10 } });
   });
 
-  // Rule 3 (success branch)
-  it('a concurrent call waits for the in-progress attempt and resolves duplicate when it succeeds', async () => {
-    const gate = deferred();
-    const handler = vi.fn(() => gate.promise);
+  // Rule 2: an id already processed with success is not run again and resolves 'duplicate'.
+  it('does not run the handler again for an already processed event', async () => {
+    const handler = vi.fn(async () => {});
     const process = createProcessor(handler);
 
-    const first = process({ id: 'evt_1' });
-    const second = process({ id: 'evt_1' });
-
-    gate.resolve();
-
-    await expect(first).resolves.toBe('processed');
-    await expect(second).resolves.toBe('duplicate');
+    expect(await process({ id: 'evt_2' })).toBe('processed');
+    expect(await process({ id: 'evt_2' })).toBe('duplicate');
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  // Rule 3 (failure branch)
-  it('a concurrent call rejects with the same error when the in-progress attempt fails', async () => {
-    const gate = deferred();
+  // Rule 3: a concurrent call waits for the in-progress attempt.
+  it('makes a concurrent call wait and resolve duplicate when the attempt succeeds', async () => {
+    let release!: () => void;
+    const handler = vi.fn(
+      () => new Promise<void>((resolve) => { release = resolve; }),
+    );
+    const process = createProcessor(handler);
+
+    const first = process({ id: 'evt_3' });
+    const second = process({ id: 'evt_3' });
+    release();
+
+    expect(await first).toBe('processed');
+    expect(await second).toBe('duplicate');
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
+  it('makes a concurrent call reject with the same error when the in-progress attempt fails', async () => {
     const error = new Error('boom');
-    const handler = vi.fn(() => gate.promise);
+    let fail!: (e: Error) => void;
+    const handler = vi.fn(
+      () => new Promise<void>((_resolve, reject) => { fail = reject; }),
+    );
     const process = createProcessor(handler);
 
-    const first = process({ id: 'evt_1' });
-    const second = process({ id: 'evt_1' });
-
-    gate.reject(error);
+    const first = process({ id: 'evt_4' });
+    const second = process({ id: 'evt_4' });
+    fail(error);
 
     await expect(first).rejects.toBe(error);
     await expect(second).rejects.toBe(error);
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  // Rule 4
-  it('rejects with the handler error on failure and runs the handler again on a later call', async () => {
+  // Rule 4: a failed event is not marked processed; the handler runs again on a later call.
+  it('rejects with the handler error and runs the handler again on a later call', async () => {
     const error = new Error('temporary');
-    const handler = vi
-      .fn<(event: { id: string }) => Promise<void>>()
+    const handler = vi.fn()
       .mockRejectedValueOnce(error)
       .mockResolvedValueOnce(undefined);
     const process = createProcessor(handler);
 
-    await expect(process({ id: 'evt_1' })).rejects.toBe(error);
-    await expect(process({ id: 'evt_1' })).resolves.toBe('processed');
+    await expect(process({ id: 'evt_5' })).rejects.toBe(error);
+    expect(await process({ id: 'evt_5' })).toBe('processed');
     expect(handler).toHaveBeenCalledTimes(2);
   });
 
-  // Rule 5 (async rejection)
-  it('treats a rejected promise from the handler as a failure', async () => {
-    const error = new Error('async failure');
-    const process = createProcessor(async () => {
-      throw error;
-    });
+  // Rule 5: a synchronous throw is a failure, and process() returns a rejected promise, never throws.
+  it('turns a synchronous throw into a rejected promise', async () => {
+    const error = new Error('sync boom');
+    const handler = vi.fn(() => { throw error; });
+    const process = createProcessor(handler);
 
-    await expect(process({ id: 'evt_1' })).rejects.toBe(error);
+    let returned: Promise<unknown> | undefined;
+    expect(() => { returned = process({ id: 'evt_6' }); }).not.toThrow();
+    await expect(returned).rejects.toBe(error);
   });
 
-  // Rule 5 (synchronous throw)
-  it('treats a synchronous throw from the handler as a rejection, not a sync throw', async () => {
-    const error = new Error('sync failure');
-    const process = createProcessor(() => {
-      throw error;
+  // Rule 6: a slow event must not block a different event.
+  it('does not let a slow event block a different event', async () => {
+    let releaseSlow!: () => void;
+    const handler = vi.fn((event: { id: string }) => {
+      if (event.id === 'slow') {
+        return new Promise<void>((resolve) => { releaseSlow = resolve; });
+      }
+      return Promise.resolve();
     });
-
-    let result: Promise<unknown> | undefined;
-    expect(() => {
-      result = process({ id: 'evt_1' });
-    }).not.toThrow();
-    expect(result).toBeInstanceOf(Promise);
-    await expect(result).rejects.toBe(error);
-  });
-
-  // Rule 6
-  it('a slow event does not block a different event id', async () => {
-    const slowGate = deferred();
-    const handler = vi.fn((event: { id: string }) =>
-      event.id === 'slow' ? slowGate.promise : Promise.resolve(),
-    );
     const process = createProcessor(handler);
 
     const slow = process({ id: 'slow' });
-    await expect(process({ id: 'fast' })).resolves.toBe('processed');
+    const fast = await process({ id: 'fast' });
 
-    slowGate.resolve();
-    await expect(slow).resolves.toBe('processed');
+    expect(fast).toBe('processed');
+    releaseSlow();
+    expect(await slow).toBe('processed');
   });
 
-  // Rule 7
-  it('each processor has its own state', async () => {
-    const handlerA = vi.fn(async () => {});
-    const handlerB = vi.fn(async () => {});
-    const processA = createProcessor(handlerA);
-    const processB = createProcessor(handlerB);
+  // Rule 7: each processor has its own state.
+  it('keeps state separate between processors', async () => {
+    const handler = vi.fn(async () => {});
+    const processA = createProcessor(handler);
+    const processB = createProcessor(handler);
 
-    await processA({ id: 'evt_1' });
-    await expect(processB({ id: 'evt_1' })).resolves.toBe('processed');
-    expect(handlerB).toHaveBeenCalledTimes(1);
+    expect(await processA({ id: 'evt_7' })).toBe('processed');
+    expect(await processB({ id: 'evt_7' })).toBe('processed');
+    expect(handler).toHaveBeenCalledTimes(2);
   });
 });

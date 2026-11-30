@@ -35,15 +35,17 @@ The experiment was built so it could prove this wrong. It did, in part.
 
 | Spec | Runs | Own tests green | Correct | False green (real bug) | Correct, but another reading than ours |
 | --- | --- | --- | --- | --- | --- |
-| Detailed | 180 | 178 | 178 | 0 | 0 |
-| Vague | 640 | 637 | 635 | 3 | 263 |
+| Detailed | 180 | 180 | 180 | 0 | 0 |
+| Vague | 640 | 639 | 637 | 3 | 263 |
+
+These numbers include 4 reruns. In the first pass, 4 Haiku TDD runs gave up because of a harness problem (see [Limits](#limits)). They were run again on 2026-11-30 and all 4 are correct. Before the reruns the table said 178 / 178 (detailed) and 637 / 635 (vague). The original runs are kept in [`results/superseded/`](results/superseded).
 
 What the numbers say:
 
 1. **Detailed spec: 0 false greens in 180 runs.** When every rule is written, green tests meant correct code.
 2. **Vague ticket: 3 real bugs behind green tests in 640 runs** (0.5%). 1 Sonnet, 2 Haiku.
 3. **Vague ticket: 263 of 640 runs (41%) chose another valid reading of the ticket.** The code is defensible and the agent's tests are green, but the behavior is not the one the detailed spec has. For 163 of these the only difference is `quantity: 0` in billing. For the other 100 the difference changes real results (money, retries). Billing and webhook have more repeats, so 41% depends on that mix. In the matched comparison (only vague runs that have a detailed run with the same model, challenge, strategy and attempt) it is **43 of 180 runs (24%)**, against 0 of 180 with the detailed spec.
-4. **No strategy stood out.** TDD, the guarded gate and the independent reviewer agent all ended at 77 to 80 correct runs out of 80 per model. The gate fired 0 times in 210 guarded runs.
+4. **No strategy stood out.** TDD, the guarded gate and the independent reviewer agent all ended at 79 or 80 correct runs out of 80 per model. The gate fired 0 times in 210 guarded runs.
 5. **The original hypothesis is not supported.** Green tests almost never hid a real bug. What they hide is the agent's *reading* of an unclear ticket.
 
 The full analysis, with every table, the 3 bugs read one by one and the mistakes made along the way, is in [REPORT.md](REPORT.md). The raw data for all 820 runs is in [`results/runs/`](results/runs), and [`results/dashboard.html`](results/dashboard.html) shows it as one page (download the file and open it in a browser).
@@ -186,7 +188,7 @@ This is isolation by folder and tool permissions. It is not a sandbox. Run the b
 - The judgment-call tags were added after the first results, when failing runs were read one by one. Each tag has a written reason, but the choice is a human decision. A stricter reader could count some "other readings" as bugs.
 - The hidden suites and the vague tickets were written by hand and can have gaps too. The mutation score of the hidden suites was not measured.
 - `guarded` gets extra information (the basic acceptance tests). That is part of the treatment, but it is not a pure prompt-only comparison.
-- The first 350 runs had no `node_modules` folder in the workspace. 4 Haiku TDD runs decided Vitest was missing and gave up. No run gave up after the fix.
+- The first 350 runs had no `node_modules` folder in the workspace. 4 Haiku TDD runs decided Vitest was missing and gave up. No run gave up after the fix. Those 4 were run again after the fix and replaced; the originals are in `results/superseded/`.
 - For the 160 reviewed runs, the code from before the review was not saved. New runs save it in `src-before/`.
 - The hidden tests are public now. A model trained after this repository was published may have seen them.
 
