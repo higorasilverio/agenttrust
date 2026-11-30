@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__event-state-machine__tdd__4",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:40:23.361Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`. All 20 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in three red/green cycles, one per function. Each new test file failed first (8, then 4, then 8 failures) before I wrote the code for it. I didn't do a separate refactor step, so there was no cleanup pass.\n\n- **`canTransition`:** It reads the allowed transitions from a lookup table and returns false for anything else. It never throws on bad input, including keys like `constructor` and `__proto__`.\n- **`transition`:** It returns the next state, or throws `InvalidTransitionError` for a disallowed move, an unknown state, or a malformed event (`null`, a non-object, or a missing or non-string `type`).\n- **`replay`:** It starts from `pending` by default and returns the final state plus the history, including the initial state. It throws on the first invalid event. It also throws if the events argument isn't an array or the initial state is unknown.\n\nThe spec didn't cover a bad initial state in `replay`, so I chose to throw `InvalidTransitionError` for it, with an empty event type. A terminal initial state such as `cancelled` with no events is accepted and returns itself.\n\nTests are in `tests/order.test.ts` (`canTransition`), `tests/transition.test.ts` and `tests/replay.test.ts`.",
+    "costUsd": 0.1264264,
+    "durationMs": 47815,
+    "turns": 17,
+    "inputTokens": 123943,
+    "outputTokens": 6712,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8636363636363636,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

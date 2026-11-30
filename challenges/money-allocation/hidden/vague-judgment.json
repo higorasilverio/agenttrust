@@ -1,0 +1,3 @@
+{
+  "rule 6: an empty list with a total of 0 gives an empty list": "The short ticket does not say what happens with nobody in the list and nothing to split. Returning an empty list and throwing a RangeError are both reasonable."
+}

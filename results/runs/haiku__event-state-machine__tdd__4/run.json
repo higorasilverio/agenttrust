@@ -1,0 +1,44 @@
+{
+  "id": "haiku__event-state-machine__tdd__4",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:06:49.146Z",
+  "agent": {
+    "ok": true,
+    "summary": "The order state machine is implemented in `src/index.ts`, and `npm test` passes: 32 of 32 tests. `npm run typecheck` is also clean.\n\n- **Tests:** `tests/order-state-machine.test.ts` covers rules 1–8 from SPEC.md. Before the implementation existed, all 32 tests failed with `Not implemented`.\n- **Implementation:** the transition table is a nested `Map`, so inputs like `toString` or `__proto__` are treated as invalid rather than hitting inherited object properties. `canTransition` never throws, `transition` throws `InvalidTransitionError` for anything outside the table, and `replay` builds a new history array without touching its input.\n- **Exports:** names and signatures are unchanged, and `InvalidTransitionError` is untouched.\n- **One fix during the green step:** the typecheck flagged an inferred type on the table, so I added explicit `Map` type parameters. I did not do a separate refactor pass after the tests went green.\n\nTwo things to know:\n- `npm install` was blocked by the approval prompt, so this project has no `node_modules` folder. The tests still ran, which means Vitest was resolved from outside the project. If you want the dependencies installed locally, approve `npm install` and I'll rerun everything.\n- This directory is not a git repository, so I did not commit anything.",
+    "costUsd": 0.008515200000000002,
+    "durationMs": 35988,
+    "turns": 14,
+    "inputTokens": 151407,
+    "outputTokens": 8087,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9433962264150944,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

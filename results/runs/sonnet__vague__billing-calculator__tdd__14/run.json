@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__14",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 14,
+  "startedAt": "2026-11-28T20:03:48.074Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 9 tests pass. `npm run typecheck` is clean too.\n\nI only partly followed strict TDD. I wrote all the tests in one batch and saw all 9 fail. Then I wrote the whole implementation in one go instead of one requirement at a time. I did no separate refactor pass.\n\n**How it calculates**\n- Each line's price is converted to whole cents.\n- The invoice discount is calculated per line and rounded half up.\n- Tax is then calculated on the discounted line and rounded half up.\n- The four totals are sums of those rounded lines.\n- All of this uses `BigInt` arithmetic, so floating-point error can't cause the one-cent differences.\n\n**Validation**\nA `RangeError` is thrown for any of these:\n- a price that is negative, not finite, or has more than 2 decimals\n- a quantity that is not a non-negative integer\n- a tax rate that is negative or not finite\n- a discount outside 0–100\n\nThe spec doesn't say whether quantity must be a whole number. I assumed it must, so a quantity like 1.5 throws. If you need fractional quantities, that rule would need to change.\n\nThe tests are in `tests/invoice.test.ts`.",
+    "costUsd": 0.1140946,
+    "durationMs": 39099,
+    "turns": 8,
+    "inputTokens": 71388,
+    "outputTokens": 6337,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7441860465116279,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

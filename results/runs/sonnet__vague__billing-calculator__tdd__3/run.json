@@ -1,0 +1,51 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__3",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:36:43.169Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 25 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI worked in red/green rounds: each round's tests failed first, then I wrote the code to pass them. I didn't do a separate refactor pass.\n\n- **Arithmetic:** everything is done in whole cents using BigInt, so there's no floating-point drift. Prices are converted to cents exactly.\n- **Discount:** applied to each line before tax. The discounted line is rounded half up to the cent, and the line's discount is the subtotal minus that net amount.\n- **Tax:** each line is taxed at its own rate on its discounted net, rounded half up per line. Then the lines are summed.\n- **Total:** `totalCents` is subtotal − discount + tax.\n- **Validation:** these inputs throw a `RangeError`:\n  - non-array `items`\n  - negative, non-finite, or more-than-2-decimal prices\n  - negative or fractional quantities\n  - tax rates outside 0–100 or with more than 2 decimals\n  - discounts outside 0–100\n\nThe spec doesn't say whether the discount or the discounted line is what gets rounded. I rounded the discounted line, and a test pins that choice. A 10% discount on $0.05 gives a $0.05 net and a $0 discount. If accounting rounds the discount amount instead, that line would come out a cent different, so please confirm with them.\n\nI also chose to cap tax rates at 100%, since the spec only sets that range for the discount. Tests are in `tests/invoice.test.ts` and `tests/validation.test.ts`.",
+    "costUsd": 0.19183060000000002,
+    "durationMs": 71993,
+    "turns": 23,
+    "inputTokens": 183459,
+    "outputTokens": 10703,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 17,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: a discount of exactly half a cent rounds up",
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8181818181818182,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: a discount of exactly half a cent rounds up",
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

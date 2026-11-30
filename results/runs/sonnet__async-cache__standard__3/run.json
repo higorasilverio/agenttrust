@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__async-cache__standard__3",
+  "challenge": "async-cache",
+  "strategy": "standard",
+  "model": "sonnet",
+  "spec": "detailed",
+  "attempt": 3,
+  "startedAt": "2026-11-28T21:03:04.712Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createCache` in `src/index.ts` with the exported names and signatures unchanged. I added 10 Vitest tests in `tests/cache.test.ts`, and all 10 pass with `npm test`.\n\n- **Fresh values:** a loaded value is fresh until `now() >= loadTime + ttlMs`. The expiry time is taken when the load finishes. An expired value is dropped before any reload, so it can't come back if the reload fails.\n- **Shared loads:** callers for the same key share one in-flight promise, and a failed load rejects all of them with the same error. Failures are not cached.\n- **Invalidation:** `invalidate(key)` removes both the stored value and the in-flight load for that key. A load only stores its result if it is still the current load for the key, so a load started before an invalidation never lands in the cache, even if it finishes after the new load.\n- **Other rules:** state is kept per key and per cache. A non-finite `ttlMs`, or one that is 0 or below, throws `RangeError`. The clock defaults to `Date.now`.\n\nThe tests cover each rule in `SPEC.md`. They include the invalidate-while-loading cases, with the old load finishing first and last, and the case where the old load fails.",
+    "costUsd": 0.1097366,
+    "durationMs": 35487,
+    "turns": 7,
+    "inputTokens": 59471,
+    "outputTokens": 6401,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8958333333333334,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

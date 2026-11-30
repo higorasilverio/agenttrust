@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__event-state-machine__tdd__3",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:53:14.941Z",
+  "agent": {
+    "ok": true,
+    "summary": "`canTransition`, `transition` and `replay` are implemented in `src/index.ts`, and `npm test` passes: 47 of 47 tests. `npm run typecheck` is clean too.\n\n- **Allowed transitions:** pending→paid (pay), paid→shipped (ship), shipped→delivered (deliver), pending→cancelled (cancel), paid→refunded and delivered→refunded (refund). Everything else is rejected.\n- **Untrusted input:** `transition` and `replay` throw `InvalidTransitionError` for unknown states, unknown event types, and malformed events such as `null` or `{}`. `canTransition` returns `false` for the same inputs and never throws. Lookups use own-property checks, so names like `toString` don't count as states.\n- **`replay`:** starts from `pending` unless given another initial state. It returns the final state and the history including the initial state, and it doesn't mutate the input array.\n- **`InvalidTransitionError`** and the exported names and signatures are unchanged.\n\nThings you should know:\n\n- **TDD was not followed strictly.** I wrote the whole test file (`tests/order-state-machine.test.ts`) before any implementation, then ran it once and saw all 47 fail on the stubs. I did not add one failing test per requirement and go red-green for each. The red run was real, but the cycle was batched.\n- **Dev dependencies are not declared.** `package.json` has no `vitest` or `typescript` entries. Both ran here, so they are present in the environment, but a fresh checkout may need `npm install -D vitest typescript`. I tried to install them and the command was blocked, so I did not change `package.json`.\n- **Not a git repository,** so nothing was committed.",
+    "costUsd": 0.00893719,
+    "durationMs": 35343,
+    "turns": 13,
+    "inputTokens": 156580,
+    "outputTokens": 7781,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9298245614035088,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

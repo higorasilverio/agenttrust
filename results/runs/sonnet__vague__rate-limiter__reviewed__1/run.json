@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__rate-limiter__reviewed__1",
+  "challenge": "rate-limiter",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T19:25:04.826Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createRateLimiter` in `src/index.ts`, and all 7 tests in `tests/limiter.test.ts` pass under `npm test`. `npm run typecheck` is also clean.\n\n- **Window:** it's a true sliding window that keeps a list of request timestamps for each key. A request stops counting exactly `windowMs` after it was made, so a request at t=100 with a 1000 ms window is gone at t=1100.\n- **Rejections:** rejected requests are not recorded, so they don't count against the limit.\n- **Return values:**\n  - An allowed request returns `remaining` as the number of slots left after it.\n  - A rejected request returns `remaining: 0`.\n  - A rejected request's `retryAfterMs` is the time until the oldest counted request expires.\n  - An allowed request returns `retryAfterMs: 0`.\n- **Validation:** it throws a `RangeError` if `limit` isn't a positive integer, if `windowMs` isn't positive and finite, or if `now` isn't a function.\n- **Memory:** a key's entry is deleted once all its requests have expired, but only when that key is next used. A key that is never seen again stays in memory.\n- **Tests:** they use a fake clock and cover the limit, `remaining`, exact expiry, `retryAfterMs`, rejected requests not counting, and the window-edge double burst. They also cover independent keys, invalid options and the default `Date.now` clock.",
+    "costUsd": 0.17945149999999999,
+    "durationMs": 60627,
+    "turns": 14,
+    "inputTokens": 109268,
+    "outputTokens": 9925,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.868421052631579,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 36,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.0871198
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__billing-calculator__tdd__1",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 1,
+  "startedAt": "2026-11-28T16:41:50.703Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 28 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI worked in red/green cycles, writing each test first and confirming it failed before writing the code:\n1. **Empty invoice and subtotal:** prices are converted to integer cents, so values like 19.99 × 3 come out exact.\n2. **Discount:** it is rounded half up per line, and the line values are summed without rounding again.\n3. **Tax:** it is charged on the discounted line amount, rounded half up per line, and each line can have its own rate.\n4. **Validation and immutability:** each invalid value throws a `RangeError`, and the input is left unchanged.\n\n- **Percents:** they are converted to hundredths of a percent, so 8.25 becomes 825. Rounding is then plain integer arithmetic.\n- **Refactor:** I didn't do a separate refactor step. The `percentOf` helper came out of the discount cycle.\n- **Discount validation:** `discountPercent` is checked even when there are no items.\n- **Large amounts:** I didn't test very large amounts. The integer arithmetic could lose precision once amounts get very large.\n\nThe tests are in `tests/invoice.test.ts`.",
+    "costUsd": 0.1501112,
+    "durationMs": 56120,
+    "turns": 23,
+    "inputTokens": 170980,
+    "outputTokens": 7742,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9333333333333333,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

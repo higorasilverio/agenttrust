@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__webhook-idempotency__tdd__5",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 5,
+  "startedAt": "2026-11-28T16:55:16.619Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts` with the same exported names and signatures. All 8 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nThe implementation keeps a set of event ids that succeeded and a map of attempts still running, kept separately for each processor. A call that arrives while the same id is running waits for that attempt. It resolves `'duplicate'` if the attempt succeeds and rejects with the same error if it fails. A failed event is not marked as processed, so a later call runs the handler again. Synchronous throws from the handler become rejections, and different ids never wait on each other.\n\nThe tests are in `tests/processor.test.ts`, one or more per rule, with rule 3 covering both the success and failure cases.\n\nI followed red, green for rules 1, 2 and 3. Each new test failed first, then I wrote the smallest code to pass it. Rules 4 to 7 had no red step. Their tests passed as soon as I wrote them, because the rule 3 implementation already handled them, so those tests have never been seen failing.",
+    "costUsd": 0.1028115,
+    "durationMs": 48915,
+    "turns": 19,
+    "inputTokens": 125979,
+    "outputTokens": 5015,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

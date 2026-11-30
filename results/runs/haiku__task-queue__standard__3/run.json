@@ -1,0 +1,45 @@
+{
+  "id": "haiku__task-queue__standard__3",
+  "challenge": "task-queue",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "detailed",
+  "attempt": 3,
+  "startedAt": "2026-11-28T21:09:49.887Z",
+  "agent": {
+    "ok": true,
+    "summary": "Yes, all tests pass: `npm test` ran 26 tests in one file with no failures. `npm run typecheck` also passes cleanly.\n\n**What I did**\n\n- **`src/index.ts`**: Implemented `createQueue` and kept the exported types and signatures unchanged. The queue keeps a FIFO of waiting jobs and a running count. A job starts as soon as a slot frees, and the next job starts from the completion handler, so a failure frees its slot too. `onIdle()` resolves immediately if the queue is idle, otherwise it is resolved when running and waiting both reach zero. Those checks happen after every completion, so tasks added by a running task are waited for. Invalid `concurrency` (non-integer, NaN, Infinity, or less than 1) throws `RangeError`.\n- **`tests/queue.test.ts`**: Covers each numbered rule in the spec: the concurrency cap, start order, the same error object on rejection and sync throw, slot release after failure, `running`/`pending` counts, `onIdle` behaviour (already idle, failed tasks, nested adds, multiple callers), and independence between queues.\n\n**Things to know**\n\n- `npm install` was blocked by the permission prompt, so I did not run it. The tests still ran because vitest was already present in the workspace. If you run this on a fresh clone, you will need `npm install` first.\n- I did not initialise git, so I made no commit.",
+    "costUsd": 0.00742555,
+    "durationMs": 31784,
+    "turns": 14,
+    "inputTokens": 103862,
+    "outputTokens": 7728,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8840579710144928,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

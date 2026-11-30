@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__exponential-backoff__tdd__2",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 2,
+  "startedAt": "2026-11-28T16:45:13.235Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 31 Vitest tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in red, green, refactor cycles, one group of rules at a time. I ran each new test group and watched it fail before I wrote the code for it:\n\n1. **Rules 1 and 2:** the first success wins, `fn` gets attempt numbers starting at 1, and both sync throws and rejected promises count as failures.\n2. **Rules 3 and 6:** `maxAttempts` and `shouldRetry` decide whether to retry. The last error is the one that rejects, and `shouldRetry` isn't called after the final attempt.\n3. **Rules 4 and 5:** delays follow `min(maxDelayMs, baseDelayMs * factor^(n-1))` with a default factor of 2. A custom `sleep` is used when given, and `setTimeout` otherwise (tested with fake timers). There is no wait after the last attempt, after a success, or when `shouldRetry` says no.\n4. **Rule 7:** 14 invalid-option cases each reject with a `RangeError` without calling `fn`. Validation happens inside the async function, so it rejects rather than throwing synchronously. A boundary-values test passes.\n\nThe tests that stop retrying don't go through the default `setTimeout` sleep. The `setTimeout` path is only exercised by the one fake-timer test.\n\nI didn't do a separate refactor step, because the code was already small and clean once the tests were green. The tests are in `tests/retry.test.ts`.",
+    "costUsd": 0.17815609999999998,
+    "durationMs": 63049,
+    "turns": 23,
+    "inputTokens": 196346,
+    "outputTokens": 9608,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9354838709677419,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

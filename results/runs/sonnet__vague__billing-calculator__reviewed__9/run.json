@@ -1,0 +1,60 @@
+{
+  "id": "sonnet__vague__billing-calculator__reviewed__9",
+  "challenge": "billing-calculator",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 9,
+  "startedAt": "2026-11-28T19:55:06.065Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `calculateInvoice` in `src/index.ts` and added tests in `tests/invoice.test.ts`. All 7 tests pass with `npm test`.\n\n- **Calculation:** It uses exact integer (BigInt) arithmetic, so there are no floating-point errors. Each line is computed as price × quantity. The discount is applied to that line, rounded half up to the cent. Tax is then charged on the discounted line, also rounded half up. The invoice totals are the sums of the lines.\n- **Invalid input:** It throws `RangeError` for any of these:\n  - non-finite numbers\n  - a negative price, tax rate or quantity\n  - a price with more than 2 decimals\n  - a percent with more than 4 decimals\n  - a discount outside 0–100\n  - a non-integer quantity\n  - non-array `items`\n\nThe spec doesn't say whether quantity can be fractional, so I assumed it must be a non-negative integer. If you sell fractional quantities, that check needs to change.",
+    "costUsd": 0.2705872,
+    "durationMs": 90861,
+    "turns": 14,
+    "inputTokens": 116299,
+    "outputTokens": 16365,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 17,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: a discount of exactly half a cent rounds up",
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: a discount of exactly half a cent rounds up",
+    "rule 9: quantity 0 throws RangeError"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 37,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1601505
+  }
+}

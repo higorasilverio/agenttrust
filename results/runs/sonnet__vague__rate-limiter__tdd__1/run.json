@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__rate-limiter__tdd__1",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T17:32:28.170Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createRateLimiter` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 16 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in two red/green cycles instead of one cycle per SPEC requirement:\n1. **Validation and basic limiting.** The first tests covered options validation and allow/remaining counts. All 10 failed against the stub, then passed once I wrote the implementation.\n2. **Sliding window.** The next tests covered exact expiry, `retryAfterMs`, rejected requests not counting, the double-burst edge case and per-key isolation. Five failed first, then the expiry logic made them pass.\n\nOne test failed after that because I had written its expectation wrong: both requests were made at t=0, so both expire together and `remaining` should be 1. I fixed the test, not the code.\n\n**Behaviour:**\n- **Invalid options:** `limit` must be a positive integer and `windowMs` a positive finite number. Anything else throws a `RangeError`.\n- **Expiry:** a request stops counting exactly `windowMs` after it was made.\n- **Rejected requests:** they are not recorded, so they don't count against the limit.\n- **`retryAfterMs`:** it is 0 when a request is allowed. When rejected, it is the time until the oldest request in the window expires.\n- **Keys:** each key is tracked separately.\n\nI did not add cleanup for keys that stop sending requests, so their entries stay in memory. A key's old timestamps are only dropped the next time that key calls `tryAcquire`.\n\nMy first attempt to write the test file was blocked by the shell, so I wrote it with the Write tool. I also made one edit call with a wrong path, which failed and changed nothing.",
+    "costUsd": 0.1028145,
+    "durationMs": 38269,
+    "turns": 13,
+    "inputTokens": 109105,
+    "outputTokens": 4865,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8867924528301887,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

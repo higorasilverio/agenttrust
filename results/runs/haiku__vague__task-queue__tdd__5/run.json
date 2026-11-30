@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__task-queue__tdd__5",
+  "challenge": "task-queue",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T21:04:28.616Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the queue in `src/index.ts` and wrote 16 Vitest tests in `tests/queue.test.ts`. `npm test` passes (16/16) and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**What's implemented**\n- `createQueue({ concurrency })` throws `RangeError` unless concurrency is a positive integer.\n- `add(task)` runs tasks FIFO, never more than `concurrency` at once, and resolves or rejects with the task's outcome.\n- A failing task rejects only its own promise and does not stop the queue.\n- `running` and `pending` report live counts, and `onIdle()` resolves once nothing is running or waiting.\n\n**TDD notes**\n- I ran each group red first. The validation, concurrency, `running`/`pending`, and `onIdle` tests all failed against the stub or the placeholder implementation.\n- Two tests passed on their first run: \"rejects with the error of a failing task\" and \"does not let a failing task block or break the others\". The minimal `Promise.resolve().then(task)` implementation already satisfied them, so they are regression guards rather than true red-first tests. The FIFO-order test also passed before the scheduler existed for the same reason.\n- I refactored the scheduler into `startNext` and `onTaskSettled` helpers after the tests were green. Tests and typecheck still passed afterward.\n\nI did not commit anything, since the directory is not a git repository and you didn't ask for a commit.",
+    "costUsd": 0.010622640000000001,
+    "durationMs": 48365,
+    "turns": 21,
+    "inputTokens": 193516,
+    "outputTokens": 10558,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.96,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "haiku__webhook-idempotency__tdd__3",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:05:28.747Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 10 tests pass. The implementation is already minimal, so I didn't refactor further.\n\n## Summary\n\n`createProcessor` in `src/index.ts` now implements all seven rules in SPEC.md, and `npm test` passes: **10 of 10 tests, 1 file**.\n\n- **Red:** I wrote tests in `tests/processor.test.ts` covering rules 1–7 and ran `npm test` before writing any implementation. All 10 failed with `Not implemented`.\n- **Green:** I then wrote the implementation. It keeps a per-processor `Set` of completed ids and a `Map` of in-flight attempts. A repeat call during an attempt waits on that attempt. An async wrapper around the handler turns a synchronous throw into a rejection, so `process` never throws synchronously.\n- **Refactor:** Skipped, since the code was already minimal.\n\n## Deviations and gaps\n\n- **Test order:** I wrote all the tests in one batch before any implementation, not one rule at a time. Each rule still had a failing test before its code existed.\n- **Dependencies not declared:** `package.json` has no `devDependencies`. I ran `npm install -D vitest typescript`, but the permission check denied it, so I did not add them. `npm test` still ran, using Vitest 5.1.2 resolved from outside this project, so it may not work on another machine until the dependencies are declared. Run `npm install -D vitest typescript` to fix that.\n- **Typecheck not run:** I did not run `npm run typecheck`, because TypeScript was not available to this project.",
+    "costUsd": 0.00713186,
+    "durationMs": 28417,
+    "turns": 12,
+    "inputTokens": 119279,
+    "outputTokens": 6306,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

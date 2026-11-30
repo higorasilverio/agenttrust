@@ -1,0 +1,64 @@
+{
+  "id": "sonnet__vague__billing-calculator__reviewed__21",
+  "challenge": "billing-calculator",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 21,
+  "startedAt": "2026-11-28T20:17:44.948Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 32 tests now pass (my 7 plus the reviewer's 25), and typecheck is clean. All three failures were bugs in my code, so I changed no review tests.\n\n1. **Rounding once per line:** I had rounded twice, first the discounted amount and then the tax on that rounded amount. The spec says to round half up on each line, so I now compute the line total once from the exact discount and tax. For example, 100¢ at 50.5% off with 10% tax is exactly 54.45¢, which rounds to 54, not 55. `discountCents` is still `gross − round(discounted net)`. `taxCents` is the line total minus that net, so `total = subtotal − discount + tax` still holds.\n2. **Sub-cent price 1e-9:** My 2-decimal check used a 1e-6 tolerance, so tiny values passed as 0. It now requires `Math.round(v*100)/100 === v` exactly. This still accepts prices like 19.99 and rejects 1.005.\n3. **Discount of 1e-9:** The same check was used for the discount, so the same fix covers it.",
+    "costUsd": 0.3942386,
+    "durationMs": 97750,
+    "turns": 19,
+    "inputTokens": 206015,
+    "outputTokens": 15386,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 17,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: a discount of exactly half a cent rounds up",
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7669902912621359,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: a discount of exactly half a cent rounds up",
+    "rule 9: quantity 0 throws RangeError"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 25,
+    "reviewFailures": [
+      "rounds once per line: discount and tax on the exact value",
+      "tiny sub-cent price 1e-9 is rejected",
+      "tiny discount 1e-9 is rejected"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.11909
+  }
+}

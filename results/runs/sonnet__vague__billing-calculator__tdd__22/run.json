@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__22",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 22,
+  "startedAt": "2026-11-28T20:18:57.628Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts` with its exported names and signatures unchanged. All 22 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in red-green cycles: subtotal, then per-line tax, then per-line discount, then validation. For each one I wrote the tests, saw them fail, then wrote the code. I did no refactoring after the last green run.\n\n- **Exact arithmetic:** prices become whole cents, and the percent maths uses `BigInt`, so there's no floating-point drift.\n- **Rounding:** each line's discount is rounded half up first. Tax is then computed on the discounted line and rounded half up. Lines are summed afterwards.\n- **Total:** `totalCents` is the subtotal minus the discount plus the tax.\n- **`RangeError` cases:** it throws for the following.\n  - `items` that isn't an array.\n  - Negative, `NaN` or infinite prices.\n  - Prices with more than 2 decimals.\n  - Quantities that aren't non-negative integers.\n  - Tax rates below 0.\n  - Discounts outside 0–100.\n\nThe spec doesn't say what counts as invalid, so these limits are my reading of it:\n- Quantity must be a whole number.\n- Percentages are limited to 4 decimal places, so 8.875 works but 8.00001 throws.\n- There's no upper limit on tax rate.\n\nThe tests are in `tests/invoice.test.ts`.",
+    "costUsd": 0.17295939999999999,
+    "durationMs": 60961,
+    "turns": 19,
+    "inputTokens": 162063,
+    "outputTokens": 9616,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8043478260869565,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

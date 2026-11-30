@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__standard__1",
+  "challenge": "async-cache",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:37:52.551Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the cache in `src/index.ts` and added 20 Vitest tests in `tests/cache.test.ts`. `npm test` passes all 20, and `npm run typecheck` is clean.\n\n**What the implementation does**\n- **TTL:** A loaded value is served while `now() - loadStart < ttlMs`. The TTL is measured from when the load started, which is the conservative choice. At exactly `ttlMs` elapsed, the value is treated as expired.\n- **Single-flight:** Concurrent `get`s for the same key share one in-flight loader call.\n- **Failures:** Errors go to every caller waiting on that load, and the entry is removed so the next `get` retries. Synchronous throws from the loader are also turned into rejections.\n- **Invalidate:** `invalidate(key)` removes the entry, including an in-flight load. A late-finishing old load does not write into the cache, and a `get` after invalidate always starts a fresh load.\n- **Validation:** `RangeError` is thrown for a non-object `options`, a `ttlMs` that is not a number, NaN, or negative, and a `now` that is not a function. `ttlMs: 0` and `Infinity` are accepted.\n\nExported names and signatures are unchanged.\n\n**Choices to confirm**\n- Expiry is strict (`<` `ttlMs`), so a value is stale at exactly `ttlMs`. Say if the spec means \"still valid at exactly `ttlMs`\".\n- The TTL is measured from load start, not from when the loader resolved.",
+    "costUsd": 0.0071544500000000006,
+    "durationMs": 30238,
+    "turns": 8,
+    "inputTokens": 113106,
+    "outputTokens": 7292,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8507462686567164,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

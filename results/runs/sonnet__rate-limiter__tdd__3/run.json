@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__rate-limiter__tdd__3",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 3,
+  "startedAt": "2026-11-28T16:48:55.971Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createRateLimiter` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 20 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked one rule at a time: write the test, run it and see it fail, then write the smallest code to pass. The cycles were:\n1. **Validation (rule 7):** 11 tests, all failed first.\n2. **Allow, reject and remaining (rules 1 and 4):** one test, failed first.\n3. **Sliding window (rules 1–3):** the exclusive window start, no double burst at the window edge, slots freeing on expiry, and rejected requests not using a slot or extending the wait. Four tests, all failed first.\n4. **Key independence and clock (rules 5 and 6):** key independence and clock clamping failed first. The default-`Date.now` test passed straight away, because I had already wired `Date.now` in as the default clock in cycle 2.\n\nI read \"time never goes backwards\" as: if `now()` returns a value lower than one already seen, the limiter uses the highest value seen so far. This is tracked across all keys. If you meant something else, such as throwing on a backwards clock, that is a small change.\n\nEach key's timestamps are stored in an array and old ones are removed with `shift()`. That is fine at typical limits. Entries for keys that stop making requests are never removed from the map, so memory grows with the number of distinct keys. I did not do a refactor pass.\n\nThe tests are in `tests/limiter.test.ts`.",
+    "costUsd": 0.1408665,
+    "durationMs": 51320,
+    "turns": 21,
+    "inputTokens": 153672,
+    "outputTokens": 7443,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9215686274509803,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

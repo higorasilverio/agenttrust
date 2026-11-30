@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__event-state-machine__standard__4",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:55:35.536Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented the order state machine in `src/index.ts` and added 32 Vitest tests in `tests/index.test.ts`. `npm test` passes all 32, and `npm run typecheck` is clean.\n\n**Transitions:**\n- `pay`: pending → paid\n- `ship`: paid → shipped\n- `deliver`: shipped → delivered\n- `cancel`: pending → cancelled\n- `refund`: paid → refunded, delivered → refunded\n\n**Behaviour:**\n- `canTransition` returns a boolean and never throws, even for unknown or malformed values.\n- `transition` throws `InvalidTransitionError` for any disallowed or malformed input. Malformed means a non-object event, a missing or unknown `type`, or an unknown current state.\n- `replay` starts from `pending` by default and returns the final state plus the history, which begins with the initial state. It throws `InvalidTransitionError` on the first bad event, on a non-array event list, or on an invalid initial state.\n- The exported names and signatures are unchanged, and `InvalidTransitionError` keeps its original shape.\n\n**Choices I made:**\n- The spec says \"refund\" applies to a paid order that has not shipped, or a delivered order. I read this as paid → refunded and delivered → refunded only.\n- A malformed value that cannot be converted to a string, such as an object whose `toString` throws, is reported as `<unprintable>` in the error message. This keeps the error type consistent.\n\n**Not done:** I did not add `vitest` or `typescript` to `package.json`. The install needed approval and was not granted. `npm test` works here, so Vitest is already available in the environment. Running `npm install --save-dev vitest typescript` would record them in the manifest so a fresh clone can run the tests.",
+    "costUsd": 0.008142580000000002,
+    "durationMs": 34270,
+    "turns": 13,
+    "inputTokens": 162395,
+    "outputTokens": 7795,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8666666666666667,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

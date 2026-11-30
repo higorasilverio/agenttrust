@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__task-queue__standard__2",
+  "challenge": "task-queue",
+  "strategy": "standard",
+  "model": "sonnet",
+  "spec": "detailed",
+  "attempt": 2,
+  "startedAt": "2026-11-28T21:03:04.377Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createQueue` in `src/index.ts`, and all 5 Vitest tests pass with `npm test`. `npm run typecheck` also passes.\n\n- **Implementation:** It follows the nine rules in SPEC.md. The exported names and signatures are unchanged.\n- **Tests:** They are in `tests/queue.test.ts`. They cover:\n  - the `RangeError` for invalid concurrency\n  - the concurrency limit and start order\n  - the slot being freed as soon as a task finishes\n  - resolved values and rejections with the same error object, including a synchronous throw\n  - `onIdle` when the queue is already idle, after failed tasks, and with tasks added by other tasks\n  - several `onIdle` callers at once\n  - separate state for separate queues",
+    "costUsd": 0.0800556,
+    "durationMs": 26015,
+    "turns": 7,
+    "inputTokens": 52167,
+    "outputTokens": 4268,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9444444444444444,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

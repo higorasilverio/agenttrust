@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__exponential-backoff__standard__5",
+  "challenge": "exponential-backoff",
+  "strategy": "standard",
+  "model": "sonnet",
+  "attempt": 5,
+  "startedAt": "2026-11-28T16:53:57.589Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `retry` in `src/index.ts` with the same exported names and signatures. All 12 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nThe function follows the spec:\n- It validates the options first and rejects with a `RangeError` without calling `fn`.\n- It runs `fn(attempt)` starting at attempt 1, and treats a synchronous throw the same as a rejected promise.\n- It stops retrying when `maxAttempts` is reached or `shouldRetry` returns false, and then rejects with the last error. It does not wait after the final attempt.\n- The delay after failed attempt `n` is `min(maxDelayMs, baseDelayMs * factor^(n-1))`, with `factor` defaulting to 2. It uses `options.sleep` when given and `setTimeout` otherwise.\n\nThe tests are in `tests/retry.test.ts`. They cover:\n- first-try success;\n- capped exponential delays;\n- a custom factor;\n- rejection with the last error and no final wait;\n- `shouldRetry`;\n- the default `setTimeout` path, using fake timers;\n- seven invalid-option cases.",
+    "costUsd": 0.075821,
+    "durationMs": 24548,
+    "turns": 6,
+    "inputTokens": 40408,
+    "outputTokens": 4115,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8113207547169812,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

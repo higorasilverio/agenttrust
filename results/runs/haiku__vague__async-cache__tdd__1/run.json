@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__tdd__1",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:37:52.555Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 17 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What's in place**\n- `src/index.ts`: `createCache(loader, options)` with the same exported names and signatures as before.\n  - `get` serves a cached value until `ttlMs` has passed, then reloads it.\n  - Concurrent `get`s for the same key share one loader call.\n  - A failed load is not stored, so the next `get` tries again. Every concurrent caller gets the error.\n  - `invalidate(key)` drops the cached value. A load that was already in flight when the price changed cannot store its result, and `get` after `invalidate` does not join that old load.\n  - Invalid options throw `RangeError`: `ttlMs` must be a number `>= 0`, and `now`, if given, must be a function.\n- `tests/cache.test.ts`: 17 Vitest tests in four groups (get/TTL, concurrency, invalidate, failures and option validation).\n\n**TDD record**\n- I wrote each group's tests first and ran them to see them fail, then wrote the smallest code to pass.\n- The first group failed 4/4 on the stub. The concurrency test failed 1/1 before the in-flight sharing was added. The invalidate test failed 1/1 before the generation guard was added. The option tests failed 5/5 before the validation was added.\n- The failure tests passed as soon as I wrote them, because propagating the error and not caching it came for free. I kept them as checks on the spec, but they did not go red first.\n- I did not do a separate refactor pass. The code was clean at each green step.\n\n**Choices the spec left open**\n- An entry is fresh while `now() - loadedAt < ttlMs`. At exactly `ttlMs` it is considered expired.\n- `loadedAt` is the time the load finishes, not the time it starts.\n- `ttlMs: 0` is accepted and effectively disables caching. `Infinity` is also accepted, meaning never expire.\n\nThis directory is not a git repository, so I did not commit anything.",
+    "costUsd": 0.01169372,
+    "durationMs": 51706,
+    "turns": 21,
+    "inputTokens": 204342,
+    "outputTokens": 12036,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9272727272727272,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

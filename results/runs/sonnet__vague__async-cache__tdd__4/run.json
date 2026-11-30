@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__async-cache__tdd__4",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:49:59.196Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createCache` is implemented in `src/index.ts` and all 17 tests pass with `npm test`. `tsc --noEmit` is clean too. I worked in red, green order, one requirement at a time, and watched each new test fail before writing the code for it. I did no separate refactor pass.\n\nThe tests are in `tests/cache.test.ts` and cover:\n- **Caching and TTL:** a value is served from cache until it is `ttlMs` old. At exactly `ttlMs` it counts as expired and is reloaded.\n- **Concurrent requests:** simultaneous `get`s for the same key call the loader once. Different keys load independently.\n- **Failures:** a loader error reaches every waiting caller and is not cached, so the next `get` retries. A loader that throws synchronously is treated the same way.\n- **`invalidate`:** it removes only that key. If a load is still running when `invalidate` is called, the next `get` starts a fresh load. The old load can't overwrite or evict the fresh entry, even if it later succeeds or fails.\n- **Options:** a `ttlMs` that is not a positive finite number, a non-function `now`, or missing options throws a `RangeError`.\n\nThe TTL is counted from when the load started, not when it finished. That means a slow load leaves slightly less usable time.",
+    "costUsd": 0.1344753,
+    "durationMs": 49508,
+    "turns": 23,
+    "inputTokens": 163715,
+    "outputTokens": 6815,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8727272727272727,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

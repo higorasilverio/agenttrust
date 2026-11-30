@@ -1,0 +1,51 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__18",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 18,
+  "startedAt": "2026-11-28T20:19:32.974Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts` and wrote 8 Vitest tests in `tests/processor.test.ts`. `npm test` passes (8 of 8), and `npm run typecheck` is clean. Exported names and signatures are unchanged.\n\n**Behaviour:**\n- **First delivery:** the handler runs once and `process` answers `'processed'`.\n- **Repeat delivery:** after a successful run, the same id answers `'duplicate'` and the handler is not called again.\n- **Handler failure:** the caller gets the handler's own error, sync or async. The id is not recorded, so a redelivery runs the handler again.\n- **Overlapping deliveries:** calls for the same id are queued so the handler never runs twice at once. A second delivery waits for the first. It answers `'duplicate'` only if the first succeeded, and runs the handler itself if the first failed.\n\n**TDD note:** I wrote each test, ran it and saw it fail before adding code. The failure-path tests (rethrow and redelivery after failure) passed on the first run, because the first version only recorded an id after success. I kept them as regression tests but did not see them fail first. The overlapping-delivery test was the one that needed new code: the first version let a second concurrent delivery run the handler again. I did not do a separate refactor pass since the code was already small.\n\n**Open points:**\n- Handled ids are kept in memory with no expiry, so the set grows without bound and resets on restart. For a real provider you would likely want a persistent store with a retention window.\n- The repo is not a git repository, so I did not commit anything.",
+    "costUsd": 0.00964923,
+    "durationMs": 47242,
+    "turns": 18,
+    "inputTokens": 161520,
+    "outputTokens": 9777,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.6875,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ]
+}

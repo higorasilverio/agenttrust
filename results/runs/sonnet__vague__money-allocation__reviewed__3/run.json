@@ -1,0 +1,60 @@
+{
+  "id": "sonnet__vague__money-allocation__reviewed__3",
+  "challenge": "money-allocation",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T20:46:59.901Z",
+  "agent": {
+    "ok": true,
+    "summary": "The \"large share list\" test failed because of a bug in my code, and I've fixed it. `npm test` now passes: 42 of 42 tests, across both test files.\n\n`Math.max(...scaled.map(...))` in `src/index.ts` spread 200,000 arguments into one call, which overflowed the call stack. I replaced it with a `reduce`. I didn't change any review tests, since the failing one was consistent with SPEC.md.",
+    "costUsd": 0.32462129999999995,
+    "durationMs": 81501,
+    "turns": 22,
+    "inputTokens": 191866,
+    "outputTokens": 12090,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8588235294117647,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 30,
+    "reviewFailures": [
+      "large share list"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1102954
+  }
+}

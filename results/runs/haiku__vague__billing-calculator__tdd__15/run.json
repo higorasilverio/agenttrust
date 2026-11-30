@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__15",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 15,
+  "startedAt": "2026-11-28T20:09:49.900Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts` with the existing exported names and signatures. `npm test` passes all 22 tests, and `npm run typecheck` is clean.\n\nThe tests are in `tests/calculateInvoice.test.ts`, and they cover:\n- **Subtotal:** empty invoice, and exact cent sums.\n- **Tax:** half-up rounding per line, per-line rates, and a float edge case (1.15).\n- **Discount:** applied per line before tax, with half-up rounding.\n- **Validation:** `RangeError` for bad prices, quantities, tax rates, and discounts. A 100% discount is accepted.\n\nDecisions I made where the spec was silent:\n- **Quantity** must be a non-negative integer. The spec doesn't say whether fractional quantities are allowed.\n- **Percentages** (tax and discount) must be between 0 and 100 inclusive.\n- **Unit price** must be non-negative and have at most 2 decimal places. Anything more is rejected rather than rounded.\n\nTDD caveats, stated plainly:\n- The red step was real for the subtotal, tax, discount and validation requirements.\n- The float-edge test passed on its first run, so it never went red. It checks behaviour the decimal arithmetic already gave.\n- Fractional and NaN quantities already threw a `RangeError` by accident (from `BigInt()`), so those tests passed before I added explicit checks. The explicit checks are in place now.\n\nThe project is not a git repository, so I did not commit anything.",
+    "costUsd": 0.015089700000000003,
+    "durationMs": 69580,
+    "turns": 22,
+    "inputTokens": 393747,
+    "outputTokens": 13821,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

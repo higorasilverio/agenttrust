@@ -1,0 +1,44 @@
+{
+  "id": "haiku__rate-limiter__tdd__1",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 1,
+  "startedAt": "2026-11-28T16:58:03.231Z",
+  "agent": {
+    "ok": true,
+    "summary": "The rate limiter is implemented in `src/index.ts`, and `npm test` passes all 21 tests. `npm run typecheck` is also clean.\n\n- **Implementation:** `createRateLimiter` keeps allowed timestamps per key. On each call it drops those at or before `t - windowMs` and then allows the request if fewer than `limit` remain. Rejected requests are never stored. Exported names and signatures are unchanged.\n- **Tests:** `tests/rate-limiter.test.ts` has one group per SPEC rule.\n- **Red step:** I wrote the tests first and ran them. All 21 failed with `Not implemented`. I then wrote the implementation in one pass rather than rule by rule, so the red/green cycle was not strictly per rule. I skipped a refactor because the code was already small.\n\nChoices you may want to check:\n- **Backwards clock (rule 6):** the spec doesn't say what to do when `now()` returns an earlier time. I clamp to the latest time seen, so a request is evaluated at the newest time. The test for this is in the suite.\n- **Dependencies:** `package.json` had no Vitest or TypeScript dependency. I tried to install them with `npm install -D vitest typescript`, but the command was blocked for approval. `npm test` still ran, so Vitest is available in this environment, but I didn't record it in `package.json`. You should add it to `devDependencies` so the project is reproducible.",
+    "costUsd": 0.00910021,
+    "durationMs": 37594,
+    "turns": 13,
+    "inputTokens": 184408,
+    "outputTokens": 7568,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9183673469387755,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

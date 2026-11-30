@@ -1,0 +1,50 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__21",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 21,
+  "startedAt": "2026-11-28T20:17:15.027Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 22 tests pass. `tsc --noEmit` is clean too.\n\n**TDD process:** I wrote all the tests first and ran them, and all 22 failed against the \"Not implemented\" stub. I then wrote the implementation and all 22 passed. I wrote the full test file before any implementation instead of one test per requirement. Nothing needed refactoring after going green.\n\n**How it calculates:**\n- **Cents:** Prices, discount and tax rates are converted to integers. Discount and tax percentages are handled to 4 decimal places, so there is no floating-point drift.\n- **Per line:** Each line is `price × quantity`. The discount is rounded half up per line, then tax is applied to the discounted amount and also rounded half up per line. The invoice totals are the sums of the lines.\n- **Total:** `totalCents = subtotal − discount + tax`.\n\n**Validation:** It throws a `RangeError` for the following:\n- non-array `items`\n- negative, `NaN` or infinite price\n- price with more than 2 decimals\n- negative or fractional quantity\n- negative or `NaN` tax rate\n- discount outside 0–100\n- amounts large enough to lose integer precision\n\nThe spec doesn't say whether a quantity of 0 is valid, so I allowed it. Tests are in `tests/invoice.test.ts`.",
+    "costUsd": 0.12910939999999999,
+    "durationMs": 43883,
+    "turns": 8,
+    "inputTokens": 74727,
+    "outputTokens": 7364,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 17,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 2: large amounts stay exact",
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8024691358024691,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": false,
+  "falseGreen": true,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

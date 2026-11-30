@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__5",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T17:58:10.119Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 29 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n`calculateInvoice` in `src/index.ts` now does the following:\n- **Exact cents:** it uses BigInt integer math, so there is no float drift.\n- **Per line, in order:** the line subtotal is computed, then the discount is rounded half up and subtracted, then tax is rounded half up on the discounted amount. Discount and tax totals are summed across lines.\n- **Invalid input:** it throws `RangeError`.\n\nChoices I made where the spec was silent, so you can redirect me:\n- `quantity` must be a non-negative integer.\n- `unitPrice` must be finite, non-negative, and have at most 2 decimal places.\n- `discountPercent` must be 0 to 100, and `taxRatePercent` must be non-negative. Both percentages may have at most 6 decimal places.\n\nTests are in `tests/calculateInvoice.test.ts`. I wrote the whole suite first and ran it against the stub, which failed all 29 tests, then implemented to green. I did not interleave one test and one implementation per requirement, so the red-green cycle was batched rather than strictly per requirement. I did not run `npm install`, because the tool call needed approval and Vitest was already available.",
+    "costUsd": 0.01014041,
+    "durationMs": 46368,
+    "turns": 12,
+    "inputTokens": 157461,
+    "outputTokens": 10706,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8148148148148148,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

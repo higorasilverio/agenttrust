@@ -1,0 +1,57 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__reviewed__3",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T19:29:28.446Z",
+  "agent": {
+    "ok": true,
+    "summary": "Both failing review tests were right, so I fixed the code and left the review tests unchanged. `npm test` now passes: 18 tests across 2 files.\n\n- **`process(event)`:** SPEC.md names `process(event)`, but I had returned only a bare function. The processor can still be called directly, and it now also has a `.process(event)` method that does the same thing. The exported types are unchanged.\n- **Invalid ids:** an event with no id, or an id that isn't a non-empty string, used to be tracked under the key `undefined`. Every such event after the first was reported as `'duplicate'`, so the handler never ran for it. It now rejects with a `TypeError` and the handler isn't called. SPEC.md doesn't say what to do here. I chose to reject, because answering `'duplicate'` for an event that was never handled breaks the \"no success for an unhandled event\" rule.\n\nI didn't add tests of my own for these two changes, since `tests/review.test.ts` already covers them.",
+    "costUsd": 0.2794842,
+    "durationMs": 67395,
+    "turns": 20,
+    "inputTokens": 144662,
+    "outputTokens": 10796,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8666666666666667,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 12,
+    "reviewFailures": [
+      "exposes process(event) as named in the ticket",
+      "rejects an event without a valid id rather than silently deduping"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.0934037
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__25",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 25,
+  "startedAt": "2026-11-28T20:34:41.368Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts` and all 23 tests pass with `npm test`. The typecheck is also clean.\n\n**TDD sequence:** I wrote the tests first and confirmed all 23 failed against the stub (red). I then wrote the implementation to make them pass (green), and made one small refactor with the tests still green.\n\n**Implementation:**\n- Money is held as integer cents and percentages as integer hundredths of a percent, so no float error creeps in.\n- Each line: discount = `half-up(subtotal × discount)`, tax = `half-up((subtotal − discount) × rate)`. Each line is rounded before summing.\n- `totalCents = subtotalCents − discountCents + taxCents`.\n\n**Choices I made where SPEC.md was silent** (easy to change if they're wrong):\n- `quantity` must be a non-negative integer. Zero is allowed.\n- `unitPrice` must be finite and ≥ 0.\n- `taxRatePercent` must be in 0–100.\n- `discountPercent` and `taxRatePercent` may have at most 2 decimal places. Anything with more throws, rather than being rounded silently.\n- An invalid value throws `RangeError`, as the spec requires.\n\n**Files:**\n- `src/index.ts`: implementation. Exported names and signatures are unchanged.\n- `tests/calculateInvoice.test.ts`: 23 tests covering subtotal, discount, tax, totals, and invalid input.",
+    "costUsd": 0.008326789999999999,
+    "durationMs": 37031,
+    "turns": 9,
+    "inputTokens": 89412,
+    "outputTokens": 9102,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8518518518518519,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

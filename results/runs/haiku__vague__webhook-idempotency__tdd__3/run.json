@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__3",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:54:48.637Z",
+  "agent": {
+    "ok": true,
+    "summary": "I wrote the tests and the implementation, but I could not run anything. The `npm install -D vitest typescript` command was denied by the permission system, so vitest is not installed and `npm test` has not run. I did not see the red or green results.\n\n**Changes**\n- `tests/processor.test.ts`: 10 Vitest tests covering each requirement in SPEC.md. They include the success path, duplicate handling, independent ids, sync handlers, handler errors (async and sync throws), redelivery after failure, concurrent duplicates while the handler is in flight, and separate state per processor.\n- `src/index.ts`: `createProcessor` keeps a map of attempts keyed by event id. A duplicate awaits the in-flight attempt, so it only answers `'duplicate'` after the handler succeeds, and it gets the error if the handler fails. A failed attempt is removed from the map so redelivery runs the handler again. The exported names and signatures are unchanged.\n\n**TDD status:** I wrote the tests before the implementation. Against the original stub, every test should fail with `Not implemented`, but I did not observe that run.\n\n**Not done**\n- Tests have not been run, so I can't confirm they pass.\n- `npm run typecheck` has not been run.\n\nTo finish, approve the install, or run these yourself:\n```\nnpm install -D vitest typescript\nnpm test\n```\n\n**Limitation:** handled event ids are kept in memory only. After a process restart, a redelivered event will run the handler again. The spec doesn't cover persistence, so I left it out. If you need that guarantee, the handled-id store needs to be durable.",
+    "costUsd": 0.00874973,
+    "durationMs": 44433,
+    "turns": 10,
+    "inputTokens": 126549,
+    "outputTokens": 9456,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__7",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 7,
+  "startedAt": "2026-11-28T19:52:45.257Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 8 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What changed**\n- `src/index.ts`: `createProcessor(handler)` keeps a map of runs keyed by event id. The first delivery runs the handler and returns `'processed'`. A repeat returns `'duplicate'` without running the handler. If the handler fails, the entry is removed, so a redelivery runs it again, and the caller gets the handler's error. Exported names and signatures are unchanged.\n- `tests/processor.test.ts`: 8 Vitest tests covering the spec. They include a synchronous handler throw, a retry after failure, and two overlapping deliveries of the same id, one where the handler succeeds and one where it fails.\n\n**Decisions to check**\n- **Overlapping duplicates:** a second delivery that arrives while the first is still running waits for that run. It gets `'duplicate'` if the run succeeds and the handler's error if it fails. This is how I read \"never a success answer for an event whose handler did not succeed.\"\n- **Refactor step:** the implementation was already minimal, so I made no refactor pass.\n\n**TDD note:** I wrote all 8 tests before any implementation and confirmed they failed against the stub (all 8 failed with `Not implemented`). I did not go one requirement at a time, so the red-then-green cycle was not repeated per requirement.\n\nThe project is not a git repository, so I did not commit anything.",
+    "costUsd": 0.005423239999999999,
+    "durationMs": 30082,
+    "turns": 7,
+    "inputTokens": 61791,
+    "outputTokens": 5373,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

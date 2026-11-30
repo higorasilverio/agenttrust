@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__exponential-backoff__tdd__1",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 1,
+  "startedAt": "2026-11-28T16:42:53.696Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 30 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in red/green cycles, grouped by rule, and watched each group of new tests fail before writing the code for it:\n1. **Rule 1:** the first success resolves, and the attempt number starts at 1.\n2. **Rules 2, 3 and 6:** failures from rejections and sync throws are retried. The last error is rejected, with no sleep after the last attempt and no `shouldRetry` call after it.\n3. **Rules 4 and 5:** the delays are `min(maxDelayMs, baseDelayMs * factor^(n-1))`, with a default factor of 2 and a cap. `options.sleep` is used when given, and `setTimeout` otherwise (tested with fake timers).\n4. **Rule 7:** 14 invalid-option cases each reject with a `RangeError` without calling `fn`, plus a boundary-values test.\n\nI did no refactoring, since the code was already small. The tests are in `tests/retry.test.ts`.",
+    "costUsd": 0.15567280000000003,
+    "durationMs": 54753,
+    "turns": 21,
+    "inputTokens": 161998,
+    "outputTokens": 8184,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9375,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

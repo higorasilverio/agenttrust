@@ -1,0 +1,60 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__19",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 19,
+  "startedAt": "2026-11-28T20:22:14.200Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, with tests in `tests/processor.test.ts`. `npm test` passes (8/8) and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**How it works**\n- A successful handler run marks the event id as handled. The next call for that id returns `'duplicate'` without running the handler.\n- If the handler throws or rejects, the caller gets that same error. The id is not marked as handled, so a redelivery runs the handler again.\n- Sync and async handler errors are both passed through.\n- If two calls for the same id arrive at once, only one runs the handler. The other waits for its outcome. If that attempt succeeds, the waiting call gets `'duplicate'`. If it fails, the waiting call retries the handler itself. I chose this so a failed attempt never produces a success answer.\n\n**Things to know**\n- Handled ids are kept in memory only. A process restart forgets them, so cross-restart idempotency needs persistent storage. The spec didn't mention persistence, so I didn't add it.\n- I didn't install dependencies. `npm install` needed approval, and `npm test` ran anyway, so `node_modules` was already present.",
+    "costUsd": 0.01103091,
+    "durationMs": 47199,
+    "turns": 22,
+    "inputTokens": 161578,
+    "outputTokens": 10982,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 15,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00597964
+  }
+}

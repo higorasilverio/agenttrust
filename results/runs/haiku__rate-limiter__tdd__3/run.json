@@ -1,0 +1,44 @@
+{
+  "id": "haiku__rate-limiter__tdd__3",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:04:19.902Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createRateLimiter` is implemented in `src/index.ts` with its exported names and signatures unchanged. `npm test` passes all 21 tests, and `npm run typecheck` is clean.\n\nTests are in `tests/rate-limiter.test.ts`, one group per rule in SPEC.md. I ran them red before writing code for rules 1, 4, 6 and 7. Rules 2 and 3 went green on their first run, because the window filter and the \"only record allowed requests\" logic I wrote for rule 1 already covered them. I wrote the rule 2 and 3 tests after that code existed, so they did not fail first.\n\nChoices I made:\n- **Window:** timestamps older than `t - windowMs` are dropped, which makes the window start exclusive (rule 2).\n- **Clock:** time is clamped to never go backwards (rule 6). If the clock regresses, the last recorded time is used.\n- **Validation:** `RangeError` is thrown for a non-integer or sub-1 `limit`, and for a `windowMs` that is non-finite or not positive (rule 7).\n- **Refactor:** after the tests were green I renamed a local variable and added comments. The tests stayed green.\n\nI did not run `npm install`, which needs approval here. The tests ran through the vitest already available to `npm test`.",
+    "costUsd": 0.013416079999999999,
+    "durationMs": 62824,
+    "turns": 31,
+    "inputTokens": 315724,
+    "outputTokens": 11452,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9333333333333333,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

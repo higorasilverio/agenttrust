@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__task-queue__tdd__4",
+  "challenge": "task-queue",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:58:43.618Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 19 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I did**\n- **Red:** I wrote `tests/queue.test.ts` (19 tests) covering each SPEC requirement: the `RangeError` on invalid concurrency, `add` resolving with the value or rejecting with the error, the concurrency cap, FIFO order, failures not blocking other tasks, `onIdle`, and `running`/`pending`. I ran them against the stub, and all 19 failed with `Not implemented`.\n- **Green:** I implemented `createQueue` in `src/index.ts` with the exported names and signatures unchanged.\n- **Refactor:** With the tests green, I removed an unneeded wrapper type. Tests and typecheck still pass.\n\n**Choices I made that you may want to check**\n- `concurrency` must be a positive integer. `Infinity`, `0`, negatives, `NaN`, and fractions all throw `RangeError`. If you want unlimited concurrency, that needs a separate option.\n- Tests were written together before the implementation rather than one requirement at a time. Each test was still confirmed failing before any implementation existed.\n- I did not commit anything, since this directory is not a git repository.",
+    "costUsd": 0.00717196,
+    "durationMs": 31748,
+    "turns": 13,
+    "inputTokens": 92582,
+    "outputTokens": 7188,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8983050847457628,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

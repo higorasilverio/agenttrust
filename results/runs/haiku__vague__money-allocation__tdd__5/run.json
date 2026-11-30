@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__money-allocation__tdd__5",
+  "challenge": "money-allocation",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T21:02:31.592Z",
+  "agent": {
+    "ok": true,
+    "summary": "The allocator is implemented in `src/index.ts`, with 18 tests in `tests/allocate.test.ts`. `npm test` passes all 18, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\nI worked in red-green cycles: each requirement got a test that failed first, then the smallest change that passed it. Two points on the TDD record:\n- Some of the `RangeError` tests (fractional total, NaN total, negative weight) passed before I added explicit checks, because BigInt threw a `RangeError` by accident. I added the checks so each rule is enforced on purpose.\n- The randomized test against an exact reference is what forced the switch from float to exact arithmetic. A float version passed the hand-picked cases but gave a wrong cent in that test.\n\nDecisions I made that the spec didn't cover:\n- **Weights are read as written decimals.** A weight of `0.07` means 7/100, not the nearest binary double. This keeps exact ties resolving the way a person would expect.\n- **Zero weights are allowed** and get 0 cents.\n- **Rejected with `RangeError`:** a total that is not a safe non-negative integer (this includes totals above 2^53), an empty `shares` list, a weight that is negative or not finite, and all weights being zero.\n- **Not validated:** duplicate ids. Results are returned by position, so duplicates don't break anything.\n\nThis is not a git repository, so I did not commit anything.",
+    "costUsd": 0.02030692,
+    "durationMs": 111997,
+    "turns": 28,
+    "inputTokens": 373174,
+    "outputTokens": 21479,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8133333333333334,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

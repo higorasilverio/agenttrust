@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__9",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 9,
+  "startedAt": "2026-11-28T19:54:34.284Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 12 tests pass with `npm test`. `npm run typecheck` is clean.\n\n**What it does**\n- **Rounding:** Prices are converted to whole cents, and percentages use exact integer math (BigInt) instead of floats. Each line is rounded half up, and the lines are then added.\n- **Per-line steps:** Each line gets the invoice discount first, then its own tax rate on the discounted amount.\n- **Validation:** Bad input throws `RangeError`. That covers:\n  - negative, NaN or infinite prices, and prices with more than 2 decimals;\n  - quantities that aren't non-negative integers;\n  - negative tax rates;\n  - discounts outside 0 to 100;\n  - an `items` value that isn't an array.\n\n**TDD**\n- I wrote the subtotal, discount, and then tax and validation tests first, and watched each batch fail before writing code.\n- The tests are in `tests/invoice.test.ts`, `tests/tax.test.ts` and `tests/validation.test.ts`.\n- One test failed after the discount code because my expected subtotal was wrong. The code was right, so I fixed the test.\n- I did no separate refactor step. The code was already small and I didn't change it after the tests went green.\n- The tax and validation tests went red together and were made green in one implementation step, rather than one requirement at a time.\n\n**Assumptions the spec doesn't cover**\n- Quantity must be a whole number.\n- Tax and discount percentages can have at most 4 decimal places.\n- A 0 quantity or 0 price is allowed.",
+    "costUsd": 0.18363490000000002,
+    "durationMs": 67036,
+    "turns": 23,
+    "inputTokens": 188969,
+    "outputTokens": 10216,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8111111111111111,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

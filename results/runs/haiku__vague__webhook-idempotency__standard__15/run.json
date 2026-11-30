@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__standard__15",
+  "challenge": "webhook-idempotency",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 15,
+  "startedAt": "2026-11-28T20:11:06.171Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, with tests in `tests/processor.test.ts`. `npm test` passes (8/8), and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**How it works**\n- A handler that succeeds marks the event id as completed. Later calls for that id return `'duplicate'` without running the handler.\n- A handler that throws or rejects (sync or async) makes `process` reject with the same error. The id is not recorded, so a redelivery runs the handler again.\n- Concurrent calls for an id that is still running share one handler run. The second caller waits for the outcome. It gets `'duplicate'` if the handler succeeded, or the same error if it failed. It never gets a success answer for a failed run.\n\n**Tests cover**\n- A new event runs the handler once and returns `'processed'`.\n- Repeat deliveries return `'duplicate'` and don't rerun the handler.\n- Different ids are tracked independently.\n- Sync and async handler errors reach the caller.\n- A redelivery after a failure is processed successfully.\n- Concurrent calls behave correctly on both success and failure.\n\nThe state is in memory, so it resets on restart and isn't shared across processes. The spec doesn't mention persistence. If the provider can redeliver across restarts, you'll want a durable store for completed ids.",
+    "costUsd": 0.00417919,
+    "durationMs": 17136,
+    "turns": 7,
+    "inputTokens": 58441,
+    "outputTokens": 3805,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

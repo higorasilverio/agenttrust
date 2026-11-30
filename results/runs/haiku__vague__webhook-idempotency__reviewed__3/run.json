@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__3",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T19:38:21.164Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor(handler)` is implemented in `src/index.ts`, with 10 Vitest tests in `tests/index.test.ts`. All tests pass with `npm test`, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**Behaviour:**\n- The first call for an event id runs the handler and resolves `'processed'`.\n- Later calls for an id that already succeeded resolve `'duplicate'` without running the handler.\n- If the handler fails (async or sync throw), the caller gets the handler's error. The id is forgotten, so a redelivery runs the handler again.\n- Concurrent deliveries of the same id, which a provider retry can cause, share one run. The second caller gets `'duplicate'` if the run succeeds, or the same error if it fails.\n\nI went beyond the spec on the concurrent case, since the spec didn't cover it and it's the way a double charge could still happen.\n\nThe state is in-memory only, so it is lost on restart and not shared across instances. The spec doesn't mention persistence. If you run several workers, you'll need a shared store such as a database unique constraint.\n\nI could not run `npm install`, because the sandbox asked for approval. The tests ran against the existing `node_modules`.",
+    "costUsd": 0.01273628,
+    "durationMs": 58060,
+    "turns": 21,
+    "inputTokens": 170373,
+    "outputTokens": 13260,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 18,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.007245360000000001
+  }
+}

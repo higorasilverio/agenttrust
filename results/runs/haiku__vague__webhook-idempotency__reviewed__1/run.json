@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__1",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T19:34:06.240Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 10 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I built**\n\n- **`src/index.ts`**: `createProcessor(handler)` keeps the exported names and signatures from the stub.\n  - A new event id runs the handler once and returns `'processed'`.\n  - An id that already succeeded returns `'duplicate'` without running the handler again.\n  - A failed handler rejects with its own error, and the id is not marked as handled, so a redelivery runs the handler again.\n  - Synchronous throws from the handler are treated the same as rejections.\n- **`tests/index.test.ts`**: covers the cases above, plus:\n  - sync handlers,\n  - independent ids,\n  - retry after failure,\n  - concurrent deliveries of an in-flight event (one run, the rest `'duplicate'`),\n  - concurrent deliveries when the run fails (every caller gets the error, none get success).\n\n**Choices I made that you may want to change**\n\n- A concurrent duplicate that arrives while the handler is still running waits for that run. It returns `'duplicate'` if the run succeeds and rejects with the same error if it fails. The spec didn't cover this case.\n- State is in memory only. A restart forgets handled ids, so this does not fully stop double charges across restarts. A durable store would be needed for that.\n\n**Not done:** I did not run `npm install`, because the sandbox asked for approval and I didn't retry it. `vitest` and `tsc` were already available, so the tests ran. If you want a clean install, run `npm install` yourself.",
+    "costUsd": 0.01277683,
+    "durationMs": 57206,
+    "turns": 20,
+    "inputTokens": 182601,
+    "outputTokens": 13149,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 17,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.007176889999999999
+  }
+}

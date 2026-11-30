@@ -1,0 +1,44 @@
+{
+  "id": "haiku__event-state-machine__standard__1",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "haiku",
+  "attempt": 1,
+  "startedAt": "2026-11-28T16:56:30.000Z",
+  "agent": {
+    "ok": true,
+    "summary": "`canTransition`, `transition` and `replay` are implemented in `src/index.ts`, and `npm test` passes: 30 tests in one file. `npm run typecheck` also passes.\n\n- **Implementation:** The transitions come from one table. Lookups check only the table's own keys, so runtime values like `\"toString\"`, `\"__proto__\"`, `null` or a malformed event throw `InvalidTransitionError` or return `false`, and never a `TypeError` or a false positive. `InvalidTransitionError` is unchanged.\n- **Tests:** `tests/index.test.ts` covers every row of the table, every other state/event pair, the runtime-garbage cases, the error's `state`/`eventType`, default and custom initial states, the stop at the first bad event, and that `replay` leaves its input unchanged.\n\nTwo things to check:\n- **Dependencies not saved:** `npm install --save-dev vitest typescript` was blocked by the permission check, so `package.json` still lists no devDependencies. `npm test` works anyway, so vitest resolves from somewhere outside this project, which I didn't verify. Run `npm install --save-dev vitest typescript` yourself to make the setup reproducible.\n- **Git commit:** This folder is not a git repository, so I didn't commit anything.",
+    "costUsd": 0.00765335,
+    "durationMs": 31449,
+    "turns": 12,
+    "inputTokens": 146345,
+    "outputTokens": 7307,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8695652173913043,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__task-queue__tdd__4",
+  "challenge": "task-queue",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:52:55.761Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createQueue({ concurrency })` is implemented in `src/index.ts`. All 12 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n- **Concurrency and order:** no more than `concurrency` tasks run at once, and they start in the order they were added. Each `add` returns the task's result or its error, including errors thrown synchronously.\n- **Failures:** a failing task doesn't block or break the others.\n- **`onIdle()`:** it resolves immediately when the queue is empty. Otherwise it waits for running and waiting tasks, and several callers can wait at once.\n- **Metrics:** `running` and `pending` are live getters.\n- **Invalid `concurrency`:** values below 1, non-integers, `NaN` and `Infinity` throw a `RangeError`. `Infinity` is rejected, so there is no \"unlimited\" setting.\n\n**TDD:** I wrote the tests in two batches rather than one at a time per requirement, and the first batch never failed as intended. I saw the first batch fail against the stub, then wrote only validation and a direct call that made it pass. I added the second batch (limits, order, `running`/`pending`, failure isolation, `onIdle`). Two of those tests failed, and I then wrote the real queue. Some tests in each batch passed straight away against the earlier code, so they didn't go through red first. I did no separate refactor step.\n\nThe tests are in `tests/queue.test.ts`.",
+    "costUsd": 0.116814,
+    "durationMs": 41008,
+    "turns": 14,
+    "inputTokens": 117724,
+    "outputTokens": 6201,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8571428571428571,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__event-state-machine__reviewed__4",
+  "challenge": "event-state-machine",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T19:29:56.224Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`, and all 38 tests pass under `npm test`.\n\n- **Transitions:** The allowed moves are pending→paid, pending→cancelled, paid→shipped, paid→refunded, shipped→delivered and delivered→refunded. Everything else throws `InvalidTransitionError`, including a refund from `shipped`.\n- **Untrusted data:**\n  - Lookups use `Map`, so names like `constructor` or `__proto__` can't match.\n  - Null events, non-string types, unknown states and a non-array `events` all throw `InvalidTransitionError`.\n  - An unknown `initial` state also throws.\n  - `canTransition` returns `false` for any bad input and never throws.\n- **`replay`:** It starts from `pending` by default and returns the final state plus the history, with the initial state first.\n- **Tests:** `tests/index.test.ts` checks all 30 state and event combinations, bad input, the error's `state` and `eventType` fields, and `replay`.",
+    "costUsd": 0.1730776,
+    "durationMs": 55067,
+    "turns": 14,
+    "inputTokens": 101313,
+    "outputTokens": 9373,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 115,
+    "passed": 115,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.7956989247311828,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 77,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.0706918
+  }
+}

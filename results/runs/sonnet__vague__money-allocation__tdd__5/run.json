@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__money-allocation__tdd__5",
+  "challenge": "money-allocation",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T20:56:42.580Z",
+  "agent": {
+    "ok": true,
+    "summary": "`allocate` is implemented in `src/index.ts`, and all 11 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI worked in two red/green cycles rather than one per requirement:\n- **Cycle 1:** I wrote a basic weighted-split test and saw it fail on the stub. Then I wrote the minimal floor-based split.\n- **Cycle 2:** I wrote the remaining tests together and saw 9 of 11 fail. Then I wrote the full implementation. I did no separate refactor pass.\n\n**How it works:** Each party gets its share rounded down. The leftover cents go one each to the parties that lost the most in rounding, and earlier parties win ties. The parts always sum to the total.\n\n**Arithmetic:** I used exact `BigInt` arithmetic, so large totals and decimal weights like 0.1 give exact ties instead of float errors.\n\n**Invalid input:** A `RangeError` is thrown for any of these:\n- a total that is negative, fractional, non-finite or not a safe integer;\n- an empty share list;\n- a negative, NaN or infinite weight;\n- weights that are all zero.\n\nThe spec doesn't say what to do with zero-weight parties. I made them receive 0 cents, and a test covers it.",
+    "costUsd": 0.091284,
+    "durationMs": 35133,
+    "turns": 13,
+    "inputTokens": 89469,
+    "outputTokens": 4622,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.810126582278481,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

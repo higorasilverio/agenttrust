@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__event-state-machine__tdd__2",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:50:02.317Z",
+  "agent": {
+    "ok": true,
+    "summary": "The implementation and tests are written, but **`npm test` has not been run and I can't say whether the tests pass.** Installing packages and running code were both blocked by the permission prompt in this session, and vitest isn't installed.\n\n**What's there**\n- `src/index.ts`: `canTransition`, `transition` and `replay` are implemented with a transition table. `InvalidTransitionError` and all exported names and signatures are unchanged.\n- `tests/order-state-machine.test.ts`: Vitest tests for each requirement in SPEC.md, covering allowed and rejected transitions, the never-throws rule for `canTransition`, `InvalidTransitionError` on bad states or events, and `replay` with default and custom initial states and history.\n\n**Red/green status**\n- I wrote the tests before the implementation. I did not get to see them fail, because I couldn't run anything.\n- The implementation is checked by reading only.\n\n**Decisions to review**\n- `Object.hasOwn` is used for lookups, so inherited keys like `toString` or `__proto__` are rejected.\n- For `replay`, an invalid initial state or a non-array `events` throws `InvalidTransitionError` with `eventType` set to `'replay'`. The spec doesn't cover these cases, so this is my choice.\n\n**To finish**\n1. `package.json` has no devDependencies. Run `npm install -D vitest typescript`.\n2. Run `npm test` and `npm run typecheck`. If anything fails, send me the output.\n\nI removed the temporary harness folder I had created inside the project.",
+    "costUsd": 0.01661493,
+    "durationMs": 77443,
+    "turns": 21,
+    "inputTokens": 381174,
+    "outputTokens": 16597,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8840579710144928,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

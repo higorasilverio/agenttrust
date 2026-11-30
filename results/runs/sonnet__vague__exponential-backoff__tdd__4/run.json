@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__exponential-backoff__tdd__4",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:41:05.982Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with its exported name and signature unchanged. All 21 tests in `tests/retry.test.ts` pass, and `npm run typecheck` is clean.\n\nI worked in red/green cycles: each group of tests failed first, then I wrote the minimal code. There was no separate refactor step because the code was already small. The cycles covered:\n- **First try:** success on the first try, with `fn` receiving attempt 1.\n- **Retries:** exponential backoff, attempt numbers, and giving up after `maxAttempts` with the last error and no sleep after the final attempt.\n- **Delay settings:** the `maxDelayMs` cap and a custom `factor`.\n- **`shouldRetry`:** it receives the error and attempt number, and stops retrying when it returns false.\n- **Option validation:** `RangeError` before `fn` or `sleep` is called.\n\nThe spec left a few things open, so these are my choices:\n- **Validation:** `maxAttempts` must be an integer of at least 1. `baseDelayMs` and `maxDelayMs` must be finite and at least 0. `factor`, if given, must be finite and at least 1.\n- **How the error is raised:** `retry` is an async function, so a `RangeError` comes back as a rejected promise, not a synchronous throw.\n- **`maxDelayMs` below `baseDelayMs`:** this is accepted, and the cap just applies.\n- **`shouldRetry`:** it isn't called after the final attempt, since no retry would follow.\n\nThe test for the default `setTimeout` sleep passed on its first run because the loop code from the previous step already covered it, so it never went red.",
+    "costUsd": 0.1305856,
+    "durationMs": 47406,
+    "turns": 20,
+    "inputTokens": 135108,
+    "outputTokens": 6762,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9333333333333333,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

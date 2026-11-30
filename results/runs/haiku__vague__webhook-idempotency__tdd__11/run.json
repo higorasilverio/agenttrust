@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__11",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 11,
+  "startedAt": "2026-11-28T20:01:32.651Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 9 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What's implemented in `src/index.ts`** (signatures unchanged):\n- The handler runs once per event id. A repeat returns `'duplicate'` and doesn't call the handler again.\n- If the handler throws or rejects, the caller gets that same error. The id is not recorded, so a redelivery runs the handler again.\n- A success answer is only given after the handler has succeeded.\n- If the same id arrives while the first call is still running, the second call waits for the first. If the first succeeds, the second gets `'duplicate'`. If the first fails, the second gets the same error.\n\n**TDD notes:**\n- The first group (once per id, `processed`/`duplicate`) went red on \"Not implemented\", then green with a minimal `Set`.\n- The failure-propagation and retry tests passed on their first run, so I never saw them fail. The minimal code already satisfied them.\n- The concurrency tests went red because both calls ran the handler. They went green after I added in-flight tracking.\n- I made no separate refactor pass, since the final code is short.\n\n**Choices you may want to change:**\n- A concurrent duplicate that finds the first attempt failing gets that error, rather than retrying the handler itself. This follows the spec's \"never a success answer\" rule.\n- State is in memory only. If the process restarts after a handler succeeds, the same event id will run again. For the double-charge problem, you'd want the processed-id record persisted somewhere shared, such as a database with a unique constraint. The spec doesn't cover that, so I didn't build it.\n\nThe project isn't a git repo, so I didn't commit anything. Tests are in `tests/processor.test.ts`.",
+    "costUsd": 0.008294439999999998,
+    "durationMs": 37030,
+    "turns": 18,
+    "inputTokens": 163121,
+    "outputTokens": 7727,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__reviewed__8",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 8,
+  "startedAt": "2026-11-28T19:54:01.673Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts` and wrote 5 tests in `tests/index.test.ts`. All 5 pass with `npm test`, and `npm run typecheck` is clean.\n\n- **Normal case:** the handler runs once per event id. The first call returns `'processed'` and repeat calls return `'duplicate'`.\n- **Handler failure:** the caller gets the handler's own error, whether the handler threw synchronously or rejected. The event is not marked as handled, so the provider's retry runs the handler again.\n- **Concurrent duplicates:** if the same id arrives while the first call is still running, the handler does not run a second time. The second call waits for the first. It returns `'duplicate'` if the first succeeds and rejects with the same error if the first fails, so it never gets a false success.\n- **Limitation:** processed ids are kept in memory only, so they are lost on restart and not shared across instances. Preventing double charges across multiple servers would need a shared store such as a database or Redis.",
+    "costUsd": 0.1529794,
+    "durationMs": 48730,
+    "turns": 13,
+    "inputTokens": 81761,
+    "outputTokens": 8350,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 13,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.084567
+  }
+}

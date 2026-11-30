@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__2",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:33:57.381Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 18 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**TDD:** I did three red-green rounds.\n- **Subtotal:** I wrote the subtotal tests and saw them fail. A minimal implementation made them pass.\n- **Discount, tax and validation:** I wrote these tests together and saw 16 fail. I then wrote the rest of the implementation.\n- **Not split further:** I didn't split that second round into one test per rule. The discount, tax and validation code went in as one step, not as separate smallest-possible increments.\n- **Refactor:** I did no separate refactor step.\n\n**How it works:**\n- **Per-line order:** each line is converted to cents (`unitPrice × 100 × quantity`). The discount is taken off first, then that line's own tax rate is applied to the discounted amount.\n- **Rounding:** discount and tax are each rounded half up to the cent on every line, and the lines are then summed. The percentages use BigInt integer math, so cases like 1.15 at 10% tax come out right instead of hitting float error.\n- **Totals:** the result is `subtotal − discount + tax`.\n\n**Judgment calls the spec didn't cover:** it only says invalid input should throw `RangeError`, so I chose what counts as invalid.\n- **Prices:** a price is invalid if it is negative, not finite, or has more than 2 decimal places.\n- **Quantity:** a quantity must be a non-negative integer.\n- **Tax rate:** a tax rate must be non-negative and finite.\n- **Discount:** a discount must be between 0 and 100.\n- **Items:** `items` must be an array.\n- **Precision:** percentages are honoured to 4 decimal places.\n- **Amount limit:** totals that exceed the safe integer range also throw.\n\nIf finance wants different rules, for example fractional quantities, those checks are easy to change.",
+    "costUsd": 0.145768,
+    "durationMs": 53840,
+    "turns": 13,
+    "inputTokens": 109735,
+    "outputTokens": 8142,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7333333333333333,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__6",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 6,
+  "startedAt": "2026-11-28T19:47:35.246Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts` with the exported names and signatures unchanged. `npm test` passes all 6 tests, and `npm run typecheck` is clean.\n\n**What the spec requires and how it's covered** (all in `tests/processor.test.ts`):\n- **New event runs the handler and returns `'processed'`.** Red, then green.\n- **Repeat event id returns `'duplicate'` without running the handler.** Red, then green.\n- **Concurrent redelivery while the first run is in progress runs the handler once.** Red (the handler ran twice), then green. This case wasn't in my initial plan. The spec's \"once per event id\" rule needed it.\n- **Handler failure rejects with the handler's error and doesn't mark the event handled, so a retry runs the handler again.** This passed on the first run, with no code change. The original code only recorded the event after the handler's `await` succeeded, so I couldn't get a red for it honestly.\n- **Synchronous handler throw rejects with the same error.** Also passed on the first run, for the same reason.\n- **A concurrent duplicate gets the handler's error when the first run fails, never `'duplicate'`.** Also passed on the first run. The in-flight implementation already handles it.\n\n**Implementation:** a `Map` from event id to the run's promise. A repeat id awaits the existing run, so it gets `'duplicate'` on success or the same error on failure. A failed run is removed from the map so a provider redelivery can process it again.\n\n**Refactor:** I didn't do a separate refactor pass because the final code was already minimal and clear.\n\n**Limitation:** the handled state lives in memory. It is lost on restart and not shared across instances. The spec doesn't ask for durable storage, so I didn't add it. If the provider can redeliver after a deploy or across multiple servers, you'll need a shared store such as a database table keyed by event id.",
+    "costUsd": 0.00903203,
+    "durationMs": 42346,
+    "turns": 20,
+    "inputTokens": 178352,
+    "outputTokens": 8559,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

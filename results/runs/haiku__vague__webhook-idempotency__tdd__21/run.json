@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__21",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 21,
+  "startedAt": "2026-11-28T20:26:23.008Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 11 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I did (red, then green):**\n- I wrote `tests/processor.test.ts` first. Against the stub, all 11 tests failed with `Not implemented`.\n- I then added the smallest implementation in `src/index.ts` that made them pass. `createProcessor(handler)` and the exported types are unchanged.\n- I skipped a refactor step because the implementation was already minimal, and I did not change anything after going green.\n\n**How the spec is covered:**\n- The handler runs once per event id, and a repeat returns `'duplicate'` without running it again.\n- A handler failure, async or synchronous, reaches the caller as the same error object.\n- A failed event is forgotten, so the provider's redelivery runs the handler again. It answers `'processed'` only after a success.\n- Concurrent deliveries of the same id share one in-flight run. The second caller waits for it and gets `'duplicate'` on success, or the same error on failure, so it never gets a success answer early.\n\n**Choices you may want to review:**\n- The \"in-flight\" dedupe is in memory only. It works for one process, but it does not survive restarts or span multiple instances. If the provider can deliver to several instances, you will need a shared store.\n- Concurrent duplicates that arrive while the first attempt is running share that attempt's outcome, and I chose that behaviour.\n\nI did not commit anything, since the project is not a git repository and you didn't ask for a commit.",
+    "costUsd": 0.00615511,
+    "durationMs": 26842,
+    "turns": 8,
+    "inputTokens": 103230,
+    "outputTokens": 5788,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

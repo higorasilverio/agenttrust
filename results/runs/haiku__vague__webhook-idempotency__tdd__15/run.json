@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__15",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 15,
+  "startedAt": "2026-11-28T20:11:24.815Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 8 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What it does**\n- The handler runs once per event id. A repeat returns `'duplicate'` and skips the handler.\n- Handler errors (async or synchronous) reach the caller. A failed event is not recorded, so a redelivery runs the handler again.\n- A duplicate that arrives while the first run is still in progress waits for that run. It returns `'duplicate'` only if the run succeeds, and gets the same error if it fails.\n\n**TDD record**\n- I wrote each behaviour test and ran it before adding the code that satisfies it.\n- Three tests were red by assertion: the duplicate case, and the two concurrency cases. The first concurrency run timed out because the test helper only settled the last handler call; I fixed the helper so failures show as assertions.\n- Two tests passed on first run: rethrowing the handler error, and redelivery after a failure. The ordering I used for the first implementation already satisfied them, so I did not see them go red. I kept them as regression coverage.\n- No refactor was needed beyond the minimal code.\n\n**Choices to review**\n- Storage is in-memory (a `Set` for handled ids and a `Map` for in-flight runs). After a process restart, a redelivered event will run again, so the no-double-charge guarantee only holds within one process. If that matters for the payment case, the handled-id store needs to be durable, which I did not build because the spec doesn't mention it.\n- A concurrent duplicate that finds a failing in-flight run receives that error rather than retrying the handler itself. The provider's redelivery covers the retry.\n\nTests are in `tests/processor.test.ts`. The project is not a git repository, so I did not commit anything.",
+    "costUsd": 0.012347940000000002,
+    "durationMs": 74648,
+    "turns": 26,
+    "inputTokens": 268706,
+    "outputTokens": 11754,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

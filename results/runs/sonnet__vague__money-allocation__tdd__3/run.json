@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__money-allocation__tdd__3",
+  "challenge": "money-allocation",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T20:46:02.121Z",
+  "agent": {
+    "ok": true,
+    "summary": "That notification is for the earlier hung test run, the one caused by the infinite loop on `NaN`/`Infinity` weights. It was stopped and I haven't restarted it. The `pkill` I tried was blocked, so I can't say whether a stray vitest process is still running. The later `npm test` run finished normally with all 15 tests passing, so the result I reported stands.",
+    "costUsd": 0.12704249999999997,
+    "durationMs": 1819,
+    "turns": 1,
+    "inputTokens": 18076,
+    "outputTokens": 121,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8051948051948052,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

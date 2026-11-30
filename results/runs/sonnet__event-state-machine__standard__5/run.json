@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__event-state-machine__standard__5",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "sonnet",
+  "attempt": 5,
+  "startedAt": "2026-11-28T16:53:16.503Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`. All 38 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n- **Lookup:** All three functions use one transition table. Lookups only match the table's own keys, so strings like `\"constructor\"` or `\"__proto__\"` are treated as invalid rather than slipping through.\n- **`transition`:** It throws `InvalidTransitionError` for any unknown state or event type.\n- **`canTransition`:** It returns `false` for anything not in the table and never throws.\n- **`replay`:** It builds a new `history` array and does not touch its input. It throws on the first invalid event, and also if the initial state itself is invalid.\n- **Tests:** The tests are in `tests/order.test.ts`. They cover all 30 state and event combinations, the error's `state` and `eventType`, bad runtime strings, and `replay` behaviour including no mutation of the input.",
+    "costUsd": 0.0930981,
+    "durationMs": 29258,
+    "turns": 7,
+    "inputTokens": 68760,
+    "outputTokens": 4998,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9024390243902439,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

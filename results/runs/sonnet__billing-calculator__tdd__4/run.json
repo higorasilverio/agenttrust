@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__billing-calculator__tdd__4",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 4,
+  "startedAt": "2026-11-28T16:49:57.883Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, with the exported names and signatures unchanged. All 23 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI followed red/green in two batches, not strictly one rule at a time:\n1. **Empty input and subtotals:** I wrote the tests first and saw them fail. Then I wrote the minimal code, and they passed.\n2. **Everything else:** I wrote the remaining tests together and saw 20 of them fail. These covered discount, tax, half-up rounding, per-line sums, validation and not changing the input. Then I wrote the implementation, and all 23 passed.\n\nI did no separate refactor step.\n\n- **Exact arithmetic:** Prices and percents are converted to integer cents and hundredths of a percent. The discount and tax rounding then uses BigInt, so there are no floating point errors.\n- **Per-line rounding:** Discount and tax are rounded on each line, and the totals are plain sums with no second rounding.\n- **Validation:** The `RangeError` rules from SPEC.md are enforced, and the input is not modified.\n\nOne gap: the spec says `unitPrice` and the percent values have at most 2 decimal places. The code rounds anything beyond that instead of rejecting it, and I did not add a test for it.",
+    "costUsd": 0.1238814,
+    "durationMs": 45138,
+    "turns": 12,
+    "inputTokens": 94635,
+    "outputTokens": 6710,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8867924528301887,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

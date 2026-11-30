@@ -1,0 +1,4 @@
+{
+  "rule 3: concurrent callers all reject with the same error when the attempt fails": "The short ticket says the caller gets the handler's error and that nobody gets a success for a failed handler. It does not say what a caller does when it waits for an attempt that fails. Giving it the same error, or letting it run the handler again, both follow the ticket.",
+  "rule 4: after a concurrent failure, a retry runs the handler exactly once more": "The short ticket says the caller gets the handler's error and that nobody gets a success for a failed handler. It does not say what a caller does when it waits for an attempt that fails. Giving it the same error, or letting it run the handler again, both follow the ticket."
+}

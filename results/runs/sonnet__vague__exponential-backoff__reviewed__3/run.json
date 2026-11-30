@@ -1,0 +1,57 @@
+{
+  "id": "sonnet__vague__exponential-backoff__reviewed__3",
+  "challenge": "exponential-backoff",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T19:28:37.186Z",
+  "agent": {
+    "ok": true,
+    "summary": "Both failing tests pointed at a real gap in my code, so I fixed the code. All 52 tests pass (my 16 and the reviewer's 36), and typecheck is clean.\n\nMy validation didn't check `shouldRetry` or `sleep`, so a non-function value such as `'yes'` or `5` slipped through. It only failed later, or not at all, with a `TypeError` instead of the `RangeError` the spec requires up front. SPEC.md says wrong options fail with a `RangeError` before any work. `validate` in `src/index.ts` now rejects a `shouldRetry` or `sleep` that is defined but not a function.\n\nI didn't change any review tests.",
+    "costUsd": 0.3523908,
+    "durationMs": 85453,
+    "turns": 17,
+    "inputTokens": 155484,
+    "outputTokens": 14251,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8888888888888888,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 36,
+    "reviewFailures": [
+      "shouldRetry not a function",
+      "sleep not a function"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1314666
+  }
+}

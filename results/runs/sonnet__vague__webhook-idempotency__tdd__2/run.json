@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__2",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:36:06.869Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 5 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI worked test-first. Each new test failed before I wrote the code for it.\n\n- **Once per id:** the first call for an id returns `'processed'`. Later calls return `'duplicate'` and don't run the handler again.\n- **Handler failure:** the caller gets the handler's own error, whether it threw synchronously or rejected. A failed id is not recorded as handled, so the provider's retry runs the handler again.\n- **Same id arriving at the same time:** the second call waits for the first to finish. If the handler succeeds, the second call returns `'duplicate'`. If it fails, the second call gets the same error, so no caller is told \"success\" for an event that failed.\n\nHandled ids are kept in memory only, so they are lost on restart and aren't shared between server instances. If you run more than one instance, the double-charge can still happen across them. Fixing that needs a shared store such as Redis or a database.\n\nThe tests are in `tests/index.test.ts`.",
+    "costUsd": 0.07860439999999999,
+    "durationMs": 31562,
+    "turns": 12,
+    "inputTokens": 82705,
+    "outputTokens": 3846,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

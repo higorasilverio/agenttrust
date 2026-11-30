@@ -1,0 +1,44 @@
+{
+  "id": "haiku__rate-limiter__tdd__4",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:08:14.261Z",
+  "agent": {
+    "ok": true,
+    "summary": "The rate limiter is implemented in `src/index.ts`, with 19 Vitest tests in `tests/rate-limiter.test.ts`. `npm test` passes all 19, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**Implementation**\n- Each key keeps a list of allowed-request timestamps. Entries at or before `t - windowMs` are dropped, so the window start is exclusive (rules 1, 2).\n- Rejected requests are never stored, so they don't use a slot or extend the wait (rule 3).\n- `retryAfterMs` is the oldest counted timestamp plus `windowMs`, minus now (rule 4).\n- Keys are stored separately (rule 5).\n- The clock is `options.now` if given, otherwise `Date.now`.\n- Argument checks throw `RangeError` (rule 7).\n\n**Choices to review**\n- **Rule 6, \"time never goes backwards\":** I read this as clamping. If the clock returns an earlier value than before, the limiter uses the last seen time. The alternative is to throw; say if you want that.\n- **Vitest config:** `npm install` was blocked by the approval prompt, so I didn't run it. `npm test` still ran Vitest (v5.1.2) and the tests, but `node_modules` isn't in the folder. If you want a clean install, run `npm install` yourself.\n\n**TDD honesty:** I wrote failing tests before the code for the rules that needed new behavior: retry timing, monotonic clock, and validation. Rules 2, 3, 5, and the default-clock part of rule 6 already passed once the basic window logic existed, so I didn't observe them red. I left their tests in place as coverage, and the refactor step ran with all tests green.",
+    "costUsd": 0.010024760000000002,
+    "durationMs": 46139,
+    "turns": 22,
+    "inputTokens": 196931,
+    "outputTokens": 9525,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9361702127659575,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

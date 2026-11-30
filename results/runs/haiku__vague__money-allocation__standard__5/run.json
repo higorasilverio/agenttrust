@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__money-allocation__standard__5",
+  "challenge": "money-allocation",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T21:02:28.418Z",
+  "agent": {
+    "ok": true,
+    "summary": "`allocate` is implemented in `src/index.ts` and `npm test` passes: 22 tests in `tests/allocate.test.ts`. `npm run typecheck` is also clean. The exported names and signatures are unchanged.\n\nHow it works:\n- **Rounding:** each party gets its share rounded down. The leftover cents go one each to the parties with the largest remainders, and ties go to the earlier party. The parts always sum to `totalCents`.\n- **Exact math:** the arithmetic uses BigInt, so floating-point weights such as 0.1 and 0.2 can't shift a cent.\n- **Invalid input:** a `RangeError` is thrown for a negative, fractional, or unsafe `totalCents`; an empty share list; a weight that is negative, `NaN`, or infinite; and weights that are all zero.\n\nThe tests cover the spec's examples, the tie-break, zero weights, a randomized check that no cent is lost or created, and each error case.\n\nI could not run `npm install` because the command needed approval. The existing `node_modules` was already sufficient for the test and typecheck runs.",
+    "costUsd": 0.0069434300000000004,
+    "durationMs": 32213,
+    "turns": 13,
+    "inputTokens": 119655,
+    "outputTokens": 6929,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.813953488372093,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

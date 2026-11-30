@@ -1,0 +1,45 @@
+{
+  "id": "haiku__async-cache__standard__3",
+  "challenge": "async-cache",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "detailed",
+  "attempt": 3,
+  "startedAt": "2026-11-28T21:09:14.604Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createCache` in `src/index.ts` and wrote 25 Vitest tests in `tests/cache.test.ts`. All tests pass with `npm test`, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**How it works**\n- Each load is tracked as an in-flight entry for its key. Every caller that arrives while it runs gets the same promise, so the loader runs once.\n- A load may store its result only if it is still the current in-flight entry for its key. `invalidate` removes that entry, so an old load that finishes later is discarded, even if a newer load has already started.\n- Expired values are deleted before reloading, so an old value is never returned after its expiry, including when the reload fails.\n- Failures are never stored, so the next `get` calls the loader again.\n- A synchronous throw from the loader becomes a rejection. The loader is still called synchronously on the first `get`.\n\n**Choices I made where the spec was open**\n- A value is fresh while `now() < loadedAt + ttlMs`. At exactly `ttlMs` after the load finished, it counts as expired.\n- Freshness is measured from when the load finished, not when it started.\n- `ttlMs` validation rejects non-numbers, NaN, zero, negatives and infinities with a `RangeError`.",
+    "costUsd": 0.007567570000000001,
+    "durationMs": 31328,
+    "turns": 9,
+    "inputTokens": 89318,
+    "outputTokens": 8103,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9259259259259259,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

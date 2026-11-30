@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__tdd__3",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T20:48:20.660Z",
+  "agent": {
+    "ok": true,
+    "summary": "The cache is implemented in `src/index.ts`, and `npm test` passes: 12 of 12 tests. `npm run typecheck` is also clean.\n\nI followed red-green-refactor for each requirement, and each new test failed for the right reason before I wrote its code:\n\n- **TTL:** a value is reused until `ttlMs` has passed, then reloaded.\n- **Concurrent loads:** simultaneous `get`s for the same key share one loader call.\n- **Loader failures:** the caller gets the error, and the next `get` retries instead of replaying the failure.\n- **`invalidate`:** the next `get` reloads, even within the TTL. A load that started before the invalidate cannot write its old result back into the cache.\n- **Options:** `ttlMs` that is `NaN`, negative, or not a number throws `RangeError`.\n\nThe tests are in `tests/cache.test.ts`. The project is not a git repository, so I did not commit anything.\n\nChoices I made where the spec was open, so you can redirect me:\n- An entry expires once its age reaches `ttlMs` (so `ttlMs: 1000` is stale at exactly 1000 ms).\n- `ttlMs: 0` (never reuse) and `ttlMs: Infinity` (never expire) are both accepted.\n- A caller whose `get` started before `invalidate` can still receive the old value. Only the cache and later `get`s are guaranteed fresh.\n- `now` is not validated; a non-function will fail when it is first called.",
+    "costUsd": 0.012856959999999999,
+    "durationMs": 66341,
+    "turns": 28,
+    "inputTokens": 281415,
+    "outputTokens": 12063,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.926829268292683,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

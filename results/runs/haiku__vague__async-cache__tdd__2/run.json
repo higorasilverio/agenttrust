@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__tdd__2",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:42:41.593Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented `createCache` in `src/index.ts` and wrote 16 Vitest tests in `tests/cache.test.ts`. `npm test` passes (16/16) and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**What the tests cover**\n- **TTL:** a value is served from memory until `ttlMs` has passed, then reloaded. Keys are cached separately.\n- **Concurrency:** overlapping `get`s for the same key call the loader once.\n- **Errors:** callers get the loader's error, the failure is not kept, and overlapping callers all receive the same error.\n- **`invalidate`:** the next `get` reloads, and a `get` made after `invalidate` never joins a load that started before it. A stale load that finishes late is not written to the cache. Other keys are unaffected.\n- **Validation:** `ttlMs` that is negative or `NaN` throws `RangeError`. `0` is accepted.\n\n**TDD notes**\n- Every group was written test-first and seen failing before the implementation. Two exceptions:\n  - The loader-error tests passed on their first run, because the code already handled those cases. I kept them as coverage but they never went red.\n  - While reviewing my own code, I found a real bug: if the loader throws synchronously, the rejected promise stayed cached forever. I added a test, saw it fail, then fixed it.\n- The refactor step made no changes after the tests were green. I only reviewed the code.\n\n**Choices I made where the spec was open**\n- A value is fresh while the elapsed time is less than `ttlMs`, and expires at exactly `ttlMs`.\n- `ttlMs: Infinity` is allowed and means never expire.\n- Callers that started a `get` before `invalidate` still receive whatever their load returns. Only `get`s made after `invalidate` are guaranteed fresh. If you want those callers to receive the new value too, tell me and I'll change it.\n\nNothing was committed; the project is not a git repository.",
+    "costUsd": 0.015979260000000002,
+    "durationMs": 79813,
+    "turns": 29,
+    "inputTokens": 328834,
+    "outputTokens": 14977,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9090909090909091,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

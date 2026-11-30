@@ -1,0 +1,26 @@
+{
+  "name": "agenttrust",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Do green tests mean correct code when an AI agent writes both? A small reproducible benchmark.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "selfcheck": "node src/selfcheck.ts",
+    "bench": "node src/run.ts",
+    "report": "node src/report.ts",
+    "rescore": "node src/rescore.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/higorasilverio/agenttrust.git"
+  }
+}

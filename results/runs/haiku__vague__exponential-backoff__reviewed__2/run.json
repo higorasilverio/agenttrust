@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__exponential-backoff__reviewed__2",
+  "challenge": "exponential-backoff",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T19:35:42.131Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` and its tests are in `tests/retry.test.ts`. `npm test` passes all 24 tests, and `npm run typecheck` is clean.\n\n**Implementation**\n- Delay before retry n is `min(maxDelayMs, baseDelayMs * factor ** (n - 1))`, with `factor` defaulting to 2.\n- `fn` gets a 1-based attempt number. Sync throws and rejections are both retried.\n- It stops after `maxAttempts` total attempts, or when `shouldRetry(error, attempt)` returns false, and then rejects with the last error.\n- Bad options reject with a `RangeError` before `fn` runs.\n- The exported names and signatures are unchanged.\n\n**Choices I made where the spec was silent**\n- Invalid options return a rejected promise rather than throwing synchronously. The return type is `Promise<T>`, so `await` and `.rejects` both behave as expected.\n- `factor` must be a finite number ≥ 1. A factor below 1 would shrink the delays, which isn't backoff. Say if you want it looser.\n- `maxAttempts` must be an integer ≥ 1. `baseDelayMs` and `maxDelayMs` must be finite and ≥ 0. I didn't require `maxDelayMs >= baseDelayMs`.\n\n**Not done:** `vitest` and `typescript` aren't listed in `package.json`, and I wasn't allowed to run `npm install` to add them. The tests ran anyway, so Vitest is available in this environment. Someone should still add them as dev dependencies so a fresh clone works.",
+    "costUsd": 0.01539604,
+    "durationMs": 63533,
+    "turns": 22,
+    "inputTokens": 204372,
+    "outputTokens": 16364,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9354838709677419,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 38,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00777186
+  }
+}

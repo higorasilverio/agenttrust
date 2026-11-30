@@ -1,0 +1,5 @@
+{
+  "rule 9: quantity 0 throws RangeError": "The short ticket only says invalid input throws. It does not say a quantity of 0 is invalid. A line with quantity 0 gives 0 cents, which is also a reasonable answer.",
+  "rule 3: a discount of exactly half a cent rounds up": "The short ticket says the accounting system rounds half up on each line. It does not say which number is rounded: the discount, or the amount left after the discount. With half a cent the two readings differ by one cent. Both follow the ticket.",
+  "rule 9: a quantity that is not a whole number throws RangeError": "The short ticket does not say that a quantity must be a whole number. A quantity like 1.5 (for example kilograms) is a reasonable input."
+}

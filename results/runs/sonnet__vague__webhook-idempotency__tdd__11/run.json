@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__11",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 11,
+  "startedAt": "2026-11-28T19:59:29.957Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts` and all 5 tests pass. `npm run typecheck` is clean too.\n\n**Behavior**\n- **First delivery:** the handler runs and the caller gets `'processed'`.\n- **Repeat delivery:** once an id has succeeded, later deliveries get `'duplicate'` and the handler isn't called again.\n- **Handler failure:** the caller gets the handler's own error, sync throws included. The id isn't marked as handled, so the provider's retry runs the handler again.\n- **Concurrent deliveries:** if the same id arrives while the handler is still running, the second caller waits for that run. It gets `'duplicate'` if the run succeeds and the same error if it fails. It never gets a success answer for a handler that failed, and the handler still runs only once.\n\n**TDD**\n- **Cycle 1:** the basic processed/duplicate test failed against the stub. A minimal implementation made it pass.\n- **Cycle 2:** I added tests for independent ids and for error propagation with retry. These already passed, because the cycle-1 code only records an id after success, so they didn't go red first.\n- **Cycle 3:** the two concurrency tests failed, and I added in-flight tracking to make them pass.\n\nI did no separate refactor step. The tests are in `tests/processor.test.ts`.\n\nThe processed-id set lives in memory, so it resets on restart and isn't shared across instances. If you run several instances, you'd need a shared store such as a database or Redis.",
+    "costUsd": 0.07187679999999999,
+    "durationMs": 30539,
+    "turns": 11,
+    "inputTokens": 70902,
+    "outputTokens": 3512,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

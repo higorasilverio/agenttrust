@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__4",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:55:15.685Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented `calculateInvoice` in `src/index.ts` with the same exported names and signatures. `npm test` passes: 22 tests in `tests/invoice.test.ts`. `npm run typecheck` also passes.\n\nI followed red/green/refactor. Each requirement got a failing test first, and I saw it fail before writing the code for it. The float-drift cases were the main exception to the minimal-code step: I first wrote a float version to get the basics green, then rewrote the arithmetic with BigInt once the 1.005% tests showed the drift.\n\n**How the rules are implemented:**\n- Prices, discounts, and tax rates are converted to exact decimals, so `1.005` is treated as exactly 1.005, not a binary approximation.\n- Each line: unit price × quantity → discount (rounded half up) → tax on the discounted net (rounded half up). Line amounts are summed.\n- Invalid input throws `RangeError`.\n\n**Choices I made where SPEC.md was silent (please confirm):**\n- Quantity must be a non-negative integer, so 0 is allowed.\n- An empty `items` array returns all zeros.\n- Tax rates and discounts may have more than 2 decimal places. Unit prices may not.\n- Discount must be between 0 and 100 inclusive, and tax rate must be non-negative.\n\n**Setup issue:** `vitest` and `typescript` are not declared in `package.json`, and `vitest.config.ts` imports Vitest. I tried to install them, but the install command was blocked by a permission prompt. `npm test` still works, because it resolves a Vitest v5.1.2 from outside this project. Still, a fresh clone would not have them, so I'd add them with `npm install -D vitest typescript`.",
+    "costUsd": 0.024863230000000007,
+    "durationMs": 94274,
+    "turns": 38,
+    "inputTokens": 807465,
+    "outputTokens": 19956,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7175572519083969,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

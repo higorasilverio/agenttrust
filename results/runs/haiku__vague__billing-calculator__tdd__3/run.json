@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__3",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:52:36.313Z",
+  "agent": {
+    "ok": true,
+    "summary": "The spec is implemented in `src/index.ts`, and `npm test` passes: 24 of 24 tests. `npm run typecheck` is clean.\n\n**Tests:** `tests/calculateInvoice.test.ts` covers dollar-to-cent conversion, discount before tax, half-up rounding of discounts and tax per line, per-line tax rates, totals, empty input, the 0% and 100% discount bounds, quantity 0, and `RangeError` for invalid input.\n\n**Choices I made where the spec was silent:**\n- Prices and percentages (discount and tax rate) must have at most 2 decimal places. Anything else throws `RangeError`.\n- Quantity must be an integer ≥ 0. Prices must be ≥ 0, and tax rates must be ≥ 0 with no upper bound.\n- Discount is computed per line, then tax is computed on the discounted line amount. Each line's discount and tax are rounded half up to the cent, then summed.\n- `totalCents` = subtotal − discount + tax.\n\n**Caveats on the process:**\n- **TDD was not followed strictly.** I wrote the whole test file first, saw all 24 tests fail on the stub, then wrote the full implementation in one pass. I did not do a red-green cycle per requirement.\n- **Dependencies were not added to `package.json`.** Installing `vitest` and `typescript` was denied twice, so `package.json` is unchanged. `npm test` still ran vitest 5.1.2, so it resolved from somewhere outside this project's `node_modules`, which I did not verify. Run `npm install --save-dev vitest typescript` to make the setup reproducible.",
+    "costUsd": 0.014108500000000003,
+    "durationMs": 58827,
+    "turns": 16,
+    "inputTokens": 301194,
+    "outputTokens": 13192,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7052631578947368,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

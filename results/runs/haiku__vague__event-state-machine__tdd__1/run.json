@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__event-state-machine__tdd__1",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T17:47:00.509Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented `canTransition`, `transition` and `replay` in `src/index.ts`, with 40 Vitest tests in `tests/order-state-machine.test.ts`. `npm test` passes (40/40) and `npm run typecheck` is clean. `InvalidTransitionError` and all exported names and signatures are unchanged.\n\n**Caveat on TDD:** I wrote the tests first, but I didn't run them against the stub before writing the implementation, so I never observed the red run. I also ran into an approval prompt on `npm install`, and I didn't install anything. `npm test` then ran, but I can't say how vitest resolved in this environment. `package.json` is unchanged.\n\n**Decisions I made where the spec was open:**\n- **Transition table:** pending → pay → paid, pending → cancel → cancelled, paid → ship → shipped, paid → refund → refunded, shipped → deliver → delivered, delivered → refund → refunded. `cancelled` and `refunded` are terminal.\n- **Untrusted input:** `transition` throws `InvalidTransitionError` for unknown states, unknown event types, and malformed events (null, non-objects, non-string `type`). `canTransition` returns `false` for the same inputs and never throws. The lookup uses a `Map`, so keys like `__proto__` can't match.\n- **`replay`:** throws `InvalidTransitionError` if `events` isn't an array, if the initial state is unknown, or if any event is invalid. On success it returns the final state and a history that starts with the initial state.",
+    "costUsd": 0.01025605,
+    "durationMs": 46360,
+    "turns": 13,
+    "inputTokens": 193756,
+    "outputTokens": 10501,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8631578947368421,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__task-queue__tdd__2",
+  "challenge": "task-queue",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:45:59.750Z",
+  "agent": {
+    "ok": true,
+    "summary": "The queue is implemented in `src/index.ts`, and all 19 tests pass with `npm test`. The typecheck (`tsc --noEmit`) is also clean.\n\n- **Tests:** `tests/queue.test.ts` covers the spec points: the `RangeError` for invalid concurrency, return values and errors from `add()`, the concurrency cap, FIFO start order, failure isolation, `running`/`pending`, and `onIdle()`.\n- **TDD:** I wrote all the tests first and ran them against the stub. All 19 failed with `Not implemented`. Then I wrote the implementation. I did the red run once for the whole spec rather than one requirement at a time.\n- **Refactor:** I didn't change anything after the tests went green, since the first version was already small and clear.\n\nChoices I made where the spec was open:\n- `concurrency` must be a positive integer. `NaN`, `0`, negatives, and fractions throw a `RangeError`.\n- A task that throws synchronously is treated the same as one that rejects. Its error goes to the caller, and its slot is released.\n\nThe project is not a git repository, so I did not commit anything.",
+    "costUsd": 0.00690037,
+    "durationMs": 30285,
+    "turns": 10,
+    "inputTokens": 121627,
+    "outputTokens": 6485,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.896551724137931,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

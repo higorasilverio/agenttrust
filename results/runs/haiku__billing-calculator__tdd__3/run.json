@@ -1,0 +1,44 @@
+{
+  "id": "haiku__billing-calculator__tdd__3",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:02:37.774Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented `calculateInvoice` in `src/index.ts`, with 24 Vitest tests in `tests/invoice.test.ts`. All tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What's covered**\n- **Rules 2–6:** line subtotal, discount and tax rounded half up per line, sums without re-rounding, and total = subtotal − discount + tax. Each got a failing test before its code.\n- **Rule 9:** one test per bullet, plus a check that the boundary values are accepted. Seven of these failed first.\n- **Rules 1, 8 and 10:** exact cents, empty input returns all zeros, and input is not mutated. These passed on the existing code, so I didn't see them fail first.\n- **Rule 7:** not tested. The spec gives it as an input constraint, not a rule to enforce, so I added no validation for it.\n\n**Choices I made**\n- Arithmetic uses BigInt with percentages stored in hundredths, so rounding is exact.\n- The option check (`discountPercent`) runs even when the item list is empty. Rule 9 doesn't say either way.\n- Missing `taxRatePercent` is treated as 0.\n\n**Things to know**\n- I couldn't install dependencies: the `npm install` command was denied. `npm test` still ran because Vitest is already available on this machine. `package.json` doesn't declare `vitest` or `typescript`, so on a fresh checkout the tests may not run until those are added to `devDependencies`.",
+    "costUsd": 0.017434199999999997,
+    "durationMs": 82585,
+    "turns": 34,
+    "inputTokens": 420269,
+    "outputTokens": 15611,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9365079365079365,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

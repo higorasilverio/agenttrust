@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__exponential-backoff__tdd__5",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T17:59:31.783Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 26 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What's in place**\n- `src/index.ts`: `retry(fn, options)` with the exported types and signature unchanged. It retries with exponential backoff, starting at `baseDelayMs`, multiplied by `factor` (default 2) after each failure, and capped at `maxDelayMs`. It stops after `maxAttempts` or when `shouldRetry` returns false, and then rejects with the last error.\n- `tests/retry.test.ts`: 26 Vitest tests covering the success path, attempt numbers, backoff and cap, giving up, `shouldRetry`, and option validation.\n\n**Choices I made where the spec was open**\n- Invalid options return a rejected promise with a `RangeError`, so `fn` and `sleep` are never called. I chose rejection over a synchronous throw because the function returns a Promise.\n- Valid options: `maxAttempts` is an integer ≥ 1; `baseDelayMs` and `maxDelayMs` are finite and ≥ 0; `factor` is finite and ≥ 1. `maxDelayMs` below `baseDelayMs` is allowed, and the cap still applies.\n- `shouldRetry(error, attempt)` receives the attempt that just failed. It is not called after the final attempt.\n- A synchronous throw from `fn` counts as a failed attempt.\n\n**TDD caveat**\n- I wrote all the tests before any implementation, not one requirement per cycle. I saw all 26 fail with `Not implemented`, then wrote the implementation and saw them pass. The one refactor (sharing the default-factor constant) was done after green and re-verified.\n- Installing `vitest` and `typescript` was denied twice, so I didn't install them myself. `npm test` ran anyway, and `vitest` resolved from an environment I didn't inspect. `package.json` doesn't declare either package, so a fresh checkout will need `npm install -D vitest typescript`. I'd recommend adding them to `package.json`.",
+    "costUsd": 0.01404777,
+    "durationMs": 62285,
+    "turns": 15,
+    "inputTokens": 234584,
+    "outputTokens": 13838,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9193548387096774,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

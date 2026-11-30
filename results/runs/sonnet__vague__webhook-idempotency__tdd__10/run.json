@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__10",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 10,
+  "startedAt": "2026-11-28T19:57:36.241Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` in `src/index.ts` now runs the handler once per event id, and all 5 tests pass. `tsc --noEmit` is also clean.\n\nThe first test passed after a minimal Set-based version. The four failure and concurrency tests failed first, then passed after I rewrote the implementation.\n\n- **Duplicates:** the first call for an id returns `'processed'`. Later calls for the same id return `'duplicate'` without running the handler again.\n- **Handler failure:** the caller gets the handler's own error, whether the handler throws synchronously or rejects. The id is then forgotten, so the provider's retry runs the handler again.\n- **Concurrent duplicates:** a second call that arrives while the first is still running waits for it. If the first succeeds, the second gets `'duplicate'`. If it fails, the second gets the same error. Nobody gets a success answer before the handler has succeeded.\n\nThe record of handled ids lives in memory inside each processor. It is lost on restart and not shared between server instances. If you run several instances, you'd need a shared store such as a database or Redis.\n\nThe tests are in `tests/processor.test.ts`. I wrote them together rather than one per requirement, so the red step for the four failure and concurrency tests happened in one batch.",
+    "costUsd": 0.0769746,
+    "durationMs": 26579,
+    "turns": 12,
+    "inputTokens": 82382,
+    "outputTokens": 3735,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9333333333333333,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__event-state-machine__standard__3",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:52:58.418Z",
+  "agent": {
+    "ok": true,
+    "summary": "`canTransition`, `transition` and `replay` are implemented in `src/index.ts`, and all 36 tests pass with `npm test`. The typecheck (`npm run typecheck`) also passes under `strict`.\n\n**Rules implemented**\n- `pending` → `pay` → `paid`, `pending` → `cancel` → `cancelled`\n- `paid` → `ship` → `shipped`, `shipped` → `deliver` → `delivered`\n- `paid` → `refund` → `refunded`, `delivered` → `refund` → `refunded`\n- Everything else is rejected.\n\n**Choices I made**\n- **Untrusted input:** `transition` and `replay` throw `InvalidTransitionError` for unknown states, unknown or inherited event names (like `toString`), non-object events, a throwing `type` getter, and a non-array event list. `canTransition` returns `false` for these and never throws.\n- **Lookups** use `Map`s, not plain objects, so inherited property names can't match a transition.\n- `replay` with an empty list returns `{ state: initial, history: [initial] }`.\n- `InvalidTransitionError` is unchanged.\n\n**Tests** are in `tests/index.test.ts`. They cover every allowed transition, every disallowed combination, the error fields, malformed input, and replay histories.\n\nI did not run `npm install`, because it needed approval and `npm test` already ran. `package.json` doesn't list `vitest` or `typescript` as dependencies, so a fresh clone may need them added.",
+    "costUsd": 0.00774458,
+    "durationMs": 33344,
+    "turns": 10,
+    "inputTokens": 128685,
+    "outputTokens": 7832,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8125,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

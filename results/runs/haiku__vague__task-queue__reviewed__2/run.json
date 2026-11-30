@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__task-queue__reviewed__2",
+  "challenge": "task-queue",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:47:19.719Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the queue in `src/index.ts` and added 17 Vitest tests in `tests/queue.test.ts`. All tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**Implementation:**\n- `createQueue({ concurrency })` keeps a FIFO of waiting tasks and starts them whenever fewer than `concurrency` are running.\n- `add(task)` resolves with the task's result or rejects with its error. A failure only affects its own caller, so the other tasks keep running.\n- `onIdle()` resolves right away if nothing is running or waiting, otherwise once both reach zero.\n- `running` and `pending` are live getters.\n- An invalid `concurrency` throws `RangeError`.\n\n**Choices I made that the spec didn't cover:**\n- Valid values are positive integers and `Infinity` (no limit). Zero, negatives, fractions, `NaN`, and non-numbers are rejected. If you don't want `Infinity` allowed, that's a one-line change.\n- Tasks that throw synchronously are treated like rejected tasks.\n\nThe exported names and signatures are unchanged.",
+    "costUsd": 0.012811340000000001,
+    "durationMs": 54572,
+    "turns": 17,
+    "inputTokens": 173724,
+    "outputTokens": 12889,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9166666666666666,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 28,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00704626
+  }
+}

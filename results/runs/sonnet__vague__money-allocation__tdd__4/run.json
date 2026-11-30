@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__money-allocation__tdd__4",
+  "challenge": "money-allocation",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:51:20.060Z",
+  "agent": {
+    "ok": true,
+    "summary": "`allocate` is implemented in `src/index.ts` and all 8 tests pass with `npm test`. `npm run typecheck` is also clean.\n\n**How I followed TDD:** I wrote one test for the basic split and watched it fail. I then wrote the smallest code that passed it. After that I added tests for the remaining requirements in one batch, and 7 of the 8 failed, which was the expected red. Then I wrote the full implementation. The one failure left after that was a typo in a test's expected array (missing a `0`), which I fixed in the test. I did not write the remaining tests one at a time.\n\n**How it works:**\n- Everyone's share is rounded down, then the leftover cents go one each to the parties that lost the most in rounding. Ties go to the earlier party in the list.\n- The arithmetic is exact: each weight is converted to an exact BigInt integer, so floating-point noise (like `0.1 + 0.2`) can't change who gets the leftover cent. The sum always equals the total.\n- It throws `RangeError` for a total that is negative, non-integer, `NaN`, infinite or beyond the safe-integer range. It also throws for an empty share list, a weight that is negative, `NaN` or infinite, or weights that are all zero.\n- A zero-weight party gets 0 cents as long as at least one other weight is positive.\n\nThe tests are in `tests/allocate.test.ts`. They cover the split by weight, leftover cents, tie order, the total always adding up, fractional weights, zero weights, `Number.MAX_SAFE_INTEGER`, and the invalid-input cases.\n\nThe spec doesn't say whether an all-zero weight list should throw, so I made it throw `RangeError`. Say if you want different behaviour there.",
+    "costUsd": 0.11500640000000001,
+    "durationMs": 44134,
+    "turns": 15,
+    "inputTokens": 116333,
+    "outputTokens": 6079,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8309859154929577,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

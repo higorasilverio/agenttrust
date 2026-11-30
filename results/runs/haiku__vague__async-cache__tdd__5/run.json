@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__tdd__5",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T21:01:03.020Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createCache` is implemented in `src/index.ts` with the same exported names and signatures. `npm test` passes: 14 tests in `tests/cache.test.ts`. `npm run typecheck` is also clean.\n\n**Behavior, per SPEC.md requirement:**\n- **TTL:** a loaded value is served while `now() - loadedAt < ttlMs`. At exactly `ttlMs` it is reloaded.\n- **Single load:** concurrent `get`s for the same key share one in-flight loader call.\n- **Failures:** every waiting caller gets the error, and the failure is not cached, so the next `get` retries.\n- **Invalidate:** drops the cached value and the in-flight load for that key. A per-key generation counter stops a load started before the invalidate from writing its old value back to the cache.\n- **Options:** `ttlMs` that is negative, `NaN`, or `Infinity` throws `RangeError`. `0` is allowed.\n\n**Choices I made where the spec was open:**\n- `ttlMs` must be finite and `>= 0`. The spec did not say whether `Infinity` is valid, so I treated it as invalid.\n- The TTL clock starts when the load completes, not when it starts.\n\n**TDD note:** the TTL, concurrency, and invalidate tests and the `RangeError` tests each failed before their implementation. The loader-failure tests passed as soon as I wrote them. The behavior fell out of the in-flight cleanup I had already written for the concurrency requirement, so that requirement had no red step of its own.\n\n**Test-writing mistake:** one invalidate test first expected 3 loader calls where 2 was correct. I fixed the test, not the code, after reasoning through what should be cached.",
+    "costUsd": 0.016402390000000003,
+    "durationMs": 80196,
+    "turns": 32,
+    "inputTokens": 488017,
+    "outputTokens": 13939,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9069767441860465,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

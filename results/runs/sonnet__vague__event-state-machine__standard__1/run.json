@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__event-state-machine__standard__1",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T17:30:46.551Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`. All 9 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n- **Rules:** The valid transitions are the ones in the spec:\n  - `pending` can `pay` or `cancel`.\n  - `paid` can `ship` or `refund`.\n  - `shipped` can `deliver`.\n  - `delivered` can `refund`.\n  - `cancelled` and `refunded` are final.\n- **Untrusted data:** Unknown states, unknown event types, `null` or non-object events, and keys like `constructor` or `__proto__` all throw `InvalidTransitionError` from `transition`. `canTransition` returns `false` for them and never throws.\n- **`replay`:** It starts from `pending` by default, and the history includes the initial state. It throws `InvalidTransitionError` if any event is invalid, if `events` isn't an array, or if the initial state is unknown.\n- **Tests:** They are in `tests/order.test.ts`. They cover every state and event combination, malformed input, the error's `state` and `eventType` fields, and `replay` behaviour.",
+    "costUsd": 0.0968632,
+    "durationMs": 33574,
+    "turns": 6,
+    "inputTokens": 56513,
+    "outputTokens": 5527,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9016393442622951,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

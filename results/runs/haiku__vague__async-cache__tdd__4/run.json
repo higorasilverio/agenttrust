@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__tdd__4",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:54:31.399Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 17 tests pass with `npm test`, and `npm run typecheck` is clean. The implementation is in `src/index.ts` and the tests are in `tests/cache.test.ts`. The exported names and signatures are unchanged.\n\nI built it one requirement at a time, writing failing tests first. The one exception: the loader-failure tests passed on the first run, because the single-flight code already dropped failed loads. I kept those tests as coverage rather than inventing a red step.\n\n**What the code does**\n- **TTL:** a value is served while `now() - loadedAt < ttlMs`. At exactly `ttlMs` it reloads.\n- **Single-flight:** concurrent `get`s for the same key share one loader call, and a failure is shared the same way.\n- **Failures:** a failed load is not stored, so the next `get` retries.\n- **Invalidation:** `invalidate` drops the cached value and the in-flight load. A load that started before the change cannot write its result back, and a `get` after the change never joins it. Callers who asked before the change still get the old value they asked for.\n- **Validation:** `RangeError` if `ttlMs` is negative, NaN, or -Infinity, or if `now` is provided but not a function.\n\n**Choices I made where the spec was open**\n- The TTL clock starts when the loader resolves, not when it was called.\n- `ttlMs: 0` is allowed (every `get` reloads) and `ttlMs: Infinity` is allowed (never expires).\n- A non-function `now` throws `RangeError` rather than `TypeError`, to match the spec's rule for invalid options.",
+    "costUsd": 0.014100560000000003,
+    "durationMs": 74731,
+    "turns": 25,
+    "inputTokens": 269454,
+    "outputTokens": 14086,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9423076923076923,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__async-cache__standard__2",
+  "challenge": "async-cache",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:42:09.777Z",
+  "agent": {
+    "ok": true,
+    "summary": "The cache is implemented in `src/index.ts`, with 16 Vitest tests in `tests/cache.test.ts`. `npm test` passes all 16, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\nHow the spec is covered:\n- **TTL:** a loaded value is served while `now() < loadedAt + ttlMs`. After that it is reloaded. `now` defaults to `Date.now`.\n- **Coalescing:** concurrent `get`s for the same key share one in-flight loader call.\n- **Errors:** every caller gets the loader's error, and the failed entry is removed, so the next `get` retries. Synchronous throws from the loader are handled the same way.\n- **Invalidate:** `invalidate(key)` removes the entry. A `get` after it never joins a load that started earlier. A late result from that earlier load is not stored.\n- **Options:** `ttlMs` must be a non-negative number (NaN and negatives throw `RangeError`). `now`, if given, must be a function. A non-object `options` also throws `RangeError`.\n\nChoices I made that the spec left open:\n- `ttlMs: Infinity` is accepted and means the value never expires.\n- Callers already waiting on a load that `invalidate` cancels still receive that load's result. Only new `get`s are guaranteed fresh.",
+    "costUsd": 0.006359849999999999,
+    "durationMs": 26791,
+    "turns": 8,
+    "inputTokens": 107163,
+    "outputTokens": 6256,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

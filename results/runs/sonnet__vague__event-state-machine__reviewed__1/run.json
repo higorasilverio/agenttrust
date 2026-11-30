@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__event-state-machine__reviewed__1",
+  "challenge": "event-state-machine",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T19:25:04.823Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`, and all 39 tests pass with `npm test`.\n\n- **Allowed transitions:** pending → paid or cancelled, paid → shipped or refunded, shipped → delivered, delivered → refunded. Cancelled and refunded are final, and everything else is rejected.\n- **Untrusted input:**\n  - The lookup is a `Map`, so values like `\"constructor\"` or `\"__proto__\"` can't match by accident.\n  - Non-string states or event types, `null` or `undefined` events, and unknown states all count as invalid.\n  - `canTransition` returns `false` for these and never throws. `transition` throws `InvalidTransitionError`.\n- **`replay`:** it returns the final state and a history that starts with the initial state. It throws `InvalidTransitionError` for an invalid event, an unknown initial state, or a non-array `events`.\n\nThe tests, in `tests/index.test.ts`, check every state and event combination against the spec. They also cover malformed input, the error's `state` and `eventType` fields, and `replay` behaviour.\n\nI read the spec's \"paid but not shipped yet\" as the `paid` state, so refunding a shipped order is not allowed.",
+    "costUsd": 0.21658460000000002,
+    "durationMs": 70456,
+    "turns": 14,
+    "inputTokens": 105751,
+    "outputTokens": 12514,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 87,
+    "passed": 87,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.7692307692307693,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 48,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.11279
+  }
+}

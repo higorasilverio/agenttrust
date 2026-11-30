@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__money-allocation__tdd__1",
+  "challenge": "money-allocation",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:38:34.482Z",
+  "agent": {
+    "ok": true,
+    "summary": "`allocate` is implemented in `src/index.ts`, and all 7 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI did not follow red/green strictly one requirement at a time. I wrote the whole test file first and ran it, and all 7 tests failed. Then I wrote the implementation in one go. One test failed after that, because my own expected value was wrong, not the code. For a total of 2 with weights 1, 3 and 1, the leftover cent goes to the first party on the tie, so the result is `[1,1,0]`. I corrected the test and everything passed. I didn't do a separate refactor step.\n\n- **Rounding:** Each party gets its share rounded down. The leftover cents go one each to the parties that lost the most in rounding, and ties go to the earlier party in the list. The parts always add up to the total.\n- **Exact arithmetic:** The calculation uses BigInt, so fractional weights such as 0.1 and 0.2 and totals up to `Number.MAX_SAFE_INTEGER` come out exact, with no floating-point drift.\n- **Invalid input:** These all throw a `RangeError`:\n  - a total that is negative, not a whole number, not finite, or above `Number.MAX_SAFE_INTEGER`\n  - an empty list of shares\n  - a weight that is negative, NaN or infinite\n  - weights that are all zero\n\n  A single zero weight is allowed and that party gets 0.\n\nThe tests are in `tests/allocate.test.ts`.",
+    "costUsd": 0.1207189,
+    "durationMs": 42384,
+    "turns": 10,
+    "inputTokens": 102122,
+    "outputTokens": 6556,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7692307692307693,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

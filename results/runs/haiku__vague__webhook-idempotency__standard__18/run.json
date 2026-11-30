@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__standard__18",
+  "challenge": "webhook-idempotency",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 18,
+  "startedAt": "2026-11-28T20:19:11.900Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 9 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I did**\n\n- **`src/index.ts`**: `createProcessor(handler)` keeps a map from event id to the promise of its run.\n  - A new id runs the handler and returns `'processed'` once it succeeds.\n  - A later call for an id that already succeeded returns `'duplicate'` without running the handler.\n  - If the handler fails, the error is rethrown and the id is removed from the map, so the provider's redelivery runs the handler again. A failed event never gets a success answer.\n  - Concurrent deliveries of the same id wait on the first run. They return `'duplicate'` if it succeeds and reject with the same error if it fails.\n  - Synchronous handler throws are handled the same way as rejections.\n  - Exported names and signatures are unchanged.\n- **`tests/processor.test.ts`**: 9 tests covering the first run, duplicates, independent ids, sync handlers, async and sync failures, retry after failure, and concurrent calls both when the handler succeeds and when it fails.\n\n**Choices to review**\n\n- The record of handled ids is in memory only. After a restart, a redelivered event will run again. The spec doesn't mention persistence, so I left it out. If the duplicate-charge fix has to survive restarts, the store needs to be durable.\n- Concurrent duplicates that arrive during a failing run receive the same error rather than `'duplicate'`. This follows the rule that no caller gets success for a failed handler.",
+    "costUsd": 0.0042707100000000005,
+    "durationMs": 17829,
+    "turns": 6,
+    "inputTokens": 44507,
+    "outputTokens": 4185,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9375,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

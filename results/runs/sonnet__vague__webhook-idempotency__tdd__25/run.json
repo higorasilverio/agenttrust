@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__25",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 25,
+  "startedAt": "2026-11-28T20:25:38.301Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 5 tests pass. `tsc --noEmit` is clean too.\n\nI wrote the tests first and watched them fail before writing the code. The first test failed against the `Not implemented` stub. The three failure-handling tests failed against the first, simple version. I did not refactor.\n\n- **Once per id:** the first call for an id runs the handler and returns `'processed'`. Later calls for that id return `'duplicate'` without running it.\n- **Handler failure:** the caller gets the handler's own error, whether it throws synchronously or rejects. The id is not marked as handled, so the provider's retry runs the handler again.\n- **Same event arriving while the handler is still running:** the second call waits for the first.\n  - If the handler succeeds, the second call returns `'duplicate'`.\n  - If the handler fails, the second call gets the same error, so nobody is told it succeeded when it didn't.\n  - The handler still runs only once for that attempt.\n\nThe handled-ids list is kept in memory, so it resets on restart and isn't shared between server instances. If you run more than one instance, or need dedupe to survive a restart, it needs a shared store such as a database or Redis.\n\nThe tests are in `tests/index.test.ts`.",
+    "costUsd": 0.0737042,
+    "durationMs": 26569,
+    "turns": 11,
+    "inputTokens": 71686,
+    "outputTokens": 3605,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

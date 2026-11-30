@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__rate-limiter__tdd__1",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 1,
+  "startedAt": "2026-11-28T16:43:22.137Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the sliding-window limiter in `src/index.ts`, with the exported names and signatures unchanged. All 19 tests pass with `npm test`, and `tsc --noEmit` is clean.\n\nI worked in red/green/refactor steps. The tests are in `tests/limiter.test.ts`.\n\n- **Rule 7 (validation):** the tests failed first, then I added the `RangeError` checks.\n- **Rules 1 and 4 (limit, `remaining`, `retryAfterMs`):** the tests failed first, then I added the per-key timestamp log.\n- **Rules 2, 3, 5 and 6:** I wrote these tests after the earlier code. Only the clock-regression test failed first. The others already passed, since the existing code satisfied them, so I kept them as regression coverage.\n- **Rule 6 (clock):** the spec says time never goes backwards. I read that as clamping the clock to the highest time seen so far if `now()` returns an earlier value.\n- **Refactor:** I made the limiter drop expired timestamps so memory doesn't grow. That broke two tests (a bug in my change), and I fixed it.",
+    "costUsd": 0.1317795,
+    "durationMs": 49478,
+    "turns": 21,
+    "inputTokens": 152060,
+    "outputTokens": 6793,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.92,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__event-state-machine__reviewed__2",
+  "challenge": "event-state-machine",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T19:26:26.717Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`, and all 48 tests in `tests/index.test.ts` pass with `npm test`.\n\n- **Transitions:** A lookup table holds the allowed moves.\n  - pending → paid or cancelled.\n  - paid → shipped or refunded.\n  - shipped → delivered.\n  - delivered → refunded.\n  - cancelled and refunded allow nothing further.\n- **Untrusted input:** Non-string states or event types, null or non-object events, and names like `constructor` or `__proto__` all throw `InvalidTransitionError` from `transition`. `canTransition` returns `false` for the same inputs and never throws.\n- **`replay`:** It starts from `pending` by default and returns the final state plus the history, with the initial state first. It throws `InvalidTransitionError` on any invalid event. I also made it throw if `events` isn't an array or the initial state is unknown. The spec didn't say what to do there, so that was my call.\n- **Tests:** They cover every state and event pair, the hostile inputs above, the error's `state` and `eventType` fields, and `replay`.",
+    "costUsd": 0.19435099999999997,
+    "durationMs": 62069,
+    "turns": 14,
+    "inputTokens": 103110,
+    "outputTokens": 10904,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 93,
+    "passed": 93,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8152173913043478,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 45,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.09674659999999999
+  }
+}

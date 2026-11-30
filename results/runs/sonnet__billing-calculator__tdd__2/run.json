@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__billing-calculator__tdd__2",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 2,
+  "startedAt": "2026-11-28T16:44:03.868Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts` with the original exported names and signatures. All 34 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in four red-green cycles, running the new tests and watching them fail before writing the code:\n1. **Subtotal and empty invoice:** unit prices are converted to cents with `Math.round(price * 100)`, which keeps results exact.\n2. **Discount:** rounded half up per line, with the line values summed and never rounded again.\n3. **Tax:** applied to the discounted line amount, using each line's own rate.\n4. **Validation:** every `RangeError` case from the spec is covered, including an invalid `discountPercent` with no items.\n\nPercentages are converted to hundredths of a percent, so the rounding uses integer math only (`floor((cents × hundredths + 5000) / 10000)`). I did not refactor beyond pulling that formula into a small helper.\n\nThe immutability test (frozen inputs) and the boundary-value test passed as soon as they were written, so they never went red. The code already satisfied those rules.\n\nThe tests are in `tests/invoice.test.ts`.",
+    "costUsd": 0.1490997,
+    "durationMs": 56534,
+    "turns": 21,
+    "inputTokens": 157306,
+    "outputTokens": 7769,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9354838709677419,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

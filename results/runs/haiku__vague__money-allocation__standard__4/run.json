@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__money-allocation__standard__4",
+  "challenge": "money-allocation",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:55:52.465Z",
+  "agent": {
+    "ok": true,
+    "summary": "`allocate` is implemented in `src/index.ts` and its tests are in `tests/allocate.test.ts`. `npm test` passes (23 of 23), and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**How it works**\n- Arithmetic is exact, using BigInt. Each weight is scaled to an integer, so floats like 0.1 and 0.7 cannot cause a cent to be lost or created.\n- Each party gets its share rounded down. The leftover cents go one each to the parties with the largest remainders, and ties go to the earlier party.\n\n**Choices I made where the spec was silent**\n- A weight of 0 is allowed and always gets 0 cents.\n- Invalid input throws `RangeError`: a total that is negative, fractional, non-finite, or above `Number.MAX_SAFE_INTEGER`; an empty `shares` list; a weight that is negative or non-finite; and all weights being zero.\n- Duplicate ids are not checked.\n\n**Tests**\n- Examples cover even splits, weighted splits, tie-breaking, the largest-remainder rule, order preservation, zero weights, float weights, and very large weights.\n- A deterministic randomized check confirms the parts always sum to the total and each part is within one cent of its exact share.\n- Invalid inputs are covered by `RangeError` cases.",
+    "costUsd": 0.00910408,
+    "durationMs": 40272,
+    "turns": 10,
+    "inputTokens": 158082,
+    "outputTokens": 9425,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7948717948717948,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

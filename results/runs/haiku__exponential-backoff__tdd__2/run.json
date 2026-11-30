@@ -1,0 +1,44 @@
+{
+  "id": "haiku__exponential-backoff__tdd__2",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:00:49.256Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 28 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What changed**\n- `src/index.ts`: `retry(fn, options)` implements all seven rules in SPEC.md. The exported names and signatures are unchanged. Options are validated up front and reject with `RangeError` before `fn` runs. Delays are `min(maxDelayMs, baseDelayMs * factor^(n-1))`, and the wait goes through `options.sleep` or `setTimeout`. The default `factor` is a single constant.\n- `tests/retry.test.ts`: Vitest tests grouped by rule. Sleep is injected in most tests, and one test uses fake timers for the default `setTimeout` path.\n\n**TDD notes**\n- Rules 1, 3, 4, 5 and 7 each went red first and then green, with the failure output seen before the code was written.\n- Rules 2 and 6 passed as soon as their tests were written, because the rule 1 and 3 code already covered them. I kept those tests as regression pins, but they never had a red phase.\n- The rule 3 red-phase tests use a guard that returns a never-settling promise after 20 calls. Without it, the unbounded loop would spin in microtasks and could hang the run.\n\n**Environment**\n- Vitest (v5.1.2) was already available, so I did not install anything. `package.json` does not declare `vitest` or `typescript` as dev dependencies, so a fresh clone may need them added.\n- This directory is not a git repository, so I did not commit anything.",
+    "costUsd": 0.015679409999999998,
+    "durationMs": 91346,
+    "turns": 28,
+    "inputTokens": 300288,
+    "outputTokens": 15530,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9354838709677419,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

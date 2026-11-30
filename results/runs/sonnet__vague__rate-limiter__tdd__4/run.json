@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__rate-limiter__tdd__4",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:41:44.342Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createRateLimiter` is implemented in `src/index.ts`. `npm test` passes (8 of 8) and `npm run typecheck` is clean.\n\nI worked red, green for each step, running the tests and seeing them fail before writing the code:\n1. **Validation:** `limit` must be a positive integer and `windowMs` a positive finite number. Anything else throws a `RangeError`.\n2. **Allow and remaining:** requests up to the limit are allowed, and `remaining` counts down.\n3. **Rejection, sliding window and keys:** one step covering several tests.\n   - A request over the limit returns `allowed: false`, `remaining: 0`, and `retryAfterMs` equal to the time until the oldest request expires.\n   - Rejected requests don't count toward the limit.\n   - A request stops counting exactly `windowMs` after it was made.\n   - The old double burst at the window edge is blocked.\n   - Slots free up gradually as old requests expire.\n   - Each API key is tracked separately.\n\nI did no refactor. Timestamps for a key are only pruned when that key makes another request, so memory for idle keys is never freed. If you expect many one-off keys, that needs a cleanup step, which I didn't add or test.",
+    "costUsd": 0.1044595,
+    "durationMs": 37760,
+    "turns": 17,
+    "inputTokens": 125030,
+    "outputTokens": 5263,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9130434782608695,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

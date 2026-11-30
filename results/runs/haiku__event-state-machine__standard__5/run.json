@@ -1,0 +1,44 @@
+{
+  "id": "haiku__event-state-machine__standard__5",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "haiku",
+  "attempt": 5,
+  "startedAt": "2026-11-28T17:09:35.360Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 28 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I did**\n- **`src/index.ts`**: Implemented `canTransition`, `transition` and `replay` against the table in SPEC.md. The exported names and signatures are unchanged, and `InvalidTransitionError` is untouched.\n  - The transition table is a `Map` of `Map`s, so runtime strings like `\"constructor\"` or `\"__proto__\"` can't match `Object.prototype` entries.\n  - Unknown states, unknown event types, and malformed events (e.g. `undefined` or `{}`) all throw `InvalidTransitionError`. `canTransition` returns `false` for them and never throws.\n  - `replay` builds a new history array and never mutates its input.\n- **`tests/order-state-machine.test.ts`**: Covers every valid transition, every invalid combination, terminal states, runtime-garbage inputs, the error's `state` and `eventType` fields, `replay` defaults and custom initial states, first-invalid-event behaviour, and input immutability (checked with frozen inputs).\n\n**Note:** `npm install` was blocked by a permission prompt, so I didn't run it. `npm test` worked anyway because vitest was already available, so no dependencies were changed.\n\nI didn't commit anything, since the project isn't a git repository.",
+    "costUsd": 0.006295459999999999,
+    "durationMs": 24846,
+    "turns": 9,
+    "inputTokens": 120585,
+    "outputTokens": 5798,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8955223880597015,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

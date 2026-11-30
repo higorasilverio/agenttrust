@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__event-state-machine__reviewed__3",
+  "challenge": "event-state-machine",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T19:36:54.373Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the order state machine in `src/index.ts` and added 31 Vitest tests in `tests/order-state.test.ts`. `npm test` passes all 31, and `npm run typecheck` is clean.\n\n**What I built**\n- **Transitions:** pending → paid (pay), pending → cancelled (cancel), paid → shipped (ship), paid → refunded (refund), shipped → delivered (deliver), delivered → refunded (refund). Everything else is rejected.\n- **`canTransition`** returns a boolean and never throws, including for bad input.\n- **`transition`** throws `InvalidTransitionError` for disallowed transitions and for malformed events (null, non-object, missing or non-string `type`, unknown or prototype-style types like `toString`, unknown current state).\n- **`replay`** starts from `pending` by default and returns `{ state, history }`, with history starting at the initial state. It throws `InvalidTransitionError` on any invalid event or invalid initial state.\n\n**Choices you may want to check**\n- Non-array input to `replay` also throws `InvalidTransitionError`, to match the spec's \"anything invalid\" rule. A `TypeError` would be more idiomatic, so say if you prefer that.\n- `replay` is not atomic in a meaningful sense: it throws on the first bad event and returns nothing.\n- I did not change `InvalidTransitionError`'s shape or the exported signatures.\n\nI did not run `npm install` myself because the permission check blocked it. The tests ran, so the dependencies were already present.",
+    "costUsd": 0.018335869999999997,
+    "durationMs": 78878,
+    "turns": 24,
+    "inputTokens": 298915,
+    "outputTokens": 18880,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 93,
+    "passed": 93,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8837209302325582,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 62,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.01073469
+  }
+}

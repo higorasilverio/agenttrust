@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__13",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 13,
+  "startedAt": "2026-11-28T20:06:34.466Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 10 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What's implemented** (`src/index.ts`, exported names and signatures unchanged)\n- `createProcessor(handler)` returns a `process(event)` that runs the handler once per event id. It resolves `'processed'` on the first successful run and `'duplicate'` for later calls with the same id.\n- If the handler fails, including a synchronous throw, `process` rejects with that same error. The failed id is forgotten, so a redelivery runs the handler again.\n- A success answer is never returned for a failed handler.\n\n**Decision for you to check:** when a second delivery of the same id arrives while the first is still running, it waits for that run. If the run succeeds, the second caller gets `'duplicate'`. If the run fails, the second caller gets the same error. The spec didn't cover this case, so I chose the option that never reports success too early.\n\n**Tests** (`tests/processor.test.ts`): 10 Vitest cases covering the success path, duplicates, independent ids, sync handlers, error propagation, retry after failure, and concurrent deliveries. I wrote all of them before the implementation and confirmed they failed with \"Not implemented\". I did not run them one at a time, so the red-green cycle was batched rather than strictly per requirement. I did not refactor, since the implementation was already small.\n\n**Not done:** the project isn't a git repository, so I made no commit.",
+    "costUsd": 0.005978000000000001,
+    "durationMs": 25557,
+    "turns": 9,
+    "inputTokens": 102121,
+    "outputTokens": 5592,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

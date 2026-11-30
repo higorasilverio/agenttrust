@@ -1,0 +1,57 @@
+{
+  "id": "sonnet__vague__async-cache__reviewed__3",
+  "challenge": "async-cache",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T20:45:03.473Z",
+  "agent": {
+    "ok": true,
+    "summary": "Both review tests were right and my code was wrong, so I fixed `src/index.ts` and left the review tests alone. `npm test` now passes all 32 tests (my 9 plus the reviewer's), and `npm run typecheck` is clean.\n\n- **Synchronous loader throw:** the loader could throw before the pending load was registered. The failed load was then registered anyway and kept, so the next `get` got the same failure instead of retrying. The pending load is now registered before the loader is called, so it is cleaned up whether the loader throws or rejects.\n- **Slow loader and TTL:** I had counted the TTL from when the load started. The spec says a value is kept for `ttlMs` after it is loaded, so I now count from when the load finishes.",
+    "costUsd": 0.41649500000000006,
+    "durationMs": 107684,
+    "turns": 24,
+    "inputTokens": 285399,
+    "outputTokens": 16466,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9032258064516129,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 23,
+    "reviewFailures": [
+      "does not keep a failure when loader throws synchronously",
+      "value is kept for ttlMs after it was loaded (slow loader)"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.13732180000000002
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__task-queue__tdd__1",
+  "challenge": "task-queue",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:40:35.644Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createQueue` is implemented in `src/index.ts` with the same exported names and signatures. `npm test` passes: 12 of 12 tests. `npm run typecheck` is clean.\n\n**What's covered** (tests in `tests/queue.test.ts`):\n- `add` resolves with the task's return value.\n- Never more than `concurrency` tasks run at once.\n- Tasks start in the order they were added.\n- A failing task rejects only its own `add` call; later tasks still run.\n- `onIdle` resolves once nothing is running or pending, and immediately when the queue is empty.\n- `running` and `pending` report the right counts.\n- `RangeError` for `0`, `-1`, `1.5`, `NaN`, and `Infinity`.\n\n**TDD notes:**\n- I wrote the tests in two batches and ran them to confirm they failed before writing code.\n- In the second batch, four tests (FIFO order, error isolation, empty `onIdle`, `running`/`pending`) passed on their first run, because the first implementation already covered them. They were not red first, so they test behavior that was already there rather than driving it.\n- I made no refactor pass; the code was already simple enough.\n\n**Choices I made:**\n- `concurrency` must be a positive integer. The spec only said \"invalid\", so I treated non-integers as invalid too.",
+    "costUsd": 0.006786600000000001,
+    "durationMs": 29470,
+    "turns": 14,
+    "inputTokens": 124005,
+    "outputTokens": 6151,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9090909090909091,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

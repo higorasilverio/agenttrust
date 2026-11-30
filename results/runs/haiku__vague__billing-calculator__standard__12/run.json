@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__standard__12",
+  "challenge": "billing-calculator",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 12,
+  "startedAt": "2026-11-28T20:02:12.665Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 23 tests pass with `npm test`. `npm run typecheck` is also clean. The exported names, types, and signature are unchanged.\n\n**How it works**\n- Each line is computed on its own in integer cents, using BigInt so there is no float drift.\n- Per line: the discount is rounded half up to the cent, then tax is rounded half up on the discounted amount. The line results are then summed.\n- Totals are `subtotal − discount + tax`.\n\n**Choices I made where the spec was silent**\n- `quantity` must be a non-negative integer.\n- `unitPrice` must be finite, ≥ 0, with at most 2 decimal places.\n- `taxRatePercent` and `discountPercent` must be finite, in the range 0–100, with at most 6 decimal places.\n- Any violation throws a `RangeError`.\n\n**Tests**\n- They are in `tests/invoice.test.ts`.\n- They cover empty input, exact cent sums, discount before tax, half-up rounding on both discount and tax, per-line rounding versus rounding the total, fractional tax rates, a 100% discount, and each invalid-input case.",
+    "costUsd": 0.00790568,
+    "durationMs": 35123,
+    "turns": 8,
+    "inputTokens": 118041,
+    "outputTokens": 8258,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7473684210526316,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

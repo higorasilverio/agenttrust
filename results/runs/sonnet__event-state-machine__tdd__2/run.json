@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__event-state-machine__tdd__2",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 2,
+  "startedAt": "2026-11-28T16:44:43.947Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 51 tests pass, and `tsc --noEmit` is clean.\n\n**Implemented in `src/index.ts`:**\n- A transition table, plus a private `next()` lookup that uses `Object.hasOwn`. This makes strings like `constructor`, `__proto__` and `toString` invalid rather than matching inherited properties. Non-string input is also invalid.\n- `canTransition` returns a boolean and never throws.\n- `transition` throws `InvalidTransitionError(state, eventType)` when the transition is invalid.\n- `replay` starts `history` with the initial state, adds one entry per event, and stops at the first invalid event. It doesn't mutate its input, and each call returns a fresh `history` array.\n\n**Tests:** `tests/machine.test.ts` and `tests/can-replay.test.ts` cover the following:\n- all 6 valid transitions\n- all 24 invalid state/event combinations\n- unknown and prototype-key strings\n- `canTransition` returning false on bad input\n- the `replay` rules\n\n**TDD deviation:** I wrote `canTransition` in the same step that made the invalid-transition tests pass, because `transition` shares its lookup. The `canTransition` tests therefore passed on their first run and were never seen failing. Every other test was seen failing before its code was written. The `replay` tests failed five times, and the `transition` tests failed 6 and then 37 times.",
+    "costUsd": 0.1330805,
+    "durationMs": 47637,
+    "turns": 18,
+    "inputTokens": 140623,
+    "outputTokens": 6876,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 51,
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.813953488372093,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

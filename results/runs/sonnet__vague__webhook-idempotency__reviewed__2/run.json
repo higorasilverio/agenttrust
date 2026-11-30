@@ -1,0 +1,60 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__reviewed__2",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T19:27:35.698Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts`, and all 4 tests pass with `npm test`. I didn't run `npm run typecheck`.\n\n- **First delivery:** the handler runs once per event id and `process` returns `'processed'`. Later deliveries of the same id return `'duplicate'`.\n- **Handler failure:** the caller gets the handler's own error, sync or async. The id is not recorded as handled, so the provider's retry runs the handler again.\n- **Concurrent duplicates:** if the same id arrives while the first call is still running, the second call waits for it. If the first succeeds, the second gets `'duplicate'`. If it fails, the second call runs the handler itself, so no caller gets a success answer for an event whose handler didn't succeed.\n\nThe processed-id record is in memory only, so it resets on restart and isn't shared between instances. If you deploy more than one instance, you'd need a shared store to stop double-charging across them.\n\nThe tests are in `tests/index.test.ts`. They cover:\n- duplicate detection\n- sync and async error propagation followed by a retry\n- concurrent duplicates when the first call succeeds\n- concurrent duplicates when the first call fails",
+    "costUsd": 0.1610688,
+    "durationMs": 54388,
+    "turns": 13,
+    "inputTokens": 82242,
+    "outputTokens": 9011,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 13,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.09596990000000001
+  }
+}

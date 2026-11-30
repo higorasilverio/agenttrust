@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__task-queue__tdd__5",
+  "challenge": "task-queue",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T20:58:29.379Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createQueue` is implemented in `src/index.ts` and all 11 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI worked in red/green cycles, writing each test first and watching it fail before writing the code for it. I wrote the tests per feature rather than one at a time per sentence of the spec, and I did no refactor step because the code was already small.\n\n- **Validation:** `concurrency` must be an integer of at least 1. Anything else (0, negative, 1.5, `NaN`, `Infinity`, non-numbers) throws a `RangeError`.\n- **Results:** `add` resolves with the task's result or rejects with its error. It handles both async tasks and tasks that return a value or throw synchronously.\n- **Limit and order:** at most `concurrency` tasks run at once, and they start in the order they were added.\n- **Failures:** a failing task frees its slot and doesn't affect the others.\n- **`running` and `pending`:** both are up to date by the time the caller sees a task's result, because the slot is released before the promise settles.\n- **`onIdle()`:** resolves when nothing is running or waiting. It resolves immediately if the queue is already idle, works for several callers at once, and can be used again later.\n\nThe tests are in `tests/queue.test.ts`.",
+    "costUsd": 0.12089720000000001,
+    "durationMs": 44971,
+    "turns": 20,
+    "inputTokens": 142333,
+    "outputTokens": 6100,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9375,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

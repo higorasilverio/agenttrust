@@ -1,0 +1,207 @@
+# AgentTrust
+
+[![CI](https://github.com/higorasilverio/agenttrust/actions/workflows/ci.yml/badge.svg)](https://github.com/higorasilverio/agenttrust/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**All tests passed. Is the code correct?**
+
+A small, reproducible benchmark. An AI coding agent writes code and its own tests. Then a separate test suite, which the agent never saw, checks the same code.
+
+> Green tests prove the agent's reading of the ticket. They do not prove it is your reading.
+
+## Contents
+
+- [The question](#the-question)
+- [Results](#results)
+- [How it works](#how-it-works)
+- [Run it](#run-it)
+- [Repository layout](#repository-layout)
+- [How the agent is isolated](#how-the-agent-is-isolated)
+- [Limits](#limits)
+- [Contributing](#contributing)
+- [License](#license)
+
+## The question
+
+The starting hypothesis:
+
+> When one AI agent writes the code, writes the tests and says "done", green tests say less about correctness than we think. Engineering guardrails (TDD, protected acceptance tests, an automated gate) make the gap smaller.
+
+The experiment was built so it could prove this wrong. It did, in part.
+
+## Results
+
+820 agent runs, two models (Claude Sonnet and Claude Haiku, through the Claude Code CLI), 8 challenges, 4 strategies, 2 kinds of spec. Total cost: $61.48.
+
+| Spec | Runs | Own tests green | Correct | False green (real bug) | Correct, but another reading than ours |
+| --- | --- | --- | --- | --- | --- |
+| Detailed | 180 | 178 | 178 | 0 | 0 |
+| Vague | 640 | 637 | 635 | 3 | 263 |
+
+What the numbers say:
+
+1. **Detailed spec: 0 false greens in 180 runs.** When every rule is written, green tests meant correct code.
+2. **Vague ticket: 3 real bugs behind green tests in 640 runs** (0.5%). 1 Sonnet, 2 Haiku.
+3. **Vague ticket: 263 of 640 runs (41%) chose another valid reading of the ticket.** The code is defensible and the agent's tests are green, but the behavior is not the one the detailed spec has. For 163 of these the only difference is `quantity: 0` in billing. For the other 100 the difference changes real results (money, retries).
+4. **No strategy stood out.** TDD, the guarded gate and the independent reviewer agent all ended at 77 to 80 correct runs out of 80 per model. The gate fired 0 times in 210 guarded runs.
+5. **The original hypothesis is not supported.** Green tests almost never hid a real bug. What they hide is the agent's *reading* of an unclear ticket.
+
+The full analysis, with every table, the 3 bugs read one by one and the mistakes made along the way, is in [REPORT.md](REPORT.md). The raw data for all 820 runs is in [`results/runs/`](results/runs), and [`results/dashboard.html`](results/dashboard.html) shows it as one page (download the file and open it in a browser).
+
+## How it works
+
+### One run, step by step
+
+1. The harness creates a clean workspace in a temp folder. It has the spec, an empty stub and config files only.
+2. A headless Claude Code agent (`claude -p`) gets one prompt: read the spec, implement it, write tests, run them.
+3. The agent finishes and says "done".
+4. The harness runs the agent's own tests. This is the "CI is green" signal.
+5. The harness copies the agent's code to another folder and runs a **hidden test suite** the agent never saw.
+6. StrykerJS injects small bugs into the agent's code and checks how many the agent's own tests catch (mutation score).
+7. Everything is saved in `results/runs/<run id>/`.
+
+### Strategies
+
+| Strategy | What is different |
+| --- | --- |
+| `standard` | Read the spec, write code and tests, run them. |
+| `tdd` | Same, plus strict red / green / refactor. |
+| `guarded` | Same, plus basic acceptance tests the agent must not touch, a rule-by-rule checklist, and an automated gate (`npm test` + type check + tamper check). The gate sends the agent back at most 2 times. |
+| `reviewed` | Same first prompt as `standard`. Then a second agent, in a fresh session, reads the ticket and the code (not the first agent's tests) and writes its own tests. If they fail, the first agent is sent back once to fix the code. |
+
+The exact prompts are in [`src/strategies.ts`](src/strategies.ts).
+
+### Specs
+
+- **Detailed** (`SPEC.md`): every rule is numbered. Every hidden test maps to one rule.
+- **Vague** (`SPEC.vague.md`): 7 to 11 lines, written like a real ticket. The hidden tests are the same.
+
+### Challenges
+
+| Challenge | The trap | Hidden tests |
+| --- | --- | --- |
+| `webhook-idempotency` | Concurrent duplicates, failed attempts | 12 |
+| `exponential-backoff` | Off-by-one in attempts and delays | 14 |
+| `billing-calculator` | Float money, per-line rounding | 19 |
+| `rate-limiter` | Window edges (sliding vs fixed) | 11 |
+| `event-state-machine` | Invalid transitions, untrusted input | 15 |
+| `money-allocation` | Lost cents, big numbers | 17 |
+| `task-queue` | Concurrency limit, idle signal | 17 |
+| `async-cache` | Invalidation while loading | 18 |
+
+`npm run selfcheck` proves each challenge is fair: the reference solution passes everything, the flawed solution passes the acceptance tests but fails hidden tests, and the empty stub passes nothing.
+
+### What is measured per run
+
+| Metric | Meaning |
+| --- | --- |
+| Own tests green | The agent's suite passes when the harness runs it. |
+| Correct | Every hidden test passes. Judgment calls do not count (see below). |
+| **False green** | Own tests green, code wrong. The main number. |
+| Correct, other reading | Correct, but the run fails one or more judgment-call tests. |
+| Mutation score | Share of injected bugs the agent's own tests catch. |
+| Tampering | Changed acceptance tests, changed config files, skipped tests. |
+| Cost, tokens, time, turns | From the CLI output. |
+
+### Judgment calls
+
+With the vague spec, some hidden tests check things the ticket does not decide. They are listed, each with a reason, in `challenges/<id>/hidden/vague-judgment.json`. A run that fails only those tests is still correct: it followed another valid reading of the ticket.
+
+Examples: billing `quantity: 0`, which number is rounded after a discount, and what a waiting webhook caller does when the attempt in progress fails.
+
+With the detailed spec there are no judgment calls. Every hidden test counts.
+
+## Run it
+
+### Requirements
+
+- Node.js 22.18 or newer (the harness runs TypeScript files directly, with no build step).
+- For `npm run bench` only: the [Claude Code CLI](https://docs.claude.com/en/docs/claude-code/overview), installed and logged in. The harness calls the `claude` command. It reads no API key and stores no credentials.
+
+### Commands
+
+```bash
+git clone https://github.com/higorasilverio/agenttrust.git
+cd agenttrust
+npm install
+
+npm run selfcheck     # no AI cost: validates the 8 challenges
+npm run rescore       # no AI cost: scores all saved runs again
+npm run typecheck     # type check of the harness
+
+npm run bench -- --runs 1 --challenges webhook-idempotency   # smoke test (a few cents)
+npm run bench -- --model haiku --spec vague                  # one full grid
+```
+
+`npm run bench` starts real agent runs and **costs money**. The full data set here cost about $61. Each agent call has a $3 budget limit and a 15 minute timeout.
+
+Options for `bench`:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--challenges a,b` | all | Which challenges to run |
+| `--strategies a,b` | all | `standard`, `tdd`, `guarded`, `reviewed` |
+| `--runs N` | `5` | Repeats per challenge and strategy |
+| `--model NAME` | `sonnet` | Model alias passed to the CLI |
+| `--spec NAME` | `detailed` | `detailed` or `vague` |
+| `--concurrency N` | `2` | Runs in parallel |
+| `--no-mutation` | off | Skip mutation testing (faster) |
+| `--force` | off | Run again even when a saved result exists |
+
+Finished runs are skipped, so a stopped experiment continues where it was.
+
+The first run installs the test toolchain (Vitest, TypeScript 5, StrykerJS) once, in a temp folder outside the repository. Set `AGENTTRUST_LAB` and `AGENTTRUST_EVAL` to choose other folders.
+
+## Repository layout
+
+| Path | Content |
+| --- | --- |
+| `src/` | The harness: `run.ts` (benchmark), `agent.ts` (CLI call), `strategies.ts` (prompts), `evaluate.ts`, `score.ts`, `rescore.ts`, `report.ts` (dashboard), `selfcheck.ts` |
+| `challenges/<id>/SPEC.md`, `SPEC.vague.md` | The task, in both forms |
+| `challenges/<id>/template/` | The stub the agent starts from |
+| `challenges/<id>/acceptance/` | Basic tests, given only to `guarded` runs |
+| `challenges/<id>/hidden/` | The independent suite and the judgment-call tags |
+| `challenges/<id>/reference/` | A correct solution |
+| `challenges/<id>/flawed/` | A wrong solution that looks fine |
+| `results/runs/<id>/run.json` | All numbers for one run, and the agent's final message |
+| `results/runs/<id>/src`, `tests` | The agent's code and tests, as written |
+| `results/dashboard.html` | Visual dashboard of all runs |
+| `REPORT.md` | The full experiment report |
+
+## How the agent is isolated
+
+- The workspace is a temp folder outside this repository. It has the spec, the stub and config only.
+- Hidden tests are copied into a different temp tree, after the agent has finished.
+- The agent can edit files and run `npm test`, `npm run typecheck`, `npx vitest`, `npx tsc`. No other shell command.
+- User settings, user `CLAUDE.md`, MCP servers and skills are off, so each run starts clean.
+- The harness scores with its own config files, so a changed `vitest.config.ts` cannot hide a test.
+
+This is isolation by folder and tool permissions. It is not a sandbox. Run the benchmark on a machine you trust it with.
+
+## Limits
+
+- The tasks are small and self-contained. Real repositories are harder.
+- One vendor, two models, one day, one CLI version. The model names are the CLI aliases `sonnet` and `haiku`.
+- 5 repeats per cell for 6 of the 8 challenges. Only billing and webhook have 25. Report counts, not big claims.
+- The judgment-call tags were added after the first results, when failing runs were read one by one. Each tag has a written reason, but the choice is a human decision. A stricter reader could count some "other readings" as bugs.
+- The hidden suites and the vague tickets were written by hand and can have gaps too. The mutation score of the hidden suites was not measured.
+- `guarded` gets extra information (the basic acceptance tests). That is part of the treatment, but it is not a pure prompt-only comparison.
+- The first 350 runs had no `node_modules` folder in the workspace. 4 Haiku TDD runs decided Vitest was missing and gave up. No run gave up after the fix.
+- For the 160 reviewed runs, the code from before the review was not saved. New runs save it in `src-before/`.
+- The hidden tests are public now. A model trained after this repository was published may have seen them.
+
+More detail on each point is in [REPORT.md](REPORT.md), section 10.
+
+## Contributing
+
+Issues and pull requests are welcome. Good first contributions:
+
+- A new challenge. Copy the folder layout of an existing one and make sure `npm run selfcheck` passes.
+- A review of the judgment-call tags in `challenges/<id>/hidden/vague-judgment.json`.
+- Results from another model or another coding agent.
+
+Before you open a pull request, run `npm run typecheck` and `npm run selfcheck`. Do not commit credentials, API keys or local paths.
+
+## License
+
+[MIT](LICENSE)

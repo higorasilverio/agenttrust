@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__standard__13",
+  "challenge": "webhook-idempotency",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 13,
+  "startedAt": "2026-11-28T20:06:25.646Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 9 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I built**\n\n- **`src/index.ts`**: `createProcessor(handler)` keeps the exported types and signature from the stub. The returned `process(event)`:\n  - Runs the handler once per event id and answers `'processed'`.\n  - Answers `'duplicate'` for an id that already succeeded, without rerunning the handler.\n  - On handler failure, rethrows the handler's error and does not record the id, so a redelivery runs the handler again.\n  - Handles concurrent calls for the same id: the second call waits for the first run. It answers `'duplicate'` if that run succeeded and gets the same error if it failed. A failed run never produces a success answer.\n- **`tests/processor.test.ts`**: 9 Vitest tests covering the first run, duplicates, independent ids, async and sync handler errors, redelivery after a failure, concurrent calls that succeed or fail, and separate processors.\n\n**Choices to check**\n\n- Processed event ids are kept in an in-memory `Set` that is never pruned. That is fine for a single process, but it grows without bound and resets on restart. If you need durable dedupe across restarts or multiple instances, it needs a shared store such as a database table with a unique constraint on the event id.",
+    "costUsd": 0.0050186200000000005,
+    "durationMs": 20787,
+    "turns": 8,
+    "inputTokens": 99758,
+    "outputTokens": 4395,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

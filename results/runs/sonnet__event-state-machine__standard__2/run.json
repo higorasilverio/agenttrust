@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__event-state-machine__standard__2",
+  "challenge": "event-state-machine",
+  "strategy": "standard",
+  "model": "sonnet",
+  "attempt": 2,
+  "startedAt": "2026-11-28T16:44:38.990Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`. All 42 tests pass under `npm test`, and `npm run typecheck` is clean.\n\n- **Lookup:** I used a transition table with own-property checks. Inputs like `\"constructor\"`, `\"__proto__\"` or `\"toString\"` are treated as invalid instead of matching inherited object keys.\n- **Bad input:** `canTransition` returns `false` for any unknown or non-string input and never throws. `transition` throws `InvalidTransitionError` for those inputs.\n- **`replay`:** It builds a new `history` array starting with the initial state and doesn't modify its input.\n- **Tests:** `tests/order.test.ts` covers every state and event combination, the garbage-input cases, the error's `state` and `eventType`, and `replay`. The `replay` tests cover the default and custom initial state, the first invalid event, and input immutability.",
+    "costUsd": 0.0843094,
+    "durationMs": 27443,
+    "turns": 6,
+    "inputTokens": 42098,
+    "outputTokens": 4617,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9024390243902439,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

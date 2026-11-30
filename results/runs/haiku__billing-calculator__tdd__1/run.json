@@ -1,0 +1,44 @@
+{
+  "id": "haiku__billing-calculator__tdd__1",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 1,
+  "startedAt": "2026-11-28T16:56:29.995Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented `calculateInvoice` in `src/index.ts` following the rules in SPEC.md. `npm test` passes: 21 tests, 1 file. `npm run typecheck` also passes.\n\n**Process:** I wrote the tests in four batches (subtotal and basics, discount/tax/rounding, validation) and ran each one red before writing the code for it. One exception: the \"per-line tax\" test in the rule 5 batch already passed before any tax code existed, because it expects 0. It guards against re-rounding but was not a true red.\n\n**Choices I made:**\n- Money is computed as integer cents and hundredths of a percent. Line discount and tax use integer half-up rounding (`floor((2n + 10000) / 20000)` in effect), so there is no float drift.\n- Each line's discount and tax are rounded separately, then summed (rule 5).\n- `discountPercent` applies to every line.\n- The `RangeError` checks follow the list in rule 9. Values with more than 2 decimal places are not rejected, because the spec does not list that as an error. Values are rounded to the nearest hundredth instead.\n- Validation runs before any calculation, so an invalid option throws even when `items` is empty.\n\n**Setup issue:** `npm install --save-dev vitest typescript` was denied, so `package.json` is unchanged and I did not add those dev dependencies. The tests ran anyway because Vitest v5.1.2 was already available in the environment. If you want the dependencies declared, run that install yourself.\n\n**Not done:** This folder is not a git repository, so I did not commit anything.",
+    "costUsd": 0.01693063,
+    "durationMs": 68485,
+    "turns": 25,
+    "inputTokens": 427212,
+    "outputTokens": 14728,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9230769230769231,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

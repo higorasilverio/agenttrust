@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__exponential-backoff__tdd__1",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T17:31:44.084Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 28 Vitest tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**TDD process:** I did two red/green cycles instead of one per requirement. First, a single test for first-try success failed, then I made it pass with a one-line implementation. Second, I wrote the tests for backoff, cap, factor, `maxAttempts`, `shouldRetry`, last-error behaviour, default `setTimeout` and option validation together. All 24 failed. Then I wrote the loop and validation to make them pass. I did no refactor step.\n\n**Behaviour:**\n- **Backoff:** the wait starts at `baseDelayMs`, is multiplied by `factor` (default 2) after each failure, and is capped at `maxDelayMs`.\n- **Giving up:** after `maxAttempts` total attempts, or when `shouldRetry(error, attempt)` returns false, the caller gets the last error as thrown. There is no sleep and no `shouldRetry` call after the final attempt.\n- **Sync and async `fn`:** a synchronous `fn` that throws is retried the same way as one that returns a rejected promise.\n- **Validation:** `maxAttempts` must be an integer of at least 1. `baseDelayMs` must be finite and at least 0. `maxDelayMs` must be finite and at least `baseDelayMs`. `factor` must be finite and at least 1. Anything else gives a `RangeError`, and `fn` is never called.\n\n**Choices to check:** SPEC.md didn't say whether a `RangeError` should be thrown synchronously or returned as a rejected promise. I made `retry` an `async` function, so the `RangeError` comes back as a rejected promise. A caller using `try/catch` without `await` won't catch it. The `factor >= 1` and `maxDelayMs >= baseDelayMs` rules are also my reading of \"wrong options\", since the spec doesn't spell them out. If you want a synchronous throw or looser rules, say so and I'll change it.",
+    "costUsd": 0.1256218,
+    "durationMs": 43590,
+    "turns": 12,
+    "inputTokens": 96027,
+    "outputTokens": 6711,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9354838709677419,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__12",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 12,
+  "startedAt": "2026-11-28T20:00:13.120Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 12 Vitest tests pass with `npm test`. `npm run typecheck` is clean too.\n\nI worked in red/green cycles. Each group of tests was written and seen failing before I wrote the code for it:\n1. **Subtotal:** exact cents per line, and an empty item list.\n2. **Discount and tax:** the discount is applied to each line, then that line's own tax rate is applied to the discounted amount. Each line is rounded half up before the lines are summed. The math uses `BigInt`, so there is no float drift on exact halves such as 8.25% of $2.00, which gives 17 cents.\n3. **Validation:** a `RangeError` is thrown for these inputs.\n   - **Prices:** negative, non-finite, or with more than 2 decimals.\n   - **Quantities:** negative or non-integer.\n   - **Tax rates:** negative or non-finite.\n   - **Discounts:** outside 0–100 or non-finite.\n\nI did not do a separate refactor pass.\n\nThe spec doesn't say whether a quantity of 0 is valid, so I accept it, along with a price of 0 and a 100% discount.",
+    "costUsd": 0.1564797,
+    "durationMs": 54106,
+    "turns": 19,
+    "inputTokens": 163222,
+    "outputTokens": 8153,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.9264705882352942,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

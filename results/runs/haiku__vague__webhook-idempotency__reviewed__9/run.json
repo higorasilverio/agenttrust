@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__9",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 9,
+  "startedAt": "2026-11-28T19:57:57.158Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, with 8 Vitest tests in `tests/processor.test.ts`. All 8 tests pass with `npm test`, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**Behaviour:**\n- The first call for an event id runs the handler and returns `'processed'`. Later calls for that id return `'duplicate'` without running the handler again.\n- If the handler fails (async rejection or sync throw), the error is rethrown to the caller and the id is not recorded. A redelivery runs the handler again.\n- **Choice I made:** if a second call for the same id arrives while the first run is still in progress, it waits for that run. It returns `'duplicate'` if the run succeeds and gets the same error if the run fails. Returning `'duplicate'` immediately would break the rule that no caller gets a success for a failed handler.\n\n**Limitation:** the set of handled ids is in memory only. It is lost on restart and not shared between processes, so a provider redelivery after a restart would run the handler again. If the payment flow needs durability across restarts, the store will need to be persisted, for example in a database with a unique constraint on the event id. The spec didn't say, so I didn't add it.",
+    "costUsd": 0.01115422,
+    "durationMs": 45565,
+    "turns": 19,
+    "inputTokens": 154204,
+    "outputTokens": 10990,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 17,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.006557319999999999
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__rate-limiter__tdd__2",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 2,
+  "startedAt": "2026-11-28T16:45:56.152Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the sliding window rate limiter in `src/index.ts`. All 19 tests in `tests/limiter.test.ts` pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked through the rules in red/green order:\n- **Rule 7 (validation):** the new tests failed first, then I added the `RangeError` checks.\n- **Rules 1 and 4 (limit and `remaining`/`retryAfterMs`):** the test failed against the stub, then I wrote the per-key timestamp log with the exclusive window start.\n- **Rules 2, 3 and 5 (window edge, rejections, independent keys):** these tests passed straight away, because the code from the previous step already did the right thing. They are tests of existing behaviour, not red-first.\n- **Rule 6 (time never goes backwards):** the two clamp tests failed first. I fixed them by tracking the latest time seen and taking the maximum of that and the clock reading. The default-clock test (`Date.now` via fake timers) passed without any code change.\n\nI read \"time never goes backwards\" as: if `now()` returns an earlier value than before, use the latest value seen instead. The spec doesn't say what to do in that case, so that was my choice. The latest time is shared across all keys.\n\nI made no refactor changes.",
+    "costUsd": 0.12655,
+    "durationMs": 48088,
+    "turns": 17,
+    "inputTokens": 121170,
+    "outputTokens": 6779,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.92,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

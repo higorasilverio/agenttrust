@@ -1,0 +1,58 @@
+{
+  "id": "sonnet__vague__money-allocation__reviewed__2",
+  "challenge": "money-allocation",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:42:48.207Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `allocate` in `src/index.ts`, and all 10 tests pass with `npm test`. `npm run typecheck` is also clean.\n\n- **Rounding:** The split uses exact integer (BigInt) arithmetic, so float error can't lose or create a cent. Weights like `0.1` are converted exactly.\n- **Leftover cents:** Each party gets its share rounded down. The leftover cents go one each to the parties with the largest rounding loss, and ties go to the earlier party in the list.\n- **Invalid input:** It throws `RangeError` if the total is negative, fractional, non-finite or above the safe-integer limit. It also throws if the shares list is empty, any weight is negative, `NaN` or infinite, or all weights are zero.\n- **Tests:** `tests/allocate.test.ts` covers even splits, ties, largest-remainder ordering, id and order preservation, zero weights and zero total, fractional weights, a very large total, a sum-equals-total check for totals 0–199, and the invalid inputs.\n\nThe spec didn't say what to do with an empty shares list or duplicate ids, so I made an empty list throw and allowed duplicate ids.",
+    "costUsd": 0.20151580000000002,
+    "durationMs": 69518,
+    "turns": 14,
+    "inputTokens": 101406,
+    "outputTokens": 11533,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8823529411764706,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 30,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.0922287
+  }
+}

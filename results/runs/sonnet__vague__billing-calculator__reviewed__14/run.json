@@ -1,0 +1,62 @@
+{
+  "id": "sonnet__vague__billing-calculator__reviewed__14",
+  "challenge": "billing-calculator",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 14,
+  "startedAt": "2026-11-28T20:04:22.293Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `calculateInvoice` in `src/index.ts` and added tests in `tests/invoice.test.ts`. All 9 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**How it works**\n- **Exact arithmetic:** the money maths uses `BigInt` fractions built from each number's decimal form, so there are no floating-point errors.\n- **Per-line steps:** each line is priced, discounted, then taxed. The discount comes off the line total first, and the tax is computed on the discounted amount at that line's own rate. Each step rounds half up to the cent.\n- **Totals:** the invoice figures are the sums of those per-line cent amounts. `totalCents` is subtotal minus discount plus tax.\n- **Validation:** a `RangeError` is thrown for any of these:\n  - a non-array `items`\n  - a negative or non-finite price, quantity or tax rate\n  - a price with more than 2 decimals\n  - a discount outside 0–100\n  - a result too large to be a safe integer\n\n**Assumption to check:** the spec doesn't say whether quantity must be a whole number. I allowed fractional quantities (for example 1.5 kg), rounding the line total half up to the cent. If you want whole quantities only, that's a one-line change.\n\n**Tests:** the tests cover an empty invoice, tax, float-trap prices, half-up rounding, discount applied before tax, mixed tax rates, a 100% discount, the total identity, and the invalid-input cases.",
+    "costUsd": 0.24616680000000002,
+    "durationMs": 78519,
+    "turns": 14,
+    "inputTokens": 132188,
+    "outputTokens": 13580,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 16,
+    "failed": 3,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: a discount of exactly half a cent rounds up",
+      "rule 9: a quantity that is not a whole number throws RangeError",
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7428571428571429,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: a discount of exactly half a cent rounds up",
+    "rule 9: a quantity that is not a whole number throws RangeError",
+    "rule 9: quantity 0 throws RangeError"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 32,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1164559
+  }
+}

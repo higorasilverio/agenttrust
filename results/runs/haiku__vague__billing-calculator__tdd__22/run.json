@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__22",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 22,
+  "startedAt": "2026-11-28T20:27:08.934Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 27 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What's in place**\n- `src/index.ts` implements `calculateInvoice(items, options)` with the exported types and signature unchanged. Each line is converted to exact cents, the discount is applied per line, then tax is applied to the discounted amount per line. Each line's discount and tax are rounded half up to the cent, and the totals are summed.\n- `tests/invoice.test.ts` has 27 tests covering subtotals, discounts, per-line tax, a brute-force comparison against exact arithmetic, and `RangeError` validation.\n\n**TDD steps**\nI wrote the tests for each group first and confirmed they failed before writing the code for that group. The groups were subtotal, discount, tax, validation, and then exact rounding.\n\nThe exact-rounding test caught a real bug in my first pass: float math gave 34 cents for 1500 cents at 2.3%, where the exact half-up answer is 35. I refactored to BigInt arithmetic on the decimal values, and the test then passed.\n\n**Choices I made where the spec was silent**\n- `quantity`: must be a non-negative integer. Zero is allowed.\n- `unitPrice`: must be finite, `>= 0`, and have at most 2 decimal places. Anything with more is a `RangeError`.\n- `taxRatePercent`: must be finite and `>= 0`, with no upper cap.\n- `discountPercent`: must be between 0 and 100 inclusive.\n\nI did not commit anything or initialize a git repository, since you didn't ask for that.",
+    "costUsd": 0.022069610000000003,
+    "durationMs": 101373,
+    "turns": 25,
+    "inputTokens": 355263,
+    "outputTokens": 24123,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7204301075268817,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

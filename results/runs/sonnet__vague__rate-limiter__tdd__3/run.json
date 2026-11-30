@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__rate-limiter__tdd__3",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:38:48.247Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createRateLimiter` in `src/index.ts` with the exported names and signatures unchanged. All 15 Vitest tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in two red/green cycles:\n1. **Options and basic counting.** I wrote the tests first and saw all 9 fail. Then I added the `RangeError` checks and basic counting. `limit` must be a positive integer, and `windowMs` must be positive and finite.\n2. **Sliding window.** I wrote 6 more tests and saw all 6 fail. Then I replaced the counter with per-key request timestamps.\n\nThe sliding-window tests cover:\n- **Rejection:** requests over the limit are refused, and `retryAfterMs` is the time until the oldest request in the window expires.\n- **Expiry:** a request stops counting exactly `windowMs` after it was made.\n- **Rejected requests:** they don't count against the limit.\n- **Window edge:** a burst at the edge of the window can't be doubled.\n- **Keys:** each API key is tracked separately.\n- **Clock:** when no clock is passed, it falls back to `Date.now`.\n\nIn cycle 2, one of my own tests had a wrong expectation: `remaining` should have been 1, not 0. I corrected the test before writing the implementation, not after.\n\nI made no refactor pass after the green runs. Timestamps for a key that stops sending requests stay in memory, so keys that never return aren't cleaned up.",
+    "costUsd": 0.0956739,
+    "durationMs": 34035,
+    "turns": 11,
+    "inputTokens": 77589,
+    "outputTokens": 4711,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9215686274509803,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

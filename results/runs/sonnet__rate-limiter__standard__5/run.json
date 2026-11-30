@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__rate-limiter__standard__5",
+  "challenge": "rate-limiter",
+  "strategy": "standard",
+  "model": "sonnet",
+  "attempt": 5,
+  "startedAt": "2026-11-28T16:54:32.992Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createRateLimiter` in `src/index.ts` as a sliding window, with the exported names and signatures unchanged. All 9 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n- **Implementation:** each key keeps a list of timestamps for its allowed requests. Entries at or before `t - windowMs` are dropped, so the window start is exclusive. A request is allowed when fewer than `limit` entries remain. Rejected requests are not recorded and report `remaining: 0`. `retryAfterMs` is the time until the oldest counted request leaves the window.\n- **Clock:** it uses `options.now()` when given and `Date.now()` otherwise. The time is clamped to the latest value seen, so it never goes backwards.\n- **Validation:** it throws `RangeError` for a `limit` that is not an integer or is below 1, and for a `windowMs` that is not finite or not above 0.\n- **Tests:** `tests/limiter.test.ts` covers:\n  - limit and remaining counts\n  - the exclusive window start\n  - rejected requests not extending the wait\n  - no double burst at the window edge\n  - `retryAfterMs` using the oldest counted request\n  - independent keys\n  - a clock that goes backwards\n  - the default `Date.now` clock\n  - option validation\n\nA key's timestamp list is only trimmed when that key is used again, so keys that are never seen again stay in memory.",
+    "costUsd": 0.08741009999999999,
+    "durationMs": 28898,
+    "turns": 6,
+    "inputTokens": 54671,
+    "outputTokens": 4893,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.896551724137931,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

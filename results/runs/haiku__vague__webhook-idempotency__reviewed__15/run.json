@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__15",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 15,
+  "startedAt": "2026-11-28T20:12:15.429Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts` and added 8 Vitest tests in `tests/processor.test.ts`. `npm test` passes (8/8), and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**Behavior**\n- A new event runs the handler once and returns `'processed'`.\n- An event that already succeeded returns `'duplicate'` without running the handler again.\n- If the handler fails (async rejection or sync throw), the caller gets the same error. The event is not marked done, so a redelivery runs the handler again.\n- Overlapping deliveries of the same id share one handler run. If that run succeeds, the others get `'duplicate'`. If it fails, they all get the error, so no caller sees success for a failed event.\n\n**Choices I made that you may want to check**\n- **Concurrent deliveries** wait on the in-flight run rather than starting a second one. The spec didn't cover this case.\n- **Memory:** successful event ids are kept in an in-memory `Set` with no expiry, so it grows without bound and is lost on restart. For production you'd likely want a persistent store (or a TTL) keyed by event id. The spec doesn't say how long duplicates can arrive, so I didn't add eviction.",
+    "costUsd": 0.01068555,
+    "durationMs": 44833,
+    "turns": 17,
+    "inputTokens": 153096,
+    "outputTokens": 10459,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 16,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00616188
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__21",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 21,
+  "startedAt": "2026-11-28T20:24:57.005Z",
+  "agent": {
+    "ok": true,
+    "summary": "Implemented `calculateInvoice` in `src/index.ts`. All 25 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI wrote all the tests in `tests/calculateInvoice.test.ts` before the implementation, and all 25 failed against the stub. That is one red batch rather than one test at a time. The refactor step was a no-op because the first green version was already tidy.\n\nHow it works:\n- Prices and amounts are exact integer cents, computed with BigInt.\n- Each line's discount is applied first, then its tax is computed on the net amount, with both rounded half up to the cent.\n- Line results are summed, and `totalCents = subtotal − discount + tax`.\n\nChoices I made where the spec was silent:\n- `quantity: 0` is valid and yields a zero line.\n- `discountPercent` must be between 0 and 100 inclusive. `taxRatePercent` and `discountPercent` may have any number of decimal places. `unitPrice` may have at most 2.\n- Results above `Number.MAX_SAFE_INTEGER` cents throw a `RangeError` rather than losing precision.\n- Passing a non-array as `items` is not validated, since the spec does not cover it.\n\nThis is not a git repository, so I did not commit anything.",
+    "costUsd": 0.01183246,
+    "durationMs": 55849,
+    "turns": 10,
+    "inputTokens": 142571,
+    "outputTokens": 13192,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.696078431372549,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

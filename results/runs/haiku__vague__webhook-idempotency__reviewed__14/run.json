@@ -1,0 +1,60 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__14",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 14,
+  "startedAt": "2026-11-28T20:09:30.053Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 11 tests pass with `npm test`, and `tsc --noEmit` is clean.\n\n**What I built**\n\n- **`src/index.ts`**: `createProcessor(handler)` returns a `process(event)` function with the same exported names and signatures as before.\n  - The handler runs once per event id. The first call returns `'processed'`, and later calls for that id return `'duplicate'` without running the handler again.\n  - If the handler throws or rejects, the caller gets that same error. The id is not marked done, so the provider's redelivery runs the handler again. A success answer is never returned for a failed run.\n  - A synchronous throw from the handler is converted to a rejection, so it behaves the same way.\n  - Concurrent deliveries of the same id share one in-flight run. If that run fails, a waiting delivery retries instead of reporting success.\n- **`tests/index.test.ts`**: covers first delivery, duplicates, independent ids, sync handlers, error propagation, retry after failure, repeated failures, concurrent duplicates, and a concurrent first attempt that fails.\n\n**Things to know**\n\n- The set of completed event ids lives in memory and is never pruned. A long-running process will grow it without bound, and a restart forgets which events were handled. Persistent storage would need a separate decision.\n- This is not a git repository, so I did not commit anything.",
+    "costUsd": 0.010712570000000001,
+    "durationMs": 49388,
+    "turns": 12,
+    "inputTokens": 96636,
+    "outputTokens": 11516,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 15,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.0057488700000000005
+  }
+}

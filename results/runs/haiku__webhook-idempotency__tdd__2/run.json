@@ -1,0 +1,44 @@
+{
+  "id": "haiku__webhook-idempotency__tdd__2",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:01:54.685Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts` and wrote 9 Vitest tests in `tests/processor.test.ts`. `npm test` passes: 9 of 9.\n\n- **Tests:** one or more per SPEC rule, covering the first call, duplicates, concurrent calls that succeed or fail, retry after failure, async and synchronous handler throws, independent event ids, and separate processor state.\n- **Implementation:** a per-processor set of processed ids and a map of in-flight attempts. A concurrent call awaits the in-flight attempt and resolves `'duplicate'` or rejects with the same error. `process` is `async`, so it never throws synchronously.\n- **Exports:** names and signatures are unchanged.\n\n**TDD caveat:** I wrote the tests before the implementation, but I never ran them against the stub, so I did not observe the red step. Also, `npm install` needed approval and I didn't get it, so I did not add `vitest` or `typescript` to `package.json`. The test run worked anyway, so Vitest was already available on the machine. If you want them declared, run `npm install --save-dev vitest typescript`.",
+    "costUsd": 0.0075455,
+    "durationMs": 33742,
+    "turns": 18,
+    "inputTokens": 167167,
+    "outputTokens": 6909,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__exponential-backoff__tdd__5",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 5,
+  "startedAt": "2026-11-28T16:54:05.304Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 30 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in red/green cycles, one group of rules at a time. Each time I wrote the tests first and ran them to see them fail, then wrote the smallest code that made them pass.\n\n| Cycle | Rules | Test file | What failed first |\n|---|---|---|---|\n| 1 | 1 | `tests/retry.test.ts` | 2 tests |\n| 2 | 2, 3, 6 | `tests/retry.test.ts` | 6 tests |\n| 3 | 4, 5 | `tests/delay.test.ts` | 5 tests |\n| 4 | 7 | `tests/validation.test.ts` | 14 tests |\n\n- **Cycle 2:** the first loop only called `sleep` with a placeholder delay of 0.\n- **Cycle 3:** this is where the real delay formula and the default `setTimeout` wait came in.\n- **Refactor:** I made no separate refactor step. The code was already small and I didn't see anything worth restructuring.\n- **Validation (rule 7):** `retry` is `async`, so the `RangeError` comes back as a rejected promise rather than a synchronous throw. `fn` is never called when validation fails.",
+    "costUsd": 0.17292149999999998,
+    "durationMs": 59769,
+    "turns": 22,
+    "inputTokens": 183625,
+    "outputTokens": 9303,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9387755102040817,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

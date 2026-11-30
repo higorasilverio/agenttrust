@@ -1,0 +1,51 @@
+export type OrderState = 'pending' | 'paid' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
+export type OrderEventType = 'pay' | 'ship' | 'deliver' | 'cancel' | 'refund';
+export type OrderEvent = { type: OrderEventType };
+export type ReplayResult = { state: OrderState; history: OrderState[] };
+
+export class InvalidTransitionError extends Error {
+  readonly state: string;
+  readonly eventType: string;
+
+  constructor(state: string, eventType: string) {
+    super(`Cannot apply "${eventType}" to an order in state "${state}"`);
+    this.name = 'InvalidTransitionError';
+    this.state = state;
+    this.eventType = eventType;
+  }
+}
+
+const TABLE: Readonly<Record<string, Readonly<Record<string, OrderState>>>> = {
+  pending: { pay: 'paid', cancel: 'cancelled' },
+  paid: { ship: 'shipped', refund: 'refunded' },
+  shipped: { deliver: 'delivered' },
+  delivered: { refund: 'refunded' },
+};
+
+function next(state: unknown, eventType: unknown): OrderState | undefined {
+  if (typeof state !== 'string' || typeof eventType !== 'string') return undefined;
+  if (!Object.hasOwn(TABLE, state)) return undefined;
+  const row = TABLE[state];
+  return Object.hasOwn(row, eventType) ? row[eventType] : undefined;
+}
+
+export function canTransition(state: OrderState, eventType: OrderEventType): boolean {
+  return next(state, eventType) !== undefined;
+}
+
+export function transition(state: OrderState, event: OrderEvent): OrderState {
+  const type = (event as { type?: unknown } | null | undefined)?.type;
+  const result = next(state, type);
+  if (result === undefined) throw new InvalidTransitionError(String(state), String(type));
+  return result;
+}
+
+export function replay(events: readonly OrderEvent[], initial: OrderState = 'pending'): ReplayResult {
+  let state = initial;
+  const history: OrderState[] = [initial];
+  for (const event of events) {
+    state = transition(state, event);
+    history.push(state);
+  }
+  return { state, history };
+}

@@ -1,0 +1,44 @@
+{
+  "id": "haiku__rate-limiter__tdd__2",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:01:11.485Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createRateLimiter` is implemented in `src/index.ts` and all 26 tests pass with `npm test`.\n\n**TDD order:** I wrote the tests first, one group per SPEC rule (7 rules, 26 cases). Before any implementation, all 26 failed on the `Not implemented` stub. I then wrote the minimal implementation, which turned them all green. After that I made one small refactor (the duplicated map write), and the tests stayed green.\n\n**Implementation choices:**\n- Each key stores its allowed timestamps. On each call, entries at or before `t - windowMs` are dropped, which makes the window `(t - windowMs, t]`.\n- Rejected requests are never stored, so they neither use a slot nor move the retry time.\n- Time is `max(last seen, now())`, so a clock that goes backwards is clamped.\n- Validation throws `RangeError` for a non-integer or `< 1` limit, and for a non-finite or `<= 0` window.\n- The exported names and signatures are unchanged.\n\n**Not done:** I did not run `npm run typecheck`. I also did not run `npm install`, because the sandbox asked for approval and I did not get it. `npm test` still ran, so Vitest was already available.",
+    "costUsd": 0.00971713,
+    "durationMs": 36891,
+    "turns": 14,
+    "inputTokens": 209392,
+    "outputTokens": 7918,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9166666666666666,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

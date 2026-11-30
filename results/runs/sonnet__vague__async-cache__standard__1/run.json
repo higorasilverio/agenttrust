@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__async-cache__standard__1",
+  "challenge": "async-cache",
+  "strategy": "standard",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:37:52.551Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createCache` in `src/index.ts`, and all 9 tests pass with `npm test`. They are in `tests/cache.test.ts`.\n\n- **Caching:** a loaded value is reused while `now() - startTime < ttlMs`, and loaded again after that. The age counts from when the load started, so a slow load doesn't make a value look fresher than it is.\n- **Concurrent requests:** callers asking for the same key while a load is running share one loader call.\n- **Failures:** a failed load, including one where the loader throws synchronously, is not kept. All waiting callers get the error, and the next `get` tries again.\n- **`invalidate(key)`:** it drops the entry, including a load that is still running. That load's result is never cached, and new `get` calls start a fresh load instead of joining it. This means a value read before a price change is never returned to later callers. Callers already waiting on the old load still receive its result.\n- **Invalid options:** a `ttlMs` that isn't a finite number ≥ 0, a loader that isn't a function, or a `now` that isn't a function throws `RangeError`. I chose to allow `ttlMs` of 0, which means nothing is reused after loading. The spec doesn't say whether 0 is valid, so say so if you want it rejected.\n\nThe tests cover TTL expiry, concurrent requests, failures, invalidation (including while a load is running) and option validation.",
+    "costUsd": 0.10817369999999998,
+    "durationMs": 37740,
+    "turns": 7,
+    "inputTokens": 58025,
+    "outputTokens": 6414,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8360655737704918,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

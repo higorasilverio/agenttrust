@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__8",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 8,
+  "startedAt": "2026-11-28T19:53:36.614Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 5 tests pass with `npm test`. Typecheck is clean.\n\nI followed red, green for each requirement: I wrote the tests first and watched them fail, then wrote the code to pass them. I didn't do a separate refactor pass.\n\nHow it behaves:\n- **Once per id:** The first call for an id runs the handler and returns `'processed'`. Later calls for that id return `'duplicate'`.\n- **Handler failure:** The caller gets the handler's own error. This covers both a rejected promise and a synchronous throw. The id isn't recorded as handled, so the provider's retry runs the handler again.\n- **Concurrent duplicates:**\n  - A second call that arrives while the first is still running waits for it.\n  - If the first succeeds, the second returns `'duplicate'`.\n  - If the first fails, the second gets the same error, so nobody gets a success answer for an event that failed.\n\nThe handled-id record lives in memory, so it resets when the process restarts. If you need duplicates blocked across restarts or across multiple servers, that needs shared storage. The spec doesn't ask for it, so I didn't add it.\n\nThe tests are in `tests/index.test.ts`.",
+    "costUsd": 0.0717621,
+    "durationMs": 27035,
+    "turns": 11,
+    "inputTokens": 71222,
+    "outputTokens": 3479,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

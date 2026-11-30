@@ -1,0 +1,63 @@
+{
+  "id": "haiku__vague__money-allocation__reviewed__4",
+  "challenge": "money-allocation",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T20:57:21.287Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 52 tests pass with `npm test` (22 of mine and 30 from `tests/review.test.ts`), and `npm run typecheck` is clean. I didn't change any review test; the four failures were bugs in my code.\n\n- **Tie at 30/55 (and the random oracle case):** the remainders were computed in floating point, so the apparent ties between parties 0, 3 and 4 were not equal. The spec requires exact ties, so party 3 should get the cent. I rewrote the arithmetic to be exact: each weight is converted to an exact integer scaled by a power of two, and floors and remainders are computed with BigInt.\n- **Weights 1e300 and total 1e10:** the same change fixes this. The product no longer overflows, and the result is 5e9 each.\n- **Null entry in `shares`:** it threw a `TypeError`. Each entry is now checked for being an object before its weight is read, so it throws `RangeError`.\n\nThe public signature and exported types are unchanged. The earlier float-precision limitation I mentioned no longer applies.",
+    "costUsd": 0.0303131,
+    "durationMs": 107052,
+    "turns": 20,
+    "inputTokens": 269382,
+    "outputTokens": 23880,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7766990291262136,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 30,
+    "reviewFailures": [
+      "total 21040 over weights [12,9,11,1,12,10]: parties 0, 3 and 4 tie at 30/55 lost, so party 3 (earlier than 4) gets the cent",
+      "parts sum to totalCents for many random integer-weight cases (exact oracle)",
+      "gives the correct result when total*weight would exceed float range but the split is finite",
+      "rejects a null entry in shares with RangeError, not a TypeError"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.010627020000000001
+  }
+}

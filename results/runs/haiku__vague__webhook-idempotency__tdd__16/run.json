@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__16",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 16,
+  "startedAt": "2026-11-28T20:13:57.183Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 4 tests pass and the typecheck is clean. I'm leaving the code as it is, since it's already minimal and clear.\n\n## Summary\n\nAll tests pass: `npm test` runs 4 tests, all green, and `npm run typecheck` is clean.\n\n**Implementation** (`src/index.ts`, `createProcessor` signature unchanged):\n- A `handled` set records event ids whose handler succeeded. A repeat returns `'duplicate'` without running the handler.\n- An `inFlight` map shares the running promise for an event id. A concurrent delivery waits on it and gets `'duplicate'` only if the handler succeeded. If the handler fails, that delivery gets the same error.\n- If the handler fails, the error is rethrown and the id is not recorded, so a redelivery runs the handler again.\n\n**Tests** (`tests/processor.test.ts`, 4 cases):\n1. Handler runs once per id; first call `'processed'`, repeat `'duplicate'`. Red, then green.\n2. Handler error is rethrown and the event is not marked handled, so a retry succeeds. This passed on first run because the initial implementation already behaved this way, so I didn't see it fail first. I kept it as a guard against regressions.\n3. A concurrent delivery never gets `'duplicate'` when the in-flight handler fails. Red, then green.\n4. A concurrent delivery gets `'duplicate'` only after the first handler succeeds. Red, then green.\n\n**Choices and limitations to review:**\n- Dedup state is in memory. It is lost on restart, and the `handled` set grows without bound. If the provider can redeliver after a restart, this needs a persistent store, such as a database unique constraint on the event id.\n- I did not commit anything. The directory is not a git repository.",
+    "costUsd": 0.005683810000000001,
+    "durationMs": 35347,
+    "turns": 11,
+    "inputTokens": 88851,
+    "outputTokens": 5307,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

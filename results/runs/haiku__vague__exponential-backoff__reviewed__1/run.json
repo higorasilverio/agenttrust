@@ -1,0 +1,56 @@
+{
+  "id": "haiku__vague__exponential-backoff__reviewed__1",
+  "challenge": "exponential-backoff",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T19:34:06.237Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 60 tests pass now, across both `tests/retry.test.ts` and `tests/review.test.ts`, and the typecheck is clean.\n\nThe failing review test was correct. The bug was in my code: the wait was computed as `baseDelayMs * factor^(attempt-1)`, so with `baseDelayMs: 0` and many attempts, `factor^n` overflowed to `Infinity` and `0 * Infinity` produced `NaN`. In `src/index.ts`, the wait is now a running value capped at `maxDelayMs` at each step, so it stays finite. The delays are the same as before for every other case.\n\nI did not change any review test. The `vitest` and `tsc` dependencies are still not declared in `package.json`, as noted before.",
+    "costUsd": 0.03093594,
+    "durationMs": 90061,
+    "turns": 26,
+    "inputTokens": 333692,
+    "outputTokens": 21374,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 60,
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9375,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 37,
+    "reviewFailures": [
+      "never produces a NaN or non-finite wait, even after many attempts with baseDelayMs 0"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00904732
+  }
+}

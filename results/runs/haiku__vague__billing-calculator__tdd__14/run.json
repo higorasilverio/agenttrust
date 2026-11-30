@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__14",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 14,
+  "startedAt": "2026-11-28T20:07:23.441Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 24 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I did**\n- **Red:** I wrote `tests/calculateInvoice.test.ts` against the stub and ran it. All 24 failed.\n- **Green:** I implemented `calculateInvoice` in `src/index.ts`, keeping the exported types and signature. Five tests failed on my first pass because of a tax formula bug (I used `10000` where `100` was correct). I fixed it, and the suite went green.\n- **Refactor:** I didn't make further changes once the tests were green.\n\nI wrote the implementation as one unit rather than one minimal change per test. The red/green cycle ran over the whole suite, not each requirement separately. Please keep that in mind if you need strict per-requirement TDD.\n\n**How it works**\n- Prices, discounts, and tax rates are converted to exact fractions with BigInt, so `0.1 * 3` gives exactly 30 cents.\n- For each line: the discount is rounded half up to the cent, then tax is computed on the discounted amount and also rounded half up. Each line is rounded before the lines are summed.\n- Totals are `subtotal - discount + tax`.\n- Invalid input throws `RangeError`. This covers non-array items, non-finite or negative values, prices with more than 2 decimal places, non-integer or negative quantities, and discounts outside 0–100.\n\n**Choices the spec didn't settle**\n- Tax rate must be 0–100%.\n- Unit price of 0 is allowed.\n- Quantity must be an integer no greater than `Number.MAX_SAFE_INTEGER`.\n- An amount that overflows the safe-integer range throws `RangeError`.\n\nThis is not a git repository, so I didn't commit anything.",
+    "costUsd": 0.01279553,
+    "durationMs": 58083,
+    "turns": 12,
+    "inputTokens": 212840,
+    "outputTokens": 13470,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7087378640776699,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

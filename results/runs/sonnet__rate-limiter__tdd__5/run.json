@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__rate-limiter__tdd__5",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 5,
+  "startedAt": "2026-11-28T16:54:37.642Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the sliding-window limiter in `src/index.ts`, and all 11 tests pass with `npm test`. A strict `tsc` check on `src/index.ts` is clean too.\n\nI worked in red-green cycles, running each new test and watching it fail before writing the code for it:\n1. **Validation (rule 7):** it throws `RangeError` for a bad `limit` or `windowMs`.\n2. **Allow and reject (rules 1 and 4):** it allows requests up to `limit`, then rejects, with `remaining` counting down.\n3. **Window behaviour (rules 1–5):**\n   - **Window start:** it is exclusive, so a request at `t0` stops counting at `t0 + windowMs`.\n   - **Retry time:** `retryAfterMs` is the time until the oldest counted request leaves the window.\n   - **Rejections:** they take no slot and don't extend the wait.\n   - **Keys:** each key is tracked separately. This test passed as soon as I wrote it, because the per-key `Map` already gave independence.\n4. **Clock (rule 6):** it uses `options.now` or `Date.now`. \"Time never goes backwards\" is ambiguous in the spec, so I read it as clamping: if the clock reads earlier than the latest time seen, the limiter uses that latest time. That clamp is shared across all keys. The default-clock test also passed on first run, since `?? Date.now` was already in place.\n\nIn the refactor step I moved the shared `setup` helper into `tests/helpers.ts`. The tests are in `tests/basic.test.ts`, `tests/window.test.ts`, `tests/clock.test.ts` and `tests/limiter.test.ts`.\n\nThe limiter keeps a timestamp list per key and only prunes a key's list when that key is used again. Keys that stop being used keep their entries in memory.",
+    "costUsd": 0.1487525,
+    "durationMs": 53846,
+    "turns": 25,
+    "inputTokens": 184491,
+    "outputTokens": 7597,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.92,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

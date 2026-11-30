@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__standard__13",
+  "challenge": "billing-calculator",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 13,
+  "startedAt": "2026-11-28T20:04:49.462Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts` with the exported names and signatures unchanged. The tests are in `tests/calculateInvoice.test.ts`. `npm test` passes all 31 tests, and `npm run typecheck` is clean.\n\n**How it works**\n- All money is integer cents using BigInt, so there is no floating-point drift.\n- For each line: the discount is computed on the line's subtotal, then tax is computed on the discounted amount. Each is rounded half up to the cent, and the per-line results are summed.\n- Totals: `subtotalCents` is the pre-discount sum, `discountCents` and `taxCents` are sums of the rounded per-line values, and `totalCents = subtotal − discount + tax`.\n- Invalid input throws `RangeError`. That covers a non-array `items`, a non-object item, non-finite or negative prices, prices with more than 2 decimals, non-integer or negative quantities, rates or discounts outside their ranges (0–100), and rates or discounts with more than 4 decimals.\n\n**Choices I made that the spec did not settle**\n- Discounts and tax are rounded per line, as the spec says the accounting system does. The discount is not spread across lines.\n- Quantity 0 is allowed and produces a zero line.\n- Percentages accept up to 4 decimal places. The spec did not give a limit, so I picked one.\n- An empty `items` array returns all zeros.",
+    "costUsd": 0.01038192,
+    "durationMs": 48186,
+    "turns": 12,
+    "inputTokens": 152743,
+    "outputTokens": 11359,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7027027027027027,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

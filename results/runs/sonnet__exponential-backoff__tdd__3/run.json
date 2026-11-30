@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__exponential-backoff__tdd__3",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 3,
+  "startedAt": "2026-11-28T16:48:16.025Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with its exported names and signature unchanged. All 26 tests in `tests/retry.test.ts` pass with `npm test`, and `npm run typecheck` is clean.\n\nI built it in four red-green cycles. Each time I wrote the failing tests first, ran them to see them fail, then wrote the smallest code to pass.\n\n1. **Success path (rules 1–2):** the first success resolves, and the attempt number starts at 1.\n2. **Retries (rules 2, 3 and 6):** both rejected promises and synchronous throws are retried. After the last attempt it rejects with that attempt's error and does not sleep.\n3. **`shouldRetry` and delays (rules 3–5):** the delay is `min(maxDelayMs, baseDelayMs * factor^(n-1))`, and `factor` defaults to 2. It calls `options.sleep` when given and falls back to `setTimeout`, which I tested with fake timers.\n4. **Validation (rule 7):** 14 invalid-option cases each reject with a `RangeError` without calling `fn`. A separate test confirms that zero delays and `factor` of 1 are accepted.\n\nI didn't do a separate refactor pass, because the code was already small.\n\nThe spec doesn't say what happens if `shouldRetry` itself throws. In that case the retry call rejects with that thrown error.",
+    "costUsd": 0.12801069999999998,
+    "durationMs": 48946,
+    "turns": 19,
+    "inputTokens": 137839,
+    "outputTokens": 6602,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9375,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

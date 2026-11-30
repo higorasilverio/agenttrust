@@ -1,0 +1,45 @@
+{
+  "id": "haiku__vague__webhook-idempotency__tdd__4",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:57:49.936Z",
+  "agent": {
+    "ok": true,
+    "summary": "The webhook processor is implemented in `src/index.ts`, and `npm test` passes: 7 of 7 tests. `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\n**Behaviour**\n- A new event id runs the handler once and returns `'processed'`.\n- A repeat of a handled id returns `'duplicate'` without running the handler.\n- A handler failure (async or synchronous) rejects with the handler's own error. The id is not recorded, so a redelivery runs the handler again.\n- A redelivery that arrives while the first handler is still running waits for it. It returns `'duplicate'` if that run succeeds, and gets the same error if it fails. It never gets a success for a failed run.\n\n**TDD record**\n- I wrote the tests first and watched them fail for each requirement.\n- Requirement 3 (failure and retry) and the synchronous-throw test passed on the first run, because the code already handled them by the time I wrote them. I did not see them fail first.\n- The concurrency tests failed for the right reason before I added the in-flight tracking.\n- I made no refactor pass, because the code was already small.\n\n**Caveats**\n- State is in memory per process. A restart or a second instance would forget handled ids, so a redelivery after a restart would run the handler again. The spec didn't ask for persistence, so I left it out. If you need it, the next step is storing handled ids in your database.\n- `package.json` has no `devDependencies`. Vitest was already available here (v5.1.2), so the tests run. My attempt to add `vitest` and `typescript` to `package.json` was blocked by a permission prompt. If you want them declared, run `npm install -D vitest typescript`.\n- This folder is not a git repository, so I did not commit anything.\n\n**Files**\n- `src/index.ts`: the processor.\n- `tests/processor.test.ts`: the 7 Vitest tests.",
+    "costUsd": 0.01137925,
+    "durationMs": 64762,
+    "turns": 24,
+    "inputTokens": 218641,
+    "outputTokens": 11264,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

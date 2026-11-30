@@ -1,0 +1,58 @@
+{
+  "id": "sonnet__vague__billing-calculator__reviewed__6",
+  "challenge": "billing-calculator",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 6,
+  "startedAt": "2026-11-28T19:49:28.699Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `calculateInvoice` in `src/index.ts`, and all 7 Vitest tests pass with `npm test`. `npm run typecheck` also passes.\n\n- **Exact arithmetic:** prices become integer cents and percentages become scaled integers, all computed with `BigInt`. This avoids floating-point error.\n- **Per-line rounding:** each line's discount is rounded half up to the cent. Tax is then computed on the discounted line, using that line's own rate, and also rounded half up. The invoice totals are the sums of those rounded lines.\n- **Validation:** it throws `RangeError` for any of these:\n  - a negative or non-finite price\n  - a price with more than 2 decimal places\n  - a quantity that isn't a non-negative integer\n  - a negative or non-finite tax rate\n  - a discount outside 0–100\n  - a result too large to represent exactly\n- **Tests:** `tests/invoice.test.ts` covers an empty invoice, float-prone prices, half-up rounding per line, discount before tax, mixed tax rates, a 100% discount and the invalid inputs.\n\nThe spec doesn't say whether quantity must be a whole number, so I required it. I also allow a quantity or unit price of 0.",
+    "costUsd": 0.24988929999999998,
+    "durationMs": 86760,
+    "turns": 14,
+    "inputTokens": 107446,
+    "outputTokens": 14787,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 49,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7627118644067796,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 42,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1392233
+  }
+}

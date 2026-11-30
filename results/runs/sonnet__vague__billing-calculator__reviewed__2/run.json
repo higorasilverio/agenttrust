@@ -1,0 +1,58 @@
+{
+  "id": "sonnet__vague__billing-calculator__reviewed__2",
+  "challenge": "billing-calculator",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T19:26:22.656Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 10 tests in `tests/invoice.test.ts` pass under `npm test`. `npm run typecheck` is also clean.\n\nThe spec left several points open, so I made these choices:\n- **Exact math:** prices are converted to whole cents and all arithmetic is done in integers, so there are no floating-point errors.\n- **Per-line rounding:** for each line, the discount is rounded half up to the cent. Tax is then calculated on the discounted amount and rounded half up again. The invoice totals are the sums of those per-line values.\n- **Totals:** `totalCents` is the subtotal minus the discount plus the tax.\n- **Invalid input throws `RangeError`:**\n  - Prices that are negative, not finite, or have more than 2 decimals.\n  - Quantities that are not non-negative integers.\n  - Tax rates below 0.\n  - Discounts outside 0–100.\n  - Percentages with more than 4 decimals.\n  - Non-array `items`.\n  - Results too large to represent exactly.\n\nThe spec didn't say whether quantity can be fractional, so I required whole numbers. A zero quantity is allowed.\n\nThe tests cover the half-cent rounding cases, per-line versus whole-invoice discounting, mixed tax rates, a 100% discount, empty and zero-quantity invoices, and the invalid inputs above.",
+    "costUsd": 0.2533836,
+    "durationMs": 84909,
+    "turns": 15,
+    "inputTokens": 121571,
+    "outputTokens": 14987,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 49,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7727272727272727,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 39,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1195941
+  }
+}

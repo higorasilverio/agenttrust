@@ -1,0 +1,44 @@
+{
+  "id": "haiku__exponential-backoff__tdd__3",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 3,
+  "startedAt": "2026-11-28T17:03:48.349Z",
+  "agent": {
+    "ok": true,
+    "summary": "`src/index.ts` now implements `retry` as specified, and `npm test` passes: 29 of 29 tests across all seven rules. `tsc --noEmit` also passes.\n\n- **Tests:** `tests/retry.test.ts` has one `describe` block per rule. Each rule had a failing test before its implementation. The test file uses a runaway guard so a broken retry loop fails instead of hanging the process.\n- **Rule 2 never went red:** the rule-1 loop already caught both sync throws and rejections, so its tests passed on the first run. They document the behavior but didn't drive any code.\n- **Refactor:** after all rules were green, I pulled the default `factor` into one constant and resolved the options once at the top of `retry`. The tests still pass afterward.\n- **Exports:** `retry` and `RetryOptions` keep their names and signatures.\n\nThings you should know:\n- **Vitest and TypeScript aren't in `package.json`.** My `npm install -D vitest typescript` was blocked by the permission check, so I didn't change `package.json`. `npm test` ran using a Vitest already on the PATH. Add the dev dependencies so the project runs on a clean machine.\n- **Temporary test-guard code:** a few tests use a `RUNAWAY_GUARD` of 50 calls. It only exists so a broken implementation fails fast instead of spinning forever.",
+    "costUsd": 0.022987539999999997,
+    "durationMs": 256372,
+    "turns": 39,
+    "inputTokens": 578375,
+    "outputTokens": 20942,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9310344827586207,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

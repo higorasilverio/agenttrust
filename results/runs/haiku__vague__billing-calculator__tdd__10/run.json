@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__10",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 10,
+  "startedAt": "2026-11-28T19:58:27.459Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 19 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI implemented `calculateInvoice` in `src/index.ts` with the exported names and signatures unchanged. The tests are in `tests/invoice.test.ts`. I followed red-green-refactor for each requirement: I saw each new test fail before writing its code, then refactored once everything was green.\n\nHow the calculation works:\n- Prices and percentages are converted to integers (cents, and hundredths of a percent), so no floating-point drift.\n- Per line, the discount is rounded half up to the cent, then tax is charged on the discounted amount and also rounded half up.\n- The totals are the sums of the per-line values.\n\nChoices I made where the spec was silent, so you can redirect me:\n- `quantity` must be a non-negative integer.\n- `discountPercent` must be between 0 and 100.\n- `taxRatePercent` must be non-negative, with no upper bound.\n- `unitPrice` must have at most 2 decimal places; anything else throws `RangeError`.\n- `discountPercent` and `taxRatePercent` are rounded to hundredths of a percent without an error, so a value like 8.255 is silently treated as 8.26. I did not add a test or error for this.\n\nI did not commit anything, and the project is not a git repository.",
+    "costUsd": 0.01267614,
+    "durationMs": 57462,
+    "turns": 22,
+    "inputTokens": 231411,
+    "outputTokens": 12549,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8382352941176471,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

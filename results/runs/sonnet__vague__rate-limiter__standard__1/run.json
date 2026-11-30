@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__rate-limiter__standard__1",
+  "challenge": "rate-limiter",
+  "strategy": "standard",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T17:32:23.479Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createRateLimiter` in `src/index.ts`, and all 8 Vitest tests pass. `npm run typecheck` is also clean.\n\n- **Sliding window:** The limiter keeps the timestamp of each accepted request per key. A request stops counting exactly `windowMs` after it was made, so a request made at time 0 with a 1000 ms window is gone at 1000.\n- **Rejections:** Rejected requests are not recorded, so they don't count against the limit.\n- **Decisions:** `tryAcquire` returns `remaining` after the request. When it rejects, `retryAfterMs` is the time until the oldest counted request expires.\n- **Validation:** `limit` must be a positive integer, and `windowMs` must be a positive finite number. `now` must be a function if given. Anything else throws a `RangeError`. The spec only says \"invalid options\", so I chose those rules myself.\n- **Memory:** Expired timestamps are removed on each call, and a key with no timestamps left is deleted. Keys that nobody calls again keep their old timestamps until the next call for that key.\n\nThe tests are in `tests/rate-limiter.test.ts`. They cover the limit and remaining counts, separate keys, the exact expiry boundary, rejected requests not counting, the edge-of-window double burst, `retryAfterMs`, the default clock, and invalid options.",
+    "costUsd": 0.0891999,
+    "durationMs": 31002,
+    "turns": 7,
+    "inputTokens": 65160,
+    "outputTokens": 4971,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8205128205128205,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

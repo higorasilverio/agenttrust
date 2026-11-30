@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__reviewed__14",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 14,
+  "startedAt": "2026-11-28T20:05:10.783Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts`, and all 5 tests in `tests/index.test.ts` pass with `npm test`. `npm run typecheck` also passes.\n\n- **Successful events:** the first call for an event id runs the handler and returns `'processed'`. Later calls with the same id return `'duplicate'`.\n- **Failed handlers:** the caller gets the handler's error, whether it threw synchronously or rejected. The event isn't recorded as handled, so the provider's retry runs the handler again.\n- **Concurrent duplicates:** if the same id arrives while the handler is still running, the second call waits for that run and doesn't start another one. If the run succeeds, it returns `'duplicate'`. If it fails, it gets the same error, so no caller gets a success answer for a failed event.\n\nThe record of handled events is held in memory, so it resets when the process restarts and isn't shared across multiple instances. If you run several instances, you'd need a shared store such as a database to stop double-charging.\n\nThe tests cover:\n- the processed/duplicate flow\n- error propagation and retry\n- synchronous throws\n- concurrent duplicates when the handler succeeds\n- concurrent duplicates when the handler fails",
+    "costUsd": 0.1544073,
+    "durationMs": 50902,
+    "turns": 13,
+    "inputTokens": 81748,
+    "outputTokens": 8482,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 12,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.0868422
+  }
+}

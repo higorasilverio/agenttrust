@@ -1,0 +1,51 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__20",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 20,
+  "startedAt": "2026-11-28T20:16:12.376Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 7 tests pass with `npm test`. `tsc --noEmit` is also clean.\n\n**Behavior**\n- **First event:** the handler runs once and the caller gets `'processed'`.\n- **Repeat after success:** the caller gets `'duplicate'` and the handler doesn't run again.\n- **Handler failure:** the caller gets the handler's own error, whether it threw synchronously or rejected. The event isn't marked done, so the provider's retry runs the handler again.\n- **Same id at the same time:** the second caller waits for the first attempt and gets `'duplicate'` if it succeeds. If the first attempt fails, the second caller takes over and runs the handler itself. That way nobody gets a success answer for an event whose handler failed.\n\n**TDD**\nI wrote the basic processed/duplicate tests first, saw them fail, then wrote the minimal code. Next I added the failure and concurrency tests. Only the concurrent-duplicate test failed at that point, so I added in-flight tracking to fix it. The failure-handling tests passed against the simple version, so they didn't drive any new code. The test where a concurrent caller takes over after a failure only passed by luck on the simple version, and it is now covered by the real logic.\n\n**Limits**\nHandled ids are kept in memory only, so they're lost on restart and aren't shared across multiple instances. Preventing double charges in a multi-instance deployment would need a shared store such as a database or Redis.",
+    "costUsd": 0.08723670000000001,
+    "durationMs": 37585,
+    "turns": 12,
+    "inputTokens": 86610,
+    "outputTokens": 4490,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ]
+}

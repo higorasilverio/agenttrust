@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__event-state-machine__tdd__1",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T17:31:27.392Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`, and all 14 tests pass. `npm run typecheck` is also clean.\n\nI worked in three red/green cycles, one per function. Each test file was run and seen failing before I wrote the code for it. I did no refactoring beyond a shared lookup helper.\n\n- **Transitions:** one table covers the allowed moves: pending → paid or cancelled, paid → shipped or refunded, shipped → delivered, delivered → refunded. Anything not in the table is rejected.\n- **`canTransition`:** returns true or false and never throws, even for `null`, numbers, or keys like `__proto__` and `toString`.\n- **`transition`:** throws `InvalidTransitionError` for a disallowed move, an unknown state, or a malformed event such as `null` or a missing or non-string `type`. The error message only prints the value if it is a string. Otherwise it prints the value's type, so odd values like symbols or objects without a prototype can't crash it.\n- **`replay`:** starts from `pending` by default and returns the final state plus the history, starting with the initial state. It stops with `InvalidTransitionError` at the first bad event. It also rejects an unknown initial state or a non-array event list. I chose to treat an unknown initial state as an error even when there are no events, because the spec doesn't say.\n\nThe tests are in `tests/canTransition.test.ts`, `tests/transition.test.ts` and `tests/replay.test.ts`.",
+    "costUsd": 0.1392289,
+    "durationMs": 49429,
+    "turns": 18,
+    "inputTokens": 129683,
+    "outputTokens": 7422,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8666666666666667,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

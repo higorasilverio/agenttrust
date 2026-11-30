@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__exponential-backoff__tdd__4",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 4,
+  "startedAt": "2026-11-28T16:51:06.475Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with the exported names and signatures unchanged. All 29 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in three red/green cycles, running the tests after each step:\n1. **Rules 1, 2 and 6:** first success, sync throws and rejections as failures, rejecting with the last error, and no wait after the last attempt. I saw 7 tests fail, then pass.\n2. **Rules 3, 4 and 5:** `shouldRetry`, the capped exponential delay with a custom `factor`, and `options.sleep` or `setTimeout` (the default is tested with fake timers). I saw 6 tests fail, then pass.\n3. **Rule 7:** `RangeError` for bad options, with `fn` never called. I saw 14 tests fail, then pass.\n\nI made no refactor pass after the final cycle. The tests are in `tests/retry.test.ts`.",
+    "costUsd": 0.1501299,
+    "durationMs": 53162,
+    "turns": 17,
+    "inputTokens": 148816,
+    "outputTokens": 8164,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9387755102040817,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

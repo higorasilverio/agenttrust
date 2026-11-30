@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__19",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 19,
+  "startedAt": "2026-11-28T20:14:26.472Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 5 tests pass with `npm test`. The typecheck is clean too.\n\nI worked in red/green order. The run-once test failed first, then passed with a simple \"seen\" set. The next four tests failed on that version, and I rewrote the implementation to pass them. I made no refactor pass after that.\n\n- **Run once per id:** the first call for an id returns `'processed'`, and later calls return `'duplicate'`. A different id runs the handler again.\n- **Handler failure:** the caller gets the handler's own error, whether the handler rejected or threw synchronously. The id is not marked as handled, so the provider's retry runs the handler again.\n- **Concurrent calls with the same id:** the handler runs only once. The second caller waits for it, then returns `'duplicate'` if it succeeded. If the handler failed, the second caller gets the same error, so nobody gets a success answer for a failed event.\n\nHandled ids are kept in memory only, so they reset on restart and aren't shared across multiple server instances. If you need that, the handled-id storage would have to move to a shared store. The set also grows without bound.\n\nThe tests are in `tests/processor.test.ts`.",
+    "costUsd": 0.07467929999999999,
+    "durationMs": 27920,
+    "turns": 11,
+    "inputTokens": 81901,
+    "outputTokens": 3568,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

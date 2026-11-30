@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__async-cache__reviewed__2",
+  "challenge": "async-cache",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:41:37.832Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createCache` in `src/index.ts` and added 8 tests in `tests/cache.test.ts`. All 8 pass with `npm test`, and `npm run typecheck` is clean.\n\n- **Caching:** a loaded value is kept for `ttlMs`, counted from when the load finishes. Once the time is up, the next `get` loads it again.\n- **Concurrent requests:** requests for the same key at the same time share one loader call.\n- **Failures:** callers get the error, and the failure is not kept, so the next `get` tries again.\n- **Invalidation:** `invalidate(key)` drops the entry. If a load was already running, its result is not cached, and a `get` after `invalidate` starts a fresh load instead of joining the old one. So no value read before the change is returned after it. Callers who were already waiting on that old load still receive its result.\n- **Options:** a `ttlMs` that is not a number, is infinite or NaN, or is negative throws `RangeError`. So does a `now` that is not a function. The spec doesn't say whether `ttlMs: 0` is valid. I allowed it, and it means every `get` loads again.",
+    "costUsd": 0.2373046,
+    "durationMs": 78587,
+    "turns": 13,
+    "inputTokens": 105886,
+    "outputTokens": 14142,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9152542372881356,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 28,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1421095
+  }
+}

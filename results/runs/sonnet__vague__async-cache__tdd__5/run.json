@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__async-cache__tdd__5",
+  "challenge": "async-cache",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T20:55:23.648Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createCache` is implemented in `src/index.ts` with the original exports and signatures, and all 18 tests pass under `npm test`. `tsc --noEmit` also passes.\n\nI worked red-green one requirement at a time, and each new test failed before I wrote the code for it. There were no refactors beyond a small cleanup of the TTL test. The tests are in `tests/cache.test.ts`.\n\n- **TTL:** a value is reused while `now() < loadedAt + ttlMs`, then reloaded. The clock starts when the load finishes.\n- **Concurrent requests:** concurrent `get`s for the same key share one loader call. Different keys load separately.\n- **Loader failure:** every waiting caller gets the error, nothing is cached, and the next `get` calls the loader again.\n- **`invalidate(key)`:** it drops the cached value and any load still in flight for that key. A stale load that finishes late can't be served to new callers or written to the cache. A caller who was already waiting on that load still receives its old result.\n- **Options:** a `RangeError` is thrown for missing options, a `ttlMs` that isn't a finite number ≥ 0, or a `now` that isn't a function.\n\nThe spec doesn't say whether `ttlMs: 0` is valid. I allowed it, so it means \"always reload\". If you'd rather reject it, that is a one-line change.",
+    "costUsd": 0.1862881,
+    "durationMs": 71509,
+    "turns": 32,
+    "inputTokens": 261152,
+    "outputTokens": 9437,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9047619047619048,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

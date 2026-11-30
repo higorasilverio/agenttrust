@@ -1,0 +1,44 @@
+{
+  "id": "sonnet__rate-limiter__tdd__4",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "attempt": 4,
+  "startedAt": "2026-11-28T16:51:39.320Z",
+  "agent": {
+    "ok": true,
+    "summary": "The sliding-window limiter is implemented in `src/index.ts` with the original exports and signatures. All 20 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in three red/green cycles:\n1. **Validation (rule 7):** the new tests failed against the stub, then passed once the `RangeError` checks were added.\n2. **Allow, reject, `remaining` and `retryAfterMs` (rules 1 and 4):** the tests failed, then passed once I added the per-key log of allowed timestamps.\n3. **Edges, rejects, keys and clock (rules 2, 3, 5 and 6):**\n   - **Passed immediately:** the tests for rules 2, 3 and 5, because the cycle 2 code already covered them. I kept them as regression tests.\n   - **Failed first:** the two backwards-clock tests. They passed once I clamped time with a running maximum, so a clock that goes backwards is treated as the last seen time.\n\nThe tests are in `tests/limiter.test.ts`.\n\nThe clamp is shared across all keys, so the limiter has one clock. I read rule 6 that way.",
+    "costUsd": 0.1179048,
+    "durationMs": 41477,
+    "turns": 17,
+    "inputTokens": 110591,
+    "outputTokens": 6202,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9230769230769231,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

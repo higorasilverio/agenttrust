@@ -1,0 +1,60 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__reviewed__9",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 9,
+  "startedAt": "2026-11-28T19:56:06.342Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts` and added four tests in `tests/index.test.ts`. All four pass under `npm test`, and `npm run typecheck` is clean.\n\n- **Once per id:** the first successful call for an id returns `'processed'`. Later calls with that id return `'duplicate'` without running the handler.\n- **Handler failure:** the caller gets the handler's own error, whether it throws synchronously or rejects. The id isn't marked as handled, so the provider's retry runs the handler again.\n- **Simultaneous deliveries of the same id:** the second call waits for the first.\n  - If the first succeeds, the second returns `'duplicate'`.\n  - If the first fails, the second runs the handler itself. It returns `'processed'` only if that run succeeds, so nobody gets a success answer for an event whose handler didn't succeed.\n- **Choice for you:** when the first attempt fails, the waiting call retries rather than also throwing the first call's error. If you'd prefer it to throw, that's a small change.\n- **Storage:** handled ids are kept in memory per processor. They are lost on restart and aren't shared between server instances. If you run more than one instance, you'd need a shared store such as a database or Redis.",
+    "costUsd": 0.1549712,
+    "durationMs": 53108,
+    "turns": 13,
+    "inputTokens": 93674,
+    "outputTokens": 8448,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 12,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.08755330000000001
+  }
+}

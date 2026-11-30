@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__rate-limiter__reviewed__5",
+  "challenge": "rate-limiter",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T19:32:23.701Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createRateLimiter` in `src/index.ts` and added tests in `tests/rate-limiter.test.ts`. All 8 tests pass under `npm test`.\n\n- **Sliding window:** each key keeps the timestamps of its accepted requests. A request stops counting exactly `windowMs` after it was made, so at `t + windowMs` it no longer counts.\n- **Rejections:** a rejected request is not recorded. It returns `remaining: 0`, and `retryAfterMs` is the time until the oldest counted request expires.\n- **Allowed requests:** they return `retryAfterMs: 0`.\n- **Validation:** a `RangeError` is thrown unless `limit` is a positive integer and `windowMs` is a positive finite number. It is also thrown if `now` is given but isn't a function.\n- **Memory:** a key whose requests have all expired is removed, so old keys don't pile up.\n\nThe spec didn't say what counts as invalid, so rejecting a non-integer `limit` (such as `1.5`) is my choice.\n\nThe tests cover the limit and `remaining` counts, `retryAfterMs`, the exact expiry boundary, rejected requests not counting, the window-edge double burst, independent keys, invalid options, and the default `Date.now` clock.",
+    "costUsd": 0.215159,
+    "durationMs": 68975,
+    "turns": 14,
+    "inputTokens": 103073,
+    "outputTokens": 12594,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8641975308641975,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 34,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.1221442
+  }
+}

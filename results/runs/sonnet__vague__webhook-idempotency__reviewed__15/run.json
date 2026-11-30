@@ -1,0 +1,62 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__reviewed__15",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 15,
+  "startedAt": "2026-11-28T20:06:48.904Z",
+  "agent": {
+    "ok": true,
+    "summary": "The failing review test was right, so I fixed the code. All 18 tests now pass across both test files, and the typecheck is clean.\n\nSPEC.md says \"`process(event)` should answer…\", but my processor was only a bare function, so `p.process` didn't exist. The processor is still directly callable, as the `Processor` type requires, and it now also has a `process` property pointing at the same function. I didn't change any review tests.\n\nThe other review tests were already passing, including the concurrent-failure ones.",
+    "costUsd": 0.2682662,
+    "durationMs": 65851,
+    "turns": 19,
+    "inputTokens": 143247,
+    "outputTokens": 10329,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "failedTests": [
+      "rule 3: concurrent callers all reject with the same error when the attempt fails",
+      "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 3: concurrent callers all reject with the same error when the attempt fails",
+    "rule 4: after a concurrent failure, a retry runs the handler exactly once more"
+  ],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 14,
+    "reviewFailures": [
+      "exposes process(event) on the processor"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.09872280000000001
+  }
+}

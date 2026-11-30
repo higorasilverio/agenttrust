@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__event-state-machine__tdd__2",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:34:11.100Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `canTransition`, `transition` and `replay` in `src/index.ts`. All 14 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in three red/green cycles, one per function. Each new test file failed first, then I wrote the code to pass it. I did no refactor step.\n\n- **`canTransition`:** It returns true or false and never throws. It looks transitions up in a `Map`, so inputs like `\"constructor\"` or `\"__proto__\"` return false instead of matching a built-in property.\n- **`transition`:** It returns the next state. It throws `InvalidTransitionError` for a disallowed move, an unknown state, or a malformed event (null, undefined, a non-object, or a non-string `type`).\n- **`replay`:** It starts from `pending` by default and returns the final state plus the history, including the initial state. It throws `InvalidTransitionError` if `events` isn't an array, if the initial state is unknown (even with an empty event list), or if any event is invalid.\n\nThe tests are in `tests/can.test.ts`, `tests/transition.test.ts` and `tests/replay.test.ts`.\n\nThe spec doesn't say what to throw when `events` isn't an array or the initial state is unknown. I reused `InvalidTransitionError` there, with `'events'` or `'initial'` in the `eventType` field.",
+    "costUsd": 0.10211799999999999,
+    "durationMs": 36405,
+    "turns": 14,
+    "inputTokens": 80626,
+    "outputTokens": 5311,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8421052631578947,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

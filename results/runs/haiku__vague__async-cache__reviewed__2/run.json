@@ -1,0 +1,56 @@
+{
+  "id": "haiku__vague__async-cache__reviewed__2",
+  "challenge": "async-cache",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T20:43:29.235Z",
+  "agent": {
+    "ok": true,
+    "summary": "The failing test now passes. `npm test` runs 49 tests across two files, and all pass. `npm run typecheck` is clean.\n\nThe reviewer's test was right, so I fixed the code and left the test unchanged. The spec says `get` \"gives the loaded value and keeps it for ttlMs\", so the TTL should start when the value is loaded. Earlier I measured it from when the load started, which was my own conservative guess and not what the spec asks for. In `src/index.ts`, the TTL now starts when the loader resolves. Concurrent-call deduplication and the invalidate guarantees are unchanged, since an in-flight load is still always joined and an invalidated entry is still never stored.",
+    "costUsd": 0.026421219999999995,
+    "durationMs": 86387,
+    "turns": 18,
+    "inputTokens": 266471,
+    "outputTokens": 18974,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 49,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8709677419354839,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 25,
+    "reviewFailures": [
+      "keeps the value for ttlMs counted from when it was loaded, not when loading started"
+    ],
+    "fixRound": true,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00792405
+  }
+}

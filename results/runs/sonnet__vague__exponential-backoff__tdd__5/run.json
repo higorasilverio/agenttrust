@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__exponential-backoff__tdd__5",
+  "challenge": "exponential-backoff",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T17:43:58.849Z",
+  "agent": {
+    "ok": true,
+    "summary": "`retry` is implemented in `src/index.ts` with the original exports and signature. All 21 tests pass with `npm test`, and `npm run typecheck` is clean.\n\nI worked in red/green cycles. In each one I wrote the tests first and ran them to see them fail. Then I wrote the code to make them pass:\n1. Success on the first try, with `fn` receiving attempt 1.\n2. Backoff, the `factor` and `maxDelayMs` cap, giving up after `maxAttempts` with the last error, async rejections, and the default `setTimeout` sleep (checked with fake timers).\n3. `shouldRetry`, which stops retrying and rethrows that error. It is not called after the final attempt.\n4. Option validation.\n\nI made two choices where the spec was vague. I did not refactor after the green runs, since the code was already small.\n- **Validation:** Bad options make the returned promise reject with a `RangeError`. It does not throw synchronously, and `fn` is never called. The checks are:\n  - `maxAttempts` must be an integer of at least 1.\n  - `baseDelayMs` must be finite and at least 0.\n  - `maxDelayMs` must be finite and at least `baseDelayMs`.\n  - `factor` must be finite and at least 1.\n- **Sleeping:** There is no sleep after the last attempt.\n\nThe tests are in `tests/retry.test.ts`.",
+    "costUsd": 0.10936589999999999,
+    "durationMs": 42926,
+    "turns": 16,
+    "inputTokens": 103906,
+    "outputTokens": 5624,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9122807017543859,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

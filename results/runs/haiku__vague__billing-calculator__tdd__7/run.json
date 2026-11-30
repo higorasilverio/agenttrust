@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__7",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 7,
+  "startedAt": "2026-11-28T19:51:28.380Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 22 tests pass with `npm test`, and `tsc --noEmit` is clean.\n\nI implemented `calculateInvoice` in `src/index.ts` with the same exported types and signature. The tests are in `tests/invoice.test.ts`. I ran each requirement group red → green → refactor, and confirmed the new tests failed before each implementation step.\n\n**Choices I made where the spec was silent** (easy to change if the accounting system differs):\n- **Discount rounding:** each line's discount is rounded half up to the cent, then tax is computed on the discounted line amount.\n- **Totals:** `totalCents = subtotalCents − discountCents + taxCents`.\n- **Valid inputs:** `unitPrice` is finite, ≥ 0, and at most 2 decimal places. `quantity` is a non-negative integer. `taxRatePercent` is finite and ≥ 0, with no upper bound. `discountPercent` is in 0–100 inclusive.\n- **Exact math:** percentages are read from their shortest decimal string and computed with BigInt, so `19.99 × 8.25%` gives exactly 165 cents.\n\n**Not covered:** I did not add a check for results beyond `Number.MAX_SAFE_INTEGER`. Such totals would lose precision silently.",
+    "costUsd": 0.016734170000000003,
+    "durationMs": 71945,
+    "turns": 26,
+    "inputTokens": 282562,
+    "outputTokens": 17500,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7682926829268293,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

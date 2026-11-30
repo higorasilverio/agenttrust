@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__standard__25",
+  "challenge": "billing-calculator",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 25,
+  "startedAt": "2026-11-28T20:34:33.329Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, with 23 Vitest tests in `tests/calculateInvoice.test.ts`. `npm test` passes all 23, and `tsc --noEmit` is clean. The exported names and signatures are unchanged.\n\nCalculation choices:\n- **Exact arithmetic:** Prices and rates are converted to exact decimals and computed with BigInt, so `0.1 * 3` gives exactly 30 cents.\n- **Per-line rounding:** For each line, the discount is rounded half up to the cent, then tax is computed on the discounted amount and rounded half up. The totals are sums of the line results. The spec didn't say whether the discount is rounded per line or once per invoice. I chose per line to match the \"rounds on each line\" rule.\n- **Validation:** Each invalid case throws a `RangeError`. That covers a non-array `items`, a non-object item, negative or non-finite prices and rates, prices with more than 2 decimals, a quantity that isn't a non-negative integer, and a discount outside 0–100.\n\nTwo choices the spec didn't cover: quantity must be a whole number, and tax rates may exceed 100%. Tell me if either should change.",
+    "costUsd": 0.00808528,
+    "durationMs": 36885,
+    "turns": 8,
+    "inputTokens": 119107,
+    "outputTokens": 8624,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.6822429906542056,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "sonnet__vague__exponential-backoff__reviewed__1",
+  "challenge": "exponential-backoff",
+  "strategy": "reviewed",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T19:25:04.824Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `retry` in `src/index.ts` and added tests in `tests/retry.test.ts`. All 15 tests pass with `npm test`, and `tsc --noEmit` is clean.\n\n**Behaviour**\n- The first wait is `baseDelayMs`. It is multiplied by `factor` (default 2) after each failure and never exceeds `maxDelayMs`.\n- `fn` gets the attempt number, starting at 1.\n- It stops after `maxAttempts` total attempts or when `shouldRetry(error, attempt)` returns false, and the caller gets the last error. It doesn't sleep after the final failure.\n- The default sleep is `setTimeout`.\n\n**Validation**\n- Invalid options give a `RangeError` before `fn` is called.\n- `maxAttempts` must be an integer of at least 1.\n- `baseDelayMs` and `maxDelayMs` must be finite and at least 0.\n- `factor` must be finite and at least 1.\n\nThe spec doesn't say how to treat a `factor` below 1, so I chose to reject it. Say if you'd rather allow a shrinking delay.\n\nThe `RangeError` arrives as a rejected promise, not a synchronous throw, because `retry` is an async function. Callers need `await` or `.catch` to see it.\n\nThe tests cover:\n- the backoff sequence and the `maxDelayMs` cap;\n- a custom `factor`;\n- giving up after `maxAttempts` with the last error;\n- `shouldRetry` stopping early;\n- the default sleep, using fake timers;\n- the invalid-option cases.",
+    "costUsd": 0.21364309999999997,
+    "durationMs": 72118,
+    "turns": 14,
+    "inputTokens": 116070,
+    "outputTokens": 12408,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9122807017543859,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 30,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.12111069999999999
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__money-allocation__tdd__1",
+  "challenge": "money-allocation",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:38:48.395Z",
+  "agent": {
+    "ok": true,
+    "summary": "`allocate` is implemented in `src/index.ts`, and `npm test` passes: 19 tests in `tests/allocate.test.ts`. `npm run typecheck` is also clean.\n\nI followed red-green-refactor in three cycles. Each cycle's tests failed before the matching code went in: first the proportional split, then the leftover-cent rounding and sum invariant, then the `RangeError` validation. The refactor only moved validation into a helper and simplified the remainder sort, with tests kept green.\n\nChoices I made where the spec was silent:\n- **Zero weights are valid.** A party with weight 0 gets 0 cents. Only an all-zero (or overflowing) total weight throws.\n- **Invalid input throws `RangeError` for:** a negative, fractional, NaN, infinite, or beyond-safe-integer total; an empty list; a negative, NaN, or infinite weight; weights summing to zero or to infinity.\n- **Duplicate ids are not checked.**\n- **Arithmetic uses JavaScript floats.** I ran a random probe (200k cases) and a decimal-weight grid (27k weight sets × 200 totals) and found no sum mismatch, so the no-cent-lost rule held there. I didn't prove it in general. If finance needs a guarantee at extreme inputs, the next step is exact BigInt arithmetic. I removed the temporary probe test afterwards.",
+    "costUsd": 0.020322849999999996,
+    "durationMs": 102943,
+    "turns": 31,
+    "inputTokens": 430745,
+    "outputTokens": 20361,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 16,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 6: an empty list with a total of 0 gives an empty list"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.8153846153846154,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 6: an empty list with a total of 0 gives an empty list"
+  ]
+}

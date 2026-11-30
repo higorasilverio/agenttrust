@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__webhook-idempotency__reviewed__20",
+  "challenge": "webhook-idempotency",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 20,
+  "startedAt": "2026-11-28T20:24:44.753Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor(handler)` is implemented in `src/index.ts`, with 10 Vitest tests in `tests/processor.test.ts`. `npm test` passes all 10, and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\nHow it behaves:\n- **New event:** runs the handler once and answers `'processed'`.\n- **Already succeeded:** answers `'duplicate'` without running the handler again.\n- **Handler fails (async or sync throw):** the caller gets the handler's own error. The event is not recorded as handled, so a redelivery runs the handler again.\n- **Concurrent deliveries of the same id:** the second call waits for the first attempt. It answers `'duplicate'` if that succeeds, or gets the same error if it fails. The handler runs once either way.\n\nChoice I made: a concurrent duplicate that arrives while the first attempt is still running does not retry the handler after a failure. It gets the error and the provider's next redelivery does the retry. This avoids running the handler twice in parallel.\n\nThe processed-event record is in memory only, so it is lost on restart. The spec doesn't mention persistence, so I left it out; if the provider can redeliver after a restart, that will need a durable store.",
+    "costUsd": 0.010718130000000001,
+    "durationMs": 45891,
+    "turns": 18,
+    "inputTokens": 134264,
+    "outputTokens": 10794,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 18,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00603898
+  }
+}

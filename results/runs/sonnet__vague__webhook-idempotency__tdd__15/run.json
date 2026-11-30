@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__15",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 15,
+  "startedAt": "2026-11-28T20:06:41.133Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 4 tests pass with `npm test`. The typecheck is clean. I didn't refactor after going green because the code was already small.\n\n- **Normal case:** the handler runs once per event id. The first call returns `'processed'` and later calls return `'duplicate'`.\n- **Handler failure:** the caller gets the handler's own error, whether it throws synchronously or rejects. The event is not marked as handled, so the provider's retry runs the handler again.\n- **Concurrent duplicates:** the spec doesn't cover two calls with the same id arriving while the first is still running, so this is my own call. The second call waits for the first and returns `'duplicate'` if it succeeds. If the first fails, the second call gets the same error, so no caller gets a success answer for a failed event.\n\nI followed red, green for each requirement. The first test failed on the stub and then passed. The two concurrency tests failed against the simple version and passed once I added in-flight tracking. The failure and retry test already passed with the simple version, so it never went red.\n\nHandled ids are kept in memory only, so they are lost on restart and not shared across instances. If the service runs on more than one instance, you'd need a shared store such as a database or Redis.\n\nThe tests are in `tests/processor.test.ts`.",
+    "costUsd": 0.07497090000000001,
+    "durationMs": 32178,
+    "turns": 12,
+    "inputTokens": 72915,
+    "outputTokens": 3703,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

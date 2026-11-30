@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__9",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 9,
+  "startedAt": "2026-11-28T19:55:50.034Z",
+  "agent": {
+    "ok": true,
+    "summary": "`createProcessor` is implemented in `src/index.ts`, and all 5 tests pass. The typecheck is clean.\n\nI worked test-first in two cycles. In each, I wrote the tests, ran them and saw them fail, then wrote the code to make them pass. I made no refactor step, since the code was already small.\n\n- **Once per id:** the first call for an id returns `'processed'` and later calls return `'duplicate'`. Different ids are handled independently.\n- **Failure and retry:** if the handler throws, including a synchronous throw, the caller gets that error. The id is not marked as handled, so the provider's retry runs the handler again.\n- **Concurrent calls:** a second call for an id that is still running waits for the first and runs the handler only once. It returns `'duplicate'` if the first succeeds. If the first fails, the second call gets the same error, so no caller gets a success answer for a failed event.\n\nThe record of handled ids is held in memory, so it resets on restart and isn't shared between instances. If you run more than one instance, you'd need a shared store for it.\n\nThe tests are in `tests/processor.test.ts`.",
+    "costUsd": 0.07798390000000001,
+    "durationMs": 38771,
+    "turns": 12,
+    "inputTokens": 83495,
+    "outputTokens": 3817,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

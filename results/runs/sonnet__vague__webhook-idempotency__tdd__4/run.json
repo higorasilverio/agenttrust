@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__webhook-idempotency__tdd__4",
+  "challenge": "webhook-idempotency",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 4,
+  "startedAt": "2026-11-28T17:42:12.458Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createProcessor` in `src/index.ts`, and all 5 tests pass with `npm test`. `npm run typecheck` is also clean.\n\nI worked red, green: each test was written and run to see it fail before I wrote the code for it. The first test failed on the stub. The failure and concurrency tests failed on the first minimal version. One concurrency test passed by accident on that version, so it never showed red. I did no separate refactor step.\n\n- **Once per id:** the first call for an id runs the handler and returns `'processed'`. Later calls for that id return `'duplicate'`.\n- **Handler failure:** a sync throw or an async rejection reaches the caller as the original error. The id is not marked as handled, so the provider's retry runs the handler again.\n- **Concurrent duplicates:** a second call that arrives while the first is still running waits for it. If the first succeeds, the second returns `'duplicate'`. If the first fails, the second gets the same error rather than a false success. The handler runs only once.\n\nThe record of handled ids lives in memory, so it resets on restart and isn't shared between processes. If you run more than one instance, you'd need a shared store such as a database or Redis.\n\nThe tests are in `tests/processor.test.ts`.",
+    "costUsd": 0.0804945,
+    "durationMs": 28954,
+    "turns": 12,
+    "inputTokens": 84922,
+    "outputTokens": 3952,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 1,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

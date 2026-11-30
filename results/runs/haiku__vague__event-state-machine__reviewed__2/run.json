@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__event-state-machine__reviewed__2",
+  "challenge": "event-state-machine",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 2,
+  "startedAt": "2026-11-28T19:35:23.572Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the spec and wrote the tests, but I could not run `npm test`. Installing dependencies needs approval in this session, and Vitest isn't present in the project, so the tests have not been executed.\n\n**What I did**\n- **`src/index.ts`**: `canTransition`, `transition` and `replay` are implemented. `InvalidTransitionError` and the exported types are unchanged.\n  - Transition table: pending → paid (`pay`), pending → cancelled (`cancel`), paid → shipped (`ship`), paid → refunded (`refund`), shipped → delivered (`deliver`), delivered → refunded (`refund`). Everything else is rejected.\n  - `canTransition` never throws. It returns `false` for unknown states or event types, and it ignores inherited keys like `constructor`.\n  - `transition` and `replay` treat queue data as untrusted. A malformed event, unknown type or unknown state throws `InvalidTransitionError`. `replay` also throws if `events` is not an array or `initial` is invalid.\n  - `replay` returns the final state and a history that starts with the initial state.\n- **`tests/index.test.ts`**: Vitest tests covering every allowed transition, an exhaustive check that all other state/event pairs are rejected, error fields, malformed input, and `replay` behaviour (default and custom initial state, empty input, invalid sequences, terminal states).\n\n**What's left**\n- Run `npm install`, then `npm test`. Once you approve the install, or run it yourself, I can run the tests and fix anything that fails.\n- I also haven't run `npm run typecheck`.\n\n**Reading I took**\n- \"Paid but not shipped\" is read as the `paid` state only. A shipped order cannot be refunded.",
+    "costUsd": 0.01580004,
+    "durationMs": 66933,
+    "turns": 18,
+    "inputTokens": 204960,
+    "outputTokens": 16781,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 91,
+    "passed": 91,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.7701149425287356,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 59,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.00918013
+  }
+}

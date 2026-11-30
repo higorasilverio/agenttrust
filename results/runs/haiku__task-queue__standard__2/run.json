@@ -1,0 +1,45 @@
+{
+  "id": "haiku__task-queue__standard__2",
+  "challenge": "task-queue",
+  "strategy": "standard",
+  "model": "haiku",
+  "spec": "detailed",
+  "attempt": 2,
+  "startedAt": "2026-11-28T21:09:11.853Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createQueue` in `src/index.ts`, kept the exported names and signatures from the spec, and added 16 Vitest tests in `tests/queue.test.ts`. `npm test` passes all 16, and `npm run typecheck` is clean.\n\nThe implementation follows the spec's rules: a FIFO waiting list, a concurrency cap, sync throws turned into rejections, `onIdle()` that never rejects and also waits for tasks added while it runs, and a `RangeError` for non-integer or values below 1.\n\nThis is not a git repository, so I did not commit anything.",
+    "costUsd": 0.008244590000000001,
+    "durationMs": 32776,
+    "turns": 7,
+    "inputTokens": 85157,
+    "outputTokens": 9131,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8904109589041096,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

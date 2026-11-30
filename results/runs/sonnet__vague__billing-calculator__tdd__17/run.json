@@ -1,0 +1,49 @@
+{
+  "id": "sonnet__vague__billing-calculator__tdd__17",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 17,
+  "startedAt": "2026-11-28T20:09:26.192Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and all 20 tests in `tests/invoice.test.ts` pass under `npm test`. `npm run typecheck` is clean too.\n\n**TDD:** I wrote the tests first and ran them. All 20 failed against the \"Not implemented\" stub. I then wrote the implementation and all 20 passed. I wrote all the tests in one batch rather than one requirement at a time, and I didn't refactor afterwards.\n\n**How it works:**\n- **Exact cents:** Prices and percentages are turned into exact decimals and handled as whole-cent integers (`BigInt`). That avoids float errors such as `1.15 * 100 = 114.99999999999999`.\n- **Per-line rounding:** For each line, the discount is rounded half up to the cent. The tax is then rounded half up on the discounted amount, using that line's own rate. The lines are added up, and the total is subtotal − discount + tax.\n- **Validation:** It throws a `RangeError` in these cases:\n  - `items` is not an array.\n  - A price is negative, not finite, or has more than 2 decimals.\n  - A quantity is negative, not finite, or not a whole number.\n  - A tax rate is negative or not finite.\n  - The discount is outside 0–100 or not finite.\n\n**Assumptions:** The spec doesn't say whether quantities must be whole numbers, so I made fractional quantities invalid. Zero quantities are allowed. Tax rates can have any number of decimals.",
+    "costUsd": 0.1246439,
+    "durationMs": 42985,
+    "turns": 8,
+    "inputTokens": 73693,
+    "outputTokens": 7060,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7464788732394366,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sonnet__vague__rate-limiter__tdd__5",
+  "challenge": "rate-limiter",
+  "strategy": "tdd",
+  "model": "sonnet",
+  "spec": "vague",
+  "attempt": 5,
+  "startedAt": "2026-11-28T17:44:31.696Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented `createRateLimiter` in `src/index.ts`, and all 16 tests pass with `npm test`. `npm run typecheck` is clean too.\n\nI worked in two red-green cycles:\n1. **Validation and basic counting.** I wrote the tests first and saw them fail. Then I added the `RangeError` checks and the remaining-count logic. `limit` must be a positive integer, and `windowMs` must be positive and finite.\n2. **Rejection and the sliding window.** Six new tests failed first. Then I added a per-key list of request timestamps.\n\nThe limiter works like this:\n- A request stops counting exactly `windowMs` after it was made.\n- Rejected requests are not recorded, so they don't count against the limit or extend the window.\n- Keys are tracked independently.\n- On rejection, `retryAfterMs` is the time until the oldest counted request expires.\n- A test covers the double burst at the window edge that the old fixed window allowed.\n\nI did no refactoring because the code was small enough to leave as is.\n\nOne gap: a key's timestamp list is only cleaned up when that key makes another request. Keys that never come back stay in memory. If you expect many one-off keys, that needs a periodic sweep.",
+    "costUsd": 0.0813226,
+    "durationMs": 29214,
+    "turns": 11,
+    "inputTokens": 74057,
+    "outputTokens": 4044,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.8703703703703703,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

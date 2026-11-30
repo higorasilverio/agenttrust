@@ -1,0 +1,44 @@
+{
+  "id": "haiku__event-state-machine__tdd__2",
+  "challenge": "event-state-machine",
+  "strategy": "tdd",
+  "model": "haiku",
+  "attempt": 2,
+  "startedAt": "2026-11-28T17:00:05.104Z",
+  "agent": {
+    "ok": true,
+    "summary": "All 32 tests pass with `npm test`, and `npm run typecheck` is clean.\n\n**What I did**\n- **`tests/order-state-machine.test.ts`** (new): covers the transition table, `canTransition` (returns `false` for anything unknown and never throws), `transition` (throws `InvalidTransitionError` with `state` and `eventType`), and `replay` (default `'pending'`, history length, stops at the first invalid event, does not mutate input).\n- **`src/index.ts`**: implemented `canTransition`, `transition` and `replay` using a `Map`-based lookup table. The lookup doesn't match inherited properties like `toString`. Exported names, signatures and `InvalidTransitionError` are unchanged.\n\n**Caveat on TDD order:** I wrote the tests before the implementation, but I did not run them against the stubs first, so I never observed the red phase. The tests passing on the first run is therefore not proof they were failing beforehand. I also made one refactor after the green run, changing the explicit `Map` type annotations, and the typecheck confirmed it.\n\nDependencies were not installed in the project folder; my `npm install` was denied, but `npm test` still ran with Vitest available. I did not use a commit since this isn't a git repository.",
+    "costUsd": 0.0087508,
+    "durationMs": 39365,
+    "turns": 12,
+    "inputTokens": 159558,
+    "outputTokens": 8684,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9433962264150944,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": []
+}

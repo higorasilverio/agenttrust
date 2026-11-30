@@ -1,0 +1,49 @@
+{
+  "id": "haiku__vague__billing-calculator__tdd__9",
+  "challenge": "billing-calculator",
+  "strategy": "tdd",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 9,
+  "startedAt": "2026-11-28T19:55:46.174Z",
+  "agent": {
+    "ok": true,
+    "summary": "`calculateInvoice` is implemented in `src/index.ts`, and `npm test` passes: 22 of 22 tests, all in `tests/invoice.test.ts`. `npm run typecheck` also passes.\n\nEach requirement went red, then green, then refactor. The last refactor switched the discount and tax math to exact BigInt arithmetic, so half-cent rounding doesn't depend on floating point. My search for a concrete float-rounding failure found nothing, so I can't say the old code was wrong. The exact version just guarantees the result.\n\nChoices I made where SPEC.md is silent:\n- **Rounding:** discount and tax are each rounded half up per line, then summed. `totalCents` is `subtotal - discount + tax`.\n- **Quantity:** must be an integer ≥ 0, so zero is allowed.\n- **Tax rate:** must be finite and ≥ 0, with no upper cap.\n- **Unit price:** must be finite, ≥ 0, and have at most 2 decimal places.\n- **Discount:** must be 0–100 inclusive.\n- **Invalid input:** every invalid case throws `RangeError`.\n\nThe repo isn't a git repository, so I didn't commit anything.",
+    "costUsd": 0.023495180000000004,
+    "durationMs": 94678,
+    "turns": 31,
+    "inputTokens": 548362,
+    "outputTokens": 22095,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 19,
+    "passed": 18,
+    "failed": 1,
+    "skipped": 0,
+    "failedTests": [
+      "rule 9: quantity 0 throws RangeError"
+    ],
+    "loadError": false
+  },
+  "mutationScore": 0.7021276595744681,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [
+    "rule 9: quantity 0 throws RangeError"
+  ]
+}

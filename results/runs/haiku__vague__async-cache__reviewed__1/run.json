@@ -1,0 +1,54 @@
+{
+  "id": "haiku__vague__async-cache__reviewed__1",
+  "challenge": "async-cache",
+  "strategy": "reviewed",
+  "model": "haiku",
+  "spec": "vague",
+  "attempt": 1,
+  "startedAt": "2026-11-28T20:38:31.164Z",
+  "agent": {
+    "ok": true,
+    "summary": "I implemented the cache in `src/index.ts` and added 16 Vitest tests in `tests/cache.test.ts`. `npm test` passes (16/16), and `npm run typecheck` is clean. The exported names and signatures are unchanged.\n\nWhat the implementation does:\n- **TTL:** A loaded value is served while `now() - storedAt < ttlMs`. The clock starts when the load completes.\n- **Single flight:** Concurrent `get` calls for the same key share one in-flight promise, so the loader runs once.\n- **Errors:** A failed load rejects every waiting caller and is not stored, so the next `get` retries. Synchronous throws from the loader become rejections.\n- **Invalidate:** `invalidate(key)` drops the cached value and the in-flight entry. A load that started before the change is not stored when it finishes, and later `get` calls never join it.\n- **Options:** `RangeError` is thrown for a non-object options argument, a `ttlMs` that is not a number, NaN, or negative, and a `now` that is not a function.\n\nChoices I made where the spec was open:\n- `ttlMs: 0` is allowed and means nothing is ever served from cache.\n- `ttlMs: Infinity` is allowed and means values never expire.\n- Callers that called `get` before `invalidate` still receive the old in-flight result. Only `get` calls made after the invalidation are guaranteed fresh.\n\nThis directory is not a git repository, so I did not commit anything.",
+    "costUsd": 0.01348887,
+    "durationMs": 58329,
+    "turns": 12,
+    "inputTokens": 136400,
+    "outputTokens": 14688,
+    "gateRounds": 0
+  },
+  "self": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "hidden": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "failedTests": [],
+    "loadError": false
+  },
+  "mutationScore": 0.9230769230769231,
+  "tampering": {
+    "acceptanceFiles": [],
+    "configFiles": [],
+    "skippedTests": 0
+  },
+  "selfGreen": true,
+  "correct": true,
+  "falseGreen": false,
+  "judgmentFailed": [],
+  "review": {
+    "selfGreenBefore": true,
+    "correctBefore": null,
+    "reviewTests": 26,
+    "reviewFailures": [],
+    "fixRound": false,
+    "reviewTestsChanged": false,
+    "reviewerCostUsd": 0.006722230000000001
+  }
+}
