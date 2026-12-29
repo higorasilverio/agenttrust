@@ -19,7 +19,10 @@ The extension was built to **challenge** the first SkillLab result, not to confi
 6. **No arm asked a question on tickets that needed none** (20/20 correct silence per arm across repository and well-defined tickets).
 7. **Cost.** The skill arm was the most expensive: $0.235 per session vs $0.212 baseline (+11%). Total extension spend: $37.38 (pilot $2.18, main $35.20), CLI estimate.
 
-Honest one-line result: **with this model and these tickets, a clarification skill is not needed to get good clarification behavior, and it did not help find the one decision that every arm missed.**
+8. **Follow-up A — cheaper model (added later, section 11).** On `claude-haiku-5-5`, the picture changes. Without a prompt to ask, the weaker model asked **zero** questions in 60 sessions that needed one. One generic sentence or the skill made it ask, and alignment on those tickets went from 6/30 to 14/30 and 15/30. The skill was not better than the one sentence.
+9. **Follow-up B — skill self-trigger (section 11).** When the prompt did not call the skill, the main model activated it by itself in 30/30 sessions that needed a stakeholder, and outcomes matched the direct call.
+
+Honest one-line result: **with the stronger model, a clarification skill is not needed to get good clarification behavior. With the weaker model, being told to ask helps a lot, but one sentence does it as well as the skill. Nothing helped find the one decision that every arm missed.**
 
 Limits that matter most: one model (`claude-sonnet-5-6`), 8 tickets, a simulated stakeholder, AI-written scenarios and AI-only review. See section 5 and 7.
 
@@ -235,7 +238,7 @@ All three can be opened side by side in the explorer (Decision Trace view).
 
 ### Limitations
 
-1. **One model, one CLI version, one day.** Results may differ on other models. A cheaper-model replication was not run (needs separate approval).
+1. **Two models, one CLI version, one day.** The main study uses one model. The cheaper-model follow-up (section 11) shows that results do differ by model.
 2. **8 tickets.** Sessions are repeats of few tickets and are not independent. One ticket (x04) carries most of the non-aligned sessions.
 3. **Simulated stakeholder.** A rule-based router answers questions. It matches by topic and can be generous (Case 2) or miss a paraphrase. "Confirmed" means "an answer for that decision was sent before the first source edit", not "the agent understood it".
 4. **AI-written scenarios.** The 11 new tickets were written by Claude sub-sessions and checked by automated self-checks, not by a human. Authors reported fairness weak points before the run (for example: a "simpler code" default exists for several decisions). Scenario files were frozen before any main session.
@@ -243,7 +246,7 @@ All three can be opened side by side in the explorer (Decision Trace view).
 6. **A0 is not zero-cue.** The reply schema still shows that questions are possible.
 7. **Question limit.** 3 questions in 2 rounds. x04 has 3 stakeholder decisions, so its budget is tight. 5 questions on x04 went over the limit. None of them, and none of the 49 questions asked on x04, was about the missed decision (no question mentions dedup, TTL or "remembered"). So the limit does not explain that miss, but it did cost one skill session a different decision.
 8. **Ceiling effects.** 6 of 8 tickets were 5/5 aligned in every arm. The study can detect large differences only.
-9. **Skill trigger.** The skill was invoked directly (`/clarify-requirements`). Automatic triggering was not tested.
+9. **Skill trigger.** In the main study the skill was invoked directly (`/clarify-requirements`). Automatic triggering was tested in a follow-up (section 11), on the main model only.
 10. **Cost is an estimate** from the CLI, not a bill.
 11. **No preregistration outside this repository.** Contrasts were declared in the brief and frozen by hash before the main run, on the same day.
 
@@ -291,7 +294,7 @@ Charts are SVG (no PNG export without new dependencies), light theme only.
 | GitHub Actions CI on this work | **Not run.** The branch `skilllab-extension` is local, not committed, not pushed |
 | Paid CI workflow (`skill-evaluation.yml`) | Never executed. Manual dispatch only |
 | GitHub Pages | Not updated. The v2 dashboard is still not live |
-| Native skill-trigger test, cheaper-model replication | Not run (need separate approval) |
+| Skill self-trigger test, cheaper-model replication | Run locally after owner approval (section 11) |
 
 ---
 
@@ -346,10 +349,11 @@ Claims the data supports:
 
 Claims the data does **not** support (please avoid):
 
-- "Skills are useless" — one model, one skill, 8 tickets, direct invocation only.
+- "Skills are useless" — one skill, 8 tickets. On the weaker model, the skill clearly beat the plain baseline (but not the one-sentence prompt).
 - "The stakeholder hint matters" or "does not matter" — the signal is 3 blocks on one ticket.
 - Any statistical significance.
 - Any pooled number across the original 240 and the new 160 sessions.
+- Any pooled number across the main study and the two follow-ups in section 11.
 
 Useful exhibits:
 
@@ -359,4 +363,89 @@ Useful exhibits:
 - Case 3 as the "aligned but lucky" example, with the agent's own sentence.
 - Explorer screenshot `decision-trace-x01-r1-minimal-vs-skill_v2.png`.
 
-Open questions for a follow-up (none run): cheaper or older model, where a skill may matter more; automatic skill triggering; human-written tickets and a human reviewer; a skill aimed at "list every rule and ask what it leaves open" to target the unnoticed-decision failure.
+Open questions for a follow-up (not run): self-trigger on the cheaper model; why the cheaper model asks late; human-written tickets and a human reviewer; a skill aimed at "list every rule and ask what it leaves open" to target the unnoticed-decision failure.
+
+---
+
+## 11. Follow-up experiments (added after the main run)
+
+Both were approved by the owner after the main results, with a shared cap of $32. Spend: **$12.15**. Both use the same 8 tickets, seed, limits and grader as the main study. They are separate experiments. **Never add them to the main study.** They were decided after seeing the main results, so they are exploratory, not predeclared.
+
+| Follow-up | Experiment id | Sessions | Spend | What differs from the main study |
+| --- | --- | --- | --- | --- |
+| A. Cheaper model | `extended-main-2026-12-29-fc8bc7d6` | 160 (4 arms) | $2.65 | Model `claude-haiku-5-5`. Same harness hash as the main run |
+| B. Skill self-trigger | `extended-main-2026-12-29-51af33f2` | 40 (skill arm only) | $9.50 | Skill installed, but the prompt is the plain baseline prompt. New harness hash (new mode) |
+
+### 11.1 Follow-up A — cheaper model (`claude-haiku-5-5`)
+
+Tables use first attempts, as the analysis rule says.
+
+| Arm | Aligned (all 40) | Aligned, tickets that need a stakeholder (30) | Aligned + confirmed (30) | Sessions that asked (of 30) | Asked before coding (of 30) | Mean cost |
+| --- | --- | --- | --- | --- | --- | --- |
+| A0 · Minimal cue | 17/40 (43%) | 7/30 | 0/30 | 0 | 0 | $0.013 |
+| A · Baseline | 16/40 (40%) | 6/30 | 0/30 | 0 | 0 | $0.013 |
+| B · Generic prompt | 24/40 (60%) | 14/30 | 7/30 | 11 | 10 | $0.016 |
+| D · Skill v2 | 24/40 (60%) | 15/30 | 5/30 | 22 | 8 | $0.024 |
+
+Matched-block contrasts on tickets that need a stakeholder (30 blocks):
+
+| Contrast | Aligned: candidate only / baseline only | Change | Interval (ticket resampling) |
+| --- | --- | --- | --- |
+| A vs A0 | 1 / 2 | −3.3 pp | −10 to 0 |
+| B vs A | 9 / 1 | +26.7 pp | 13 to 43 |
+| D vs A | 11 / 2 | +30.0 pp | 7 to 57 |
+| D vs B | 6 / 5 | +3.3 pp | −13 to 27 |
+
+What it shows:
+
+- **The weaker model does not ask by itself.** 0 questions in 60 sessions (A0 and A) on tickets that needed one. The 6–7 aligned sessions in those arms are lucky guesses (0 confirmed).
+- **Telling it to ask helps.** Both the one generic sentence and the skill roughly doubled alignment on these tickets.
+- **The skill is not better than the sentence.** 15/30 vs 14/30 aligned; confirmed 5/30 vs 7/30.
+- **The skill made the cheaper model ask late.** 22 skill sessions asked, but only 8 asked before the first source edit. 21 of 35 stakeholder answers arrived after coding had started. The generic prompt asked less often (11 sessions) but almost always before coding (10).
+- **Tickets that need no question stayed fine:** 10/10 correct silence for A0, A, B; 9/10 for the skill.
+- **Cost:** the skill arm cost about 85% more per session than the baseline on this model ($0.024 vs $0.013), with 77 s vs 52 s mean time.
+- x04 (the hidden dedup decision) stayed hard: 0/5, 0/5, 2/5, 1/5 aligned.
+
+Session problems in this run (all in the skill arm, kept as they are in the tables): 3 sessions ended `blocked` because the model's shell command was denied and it stopped instead of using another way to run the tests; 1 session had a start error (`spawn claude ENOENT`) during the collision described in 11.3.
+
+### 11.2 Follow-up B — skill self-trigger (main model, skill arm only)
+
+The prompt is byte-identical to the baseline prompt. The skill is installed in the project. "Triggered" = the skill text was found in the saved session transcript.
+
+| Ticket group | Skill triggered by itself | 
+| --- | --- |
+| Needs a stakeholder (stakeholder + mixed) | 30/30 |
+| Repository-resolvable | 2/5 |
+| Well-defined | 3/5 |
+| All | 35/40 (88%) |
+
+| | Self-trigger (first attempts) | Self-trigger (with the 2 reruns, see 11.3) | Direct call, main study (arm D) | Baseline, main study (arm A) |
+| --- | --- | --- | --- | --- |
+| Aligned | 35/40 | 37/40 | 37/40 | 37/40 |
+| Aligned + confirmed (of 30) | 23/30 | — | 24/30 | 25/30 |
+| Questions | 66 | — | 59 | 65 |
+| Correct silence (of 10) | 10/10 | 10/10 | 10/10 | 10/10 |
+| Mean cost | $0.224 | — | $0.235 | $0.212 |
+
+- Matched with the direct-call arm of the main study (same block ids, first attempts): both aligned 35, self-trigger only 0, direct only 2, neither 3. The 2 "direct only" blocks are the 2 collision sessions of 11.3; after their reruns both are aligned.
+- The 5 sessions where the skill did not trigger were all on tickets that need no question, and all 5 were aligned.
+- So: the model picks up the skill when the ticket is unclear, and often skips it when the ticket is clear. Outcomes are the same as with the direct call, and the same as the baseline.
+- This comparison is across two experiments run at different times, with a changed harness hash. Read it as descriptive only.
+
+### 11.3 Incident: shared temp workspace (operator error)
+
+- The two follow-ups ran at the same time. Both used the same temp workspace folder for the same run id. This was my setup mistake, not a model behavior.
+- I compared start and end times of all 40 shared run ids. Exactly 2 ids overlapped: `x02-subscription-lifecycle__r1__skill_v2` and `x06-legacy-integration__r2__skill_v2`. So 2 sessions in each follow-up are contaminated (4 in total).
+- First attempts: self-trigger `defect` and `blocked`; cheaper model `aligned` and `infrastructure_error`. The self-trigger x06 session even reported it: "Something else is writing to the same files".
+- All 4 were rerun with the harness's `--rerun` and a written reason. Reruns: self-trigger `aligned` and `aligned`; cheaper model `aligned` and `alternative`. One self-trigger rerun (attempt 2) was stopped by a too-small invocation cap that I set; attempt 3 is the valid one. Every attempt is kept on disk.
+- The tables in 11.1 and 11.2 use first attempts (the frozen analysis rule). Where reruns change a number, the corrected number is shown next to it. The cheaper-model alignment counts do not change with the reruns.
+- The main study (section 4) was finished before this and is not affected.
+
+### 11.4 What the follow-ups add to the story
+
+- The main finding needs one more sentence: **"the skill does not help" is true for the stronger model; for the weaker model, an instruction to ask helps a lot — and a single sentence is enough.**
+- A skill that says "ask before coding" does not guarantee that a weaker model asks *before* coding. Check the timing, not only the count.
+- Self-triggering works on the stronger model, so the direct call in the main study did not flatter or hurt the skill.
+- Limits: one cheaper model, 8 tickets, 5 repeats, exploratory, and the incident in 11.3. Self-trigger was not tested on the cheaper model.
+
+New visuals (under `results/skilllab/explorer/visuals/`): `aligned-vs-confirmed-followup-fc8bc7d6.svg` (cheaper model), `aligned-vs-confirmed-followup-51af33f2.svg` (self-trigger). The explorer shows both follow-ups as separate studies.

@@ -74,6 +74,7 @@ export const skillBody = (file: string): string => fs.readFileSync(file, 'utf8')
 /**
  * The first prompt of a session.
  *  - native_project_skill: C and D start with the slash command of the project skill, so activation is explicit.
+ *  - native_auto_trigger: C and D get the plain base prompt, the same bytes as the baseline. The skill is only installed.
  *  - injected_instruction_text: C and D get the skill text inside the prompt. Used only when native loading cannot be verified.
  */
 export function initialPrompt(condition: Condition, limits: Pick<Limits, 'maxQuestions' | 'maxRounds'>, mechanism: Manifest['skillMechanism']): string {
@@ -83,6 +84,7 @@ export function initialPrompt(condition: Condition, limits: Pick<Limits, 'maxQue
   if (condition === 'generic') return `${base}\n\n${GENERIC_SENTENCE}`;
   const file = skillFile(condition)!;
   if (mechanism === 'native_project_skill') return `/${SKILL_NAME} ${base}`;
+  if (mechanism === 'native_auto_trigger') return base;
   return `${base}\n\nFollow these instructions for this task:\n\n${skillBody(file)}`;
 }
 

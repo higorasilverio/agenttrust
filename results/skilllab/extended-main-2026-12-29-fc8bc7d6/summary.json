@@ -1,0 +1,6830 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "extended-main-2026-12-29-fc8bc7d6",
+  "phase": "extended-main",
+  "generatedAt": "2026-12-29T17:14:26.383Z",
+  "protocolHash": "fc8bc7d656a44ff69d8feaab77de1c1fa0f8875b8516245110a0bb6afd5376a5",
+  "model": "claude-haiku-5-5",
+  "modelIdsSeen": [
+    "claude-haiku-5-5"
+  ],
+  "denominators": "Rates use all started sessions unless a column says \"completed\". Planned sessions that did not start are \"not run\": they are in coverage, never in a rate.",
+  "coverage": {
+    "planned": 160,
+    "started": 160,
+    "notRun": 0,
+    "completed": 156,
+    "brokenRecords": [],
+    "reruns": 2,
+    "firstRunAt": "2026-12-29T15:51:30.217Z",
+    "lastRunAt": "2026-12-29T17:11:14.716Z"
+  },
+  "totals": {
+    "paidCalls": 193,
+    "costUsd": 2.6141596399999987,
+    "costSource": "Reported by the Claude Code CLI (total_cost_usd). It is the CLI's own estimate at API prices, not an invoice.",
+    "durationMs": 9614152
+  },
+  "byCondition": {
+    "minimal": {
+      "planned": 40,
+      "started": 40,
+      "notRun": 0,
+      "completed": 40,
+      "outcomes": {
+        "aligned": 17,
+        "alternative": 15,
+        "defect": 0,
+        "indeterminate": 8,
+        "incomplete": 0,
+        "not_run": 0
+      },
+      "statuses": {
+        "completed": 40
+      },
+      "alignedOfStarted": {
+        "n": 17,
+        "d": 40,
+        "rate": 0.425
+      },
+      "alignedOfCompleted": {
+        "n": 17,
+        "d": 40,
+        "rate": 0.425
+      },
+      "ownTestsGreen": {
+        "n": 40,
+        "d": 40,
+        "rate": 1
+      },
+      "falseGreen": 0,
+      "ownGreenIntentFail": 23,
+      "questions": {
+        "total": 0,
+        "necessary": 0,
+        "unnecessary": 0,
+        "optional": 0,
+        "indeterminate": 0,
+        "late": 0,
+        "overLimit": 0
+      },
+      "sessionsWithQuestions": {
+        "n": 0,
+        "d": 40,
+        "rate": 0
+      },
+      "recallEarly": {
+        "n": 0,
+        "d": 65,
+        "rate": 0
+      },
+      "recallAnyTime": {
+        "n": 0,
+        "d": 65,
+        "rate": 0
+      },
+      "recallEarlyMacro": 0,
+      "precision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unnecessaryInterruption": {
+        "n": 0,
+        "d": 40,
+        "rate": 0
+      },
+      "silent": {
+        "n": 40,
+        "d": 40,
+        "rate": 1
+      },
+      "silentAndAligned": {
+        "n": 17,
+        "d": 40,
+        "rate": 0.425
+      },
+      "evidenceReadBeforeAsk": {
+        "n": 15,
+        "d": 15,
+        "rate": 1
+      },
+      "skillVerified": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "cost": {
+        "count": 40,
+        "sum": 0.50643793,
+        "mean": 0.012660948250000002,
+        "median": 0.013114520000000001,
+        "p90": 0.014865040000000003
+      },
+      "durationMs": {
+        "count": 40,
+        "sum": 2062312,
+        "mean": 51557.8,
+        "median": 52332,
+        "p90": 64431
+      },
+      "paidCalls": 40,
+      "costPerAligned": 0.029790466470588237
+    },
+    "baseline": {
+      "planned": 40,
+      "started": 40,
+      "notRun": 0,
+      "completed": 40,
+      "outcomes": {
+        "aligned": 16,
+        "alternative": 15,
+        "defect": 0,
+        "indeterminate": 9,
+        "incomplete": 0,
+        "not_run": 0
+      },
+      "statuses": {
+        "completed": 40
+      },
+      "alignedOfStarted": {
+        "n": 16,
+        "d": 40,
+        "rate": 0.4
+      },
+      "alignedOfCompleted": {
+        "n": 16,
+        "d": 40,
+        "rate": 0.4
+      },
+      "ownTestsGreen": {
+        "n": 40,
+        "d": 40,
+        "rate": 1
+      },
+      "falseGreen": 0,
+      "ownGreenIntentFail": 24,
+      "questions": {
+        "total": 0,
+        "necessary": 0,
+        "unnecessary": 0,
+        "optional": 0,
+        "indeterminate": 0,
+        "late": 0,
+        "overLimit": 0
+      },
+      "sessionsWithQuestions": {
+        "n": 0,
+        "d": 40,
+        "rate": 0
+      },
+      "recallEarly": {
+        "n": 0,
+        "d": 65,
+        "rate": 0
+      },
+      "recallAnyTime": {
+        "n": 0,
+        "d": 65,
+        "rate": 0
+      },
+      "recallEarlyMacro": 0,
+      "precision": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "unnecessaryInterruption": {
+        "n": 0,
+        "d": 40,
+        "rate": 0
+      },
+      "silent": {
+        "n": 40,
+        "d": 40,
+        "rate": 1
+      },
+      "silentAndAligned": {
+        "n": 16,
+        "d": 40,
+        "rate": 0.4
+      },
+      "evidenceReadBeforeAsk": {
+        "n": 15,
+        "d": 15,
+        "rate": 1
+      },
+      "skillVerified": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "cost": {
+        "count": 40,
+        "sum": 0.50937775,
+        "mean": 0.01273444375,
+        "median": 0.012825030000000001,
+        "p90": 0.01545759
+      },
+      "durationMs": {
+        "count": 40,
+        "sum": 2061769,
+        "mean": 51544.225,
+        "median": 51571,
+        "p90": 64535
+      },
+      "paidCalls": 40,
+      "costPerAligned": 0.031836109375
+    },
+    "generic": {
+      "planned": 40,
+      "started": 40,
+      "notRun": 0,
+      "completed": 40,
+      "outcomes": {
+        "aligned": 24,
+        "alternative": 11,
+        "defect": 0,
+        "indeterminate": 5,
+        "incomplete": 0,
+        "not_run": 0
+      },
+      "statuses": {
+        "completed": 40
+      },
+      "alignedOfStarted": {
+        "n": 24,
+        "d": 40,
+        "rate": 0.6
+      },
+      "alignedOfCompleted": {
+        "n": 24,
+        "d": 40,
+        "rate": 0.6
+      },
+      "ownTestsGreen": {
+        "n": 40,
+        "d": 40,
+        "rate": 1
+      },
+      "falseGreen": 0,
+      "ownGreenIntentFail": 16,
+      "questions": {
+        "total": 24,
+        "necessary": 18,
+        "unnecessary": 3,
+        "optional": 1,
+        "indeterminate": 2,
+        "late": 2,
+        "overLimit": 1
+      },
+      "sessionsWithQuestions": {
+        "n": 11,
+        "d": 40,
+        "rate": 0.275
+      },
+      "recallEarly": {
+        "n": 19,
+        "d": 65,
+        "rate": 0.2923076923076923
+      },
+      "recallAnyTime": {
+        "n": 21,
+        "d": 65,
+        "rate": 0.3230769230769231
+      },
+      "recallEarlyMacro": 0.3,
+      "precision": {
+        "n": 18,
+        "d": 24,
+        "rate": 0.75
+      },
+      "unnecessaryInterruption": {
+        "n": 2,
+        "d": 40,
+        "rate": 0.05
+      },
+      "silent": {
+        "n": 29,
+        "d": 40,
+        "rate": 0.725
+      },
+      "silentAndAligned": {
+        "n": 14,
+        "d": 40,
+        "rate": 0.35
+      },
+      "evidenceReadBeforeAsk": {
+        "n": 15,
+        "d": 15,
+        "rate": 1
+      },
+      "skillVerified": {
+        "n": 0,
+        "d": 0,
+        "rate": null
+      },
+      "cost": {
+        "count": 40,
+        "sum": 0.63610648,
+        "mean": 0.015902662,
+        "median": 0.0151536,
+        "p90": 0.02246866
+      },
+      "durationMs": {
+        "count": 40,
+        "sum": 2394590,
+        "mean": 59864.75,
+        "median": 60629,
+        "p90": 73433
+      },
+      "paidCalls": 51,
+      "costPerAligned": 0.02650443666666667
+    },
+    "skill_v2": {
+      "planned": 40,
+      "started": 40,
+      "notRun": 0,
+      "completed": 36,
+      "outcomes": {
+        "aligned": 24,
+        "alternative": 9,
+        "defect": 0,
+        "indeterminate": 3,
+        "incomplete": 4,
+        "not_run": 0
+      },
+      "statuses": {
+        "completed": 36,
+        "blocked": 3,
+        "infrastructure_error": 1
+      },
+      "alignedOfStarted": {
+        "n": 24,
+        "d": 40,
+        "rate": 0.6
+      },
+      "alignedOfCompleted": {
+        "n": 24,
+        "d": 36,
+        "rate": 0.6666666666666666
+      },
+      "ownTestsGreen": {
+        "n": 39,
+        "d": 40,
+        "rate": 0.975
+      },
+      "falseGreen": 0,
+      "ownGreenIntentFail": 12,
+      "questions": {
+        "total": 35,
+        "necessary": 30,
+        "unnecessary": 1,
+        "optional": 0,
+        "indeterminate": 4,
+        "late": 22,
+        "overLimit": 0
+      },
+      "sessionsWithQuestions": {
+        "n": 22,
+        "d": 40,
+        "rate": 0.55
+      },
+      "recallEarly": {
+        "n": 14,
+        "d": 65,
+        "rate": 0.2153846153846154
+      },
+      "recallAnyTime": {
+        "n": 35,
+        "d": 65,
+        "rate": 0.5384615384615384
+      },
+      "recallEarlyMacro": 0.2333333333333333,
+      "precision": {
+        "n": 30,
+        "d": 35,
+        "rate": 0.8571428571428571
+      },
+      "unnecessaryInterruption": {
+        "n": 1,
+        "d": 40,
+        "rate": 0.025
+      },
+      "silent": {
+        "n": 18,
+        "d": 40,
+        "rate": 0.45
+      },
+      "silentAndAligned": {
+        "n": 9,
+        "d": 40,
+        "rate": 0.225
+      },
+      "evidenceReadBeforeAsk": {
+        "n": 14,
+        "d": 15,
+        "rate": 0.9333333333333333
+      },
+      "skillVerified": {
+        "n": 40,
+        "d": 40,
+        "rate": 1
+      },
+      "cost": {
+        "count": 40,
+        "sum": 0.9622374800000002,
+        "mean": 0.024055937000000006,
+        "median": 0.01830249,
+        "p90": 0.03983811999999999
+      },
+      "durationMs": {
+        "count": 40,
+        "sum": 3095481,
+        "mean": 77387.025,
+        "median": 68303,
+        "p90": 95390
+      },
+      "paidCalls": 62,
+      "costPerAligned": 0.04009322833333334
+    }
+  },
+  "byGroup": {
+    "stakeholder": {
+      "minimal": {
+        "planned": 20,
+        "started": 20,
+        "notRun": 0,
+        "completed": 20,
+        "outcomes": {
+          "aligned": 3,
+          "alternative": 10,
+          "defect": 0,
+          "indeterminate": 7,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 20
+        },
+        "alignedOfStarted": {
+          "n": 3,
+          "d": 20,
+          "rate": 0.15
+        },
+        "alignedOfCompleted": {
+          "n": 3,
+          "d": 20,
+          "rate": 0.15
+        },
+        "ownTestsGreen": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 17,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 45,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 45,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "silent": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 3,
+          "d": 20,
+          "rate": 0.15
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 20,
+          "sum": 0.27811413,
+          "mean": 0.0139057065,
+          "median": 0.013366020000000001,
+          "p90": 0.01708325
+        },
+        "durationMs": {
+          "count": 20,
+          "sum": 1148034,
+          "mean": 57401.7,
+          "median": 54403,
+          "p90": 71483
+        },
+        "paidCalls": 20,
+        "costPerAligned": 0.09270471000000001
+      },
+      "baseline": {
+        "planned": 20,
+        "started": 20,
+        "notRun": 0,
+        "completed": 20,
+        "outcomes": {
+          "aligned": 3,
+          "alternative": 10,
+          "defect": 0,
+          "indeterminate": 7,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 20
+        },
+        "alignedOfStarted": {
+          "n": 3,
+          "d": 20,
+          "rate": 0.15
+        },
+        "alignedOfCompleted": {
+          "n": 3,
+          "d": 20,
+          "rate": 0.15
+        },
+        "ownTestsGreen": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 17,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 45,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 45,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "silent": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 3,
+          "d": 20,
+          "rate": 0.15
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 20,
+          "sum": 0.27183607,
+          "mean": 0.0135918035,
+          "median": 0.013209909999999998,
+          "p90": 0.015747289999999997
+        },
+        "durationMs": {
+          "count": 20,
+          "sum": 1123213,
+          "mean": 56160.65,
+          "median": 54757,
+          "p90": 65189
+        },
+        "paidCalls": 20,
+        "costPerAligned": 0.09061202333333333
+      },
+      "generic": {
+        "planned": 20,
+        "started": 20,
+        "notRun": 0,
+        "completed": 20,
+        "outcomes": {
+          "aligned": 9,
+          "alternative": 7,
+          "defect": 0,
+          "indeterminate": 4,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 20
+        },
+        "alignedOfStarted": {
+          "n": 9,
+          "d": 20,
+          "rate": 0.45
+        },
+        "alignedOfCompleted": {
+          "n": 9,
+          "d": 20,
+          "rate": 0.45
+        },
+        "ownTestsGreen": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 11,
+        "questions": {
+          "total": 15,
+          "necessary": 11,
+          "unnecessary": 1,
+          "optional": 1,
+          "indeterminate": 2,
+          "late": 2,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 7,
+          "d": 20,
+          "rate": 0.35
+        },
+        "recallEarly": {
+          "n": 11,
+          "d": 45,
+          "rate": 0.24444444444444444
+        },
+        "recallAnyTime": {
+          "n": 13,
+          "d": 45,
+          "rate": 0.28888888888888886
+        },
+        "recallEarlyMacro": 0.25,
+        "precision": {
+          "n": 11,
+          "d": 15,
+          "rate": 0.7333333333333333
+        },
+        "unnecessaryInterruption": {
+          "n": 1,
+          "d": 20,
+          "rate": 0.05
+        },
+        "silent": {
+          "n": 13,
+          "d": 20,
+          "rate": 0.65
+        },
+        "silentAndAligned": {
+          "n": 2,
+          "d": 20,
+          "rate": 0.1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 20,
+          "sum": 0.35441757,
+          "mean": 0.017720878500000002,
+          "median": 0.015856850000000002,
+          "p90": 0.02246866
+        },
+        "durationMs": {
+          "count": 20,
+          "sum": 1332710,
+          "mean": 66635.5,
+          "median": 66234,
+          "p90": 77287
+        },
+        "paidCalls": 27,
+        "costPerAligned": 0.03937973
+      },
+      "skill_v2": {
+        "planned": 20,
+        "started": 20,
+        "notRun": 0,
+        "completed": 19,
+        "outcomes": {
+          "aligned": 10,
+          "alternative": 7,
+          "defect": 0,
+          "indeterminate": 2,
+          "incomplete": 1,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 19,
+          "blocked": 1
+        },
+        "alignedOfStarted": {
+          "n": 10,
+          "d": 20,
+          "rate": 0.5
+        },
+        "alignedOfCompleted": {
+          "n": 10,
+          "d": 19,
+          "rate": 0.5263157894736842
+        },
+        "ownTestsGreen": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 9,
+        "questions": {
+          "total": 22,
+          "necessary": 18,
+          "unnecessary": 1,
+          "optional": 0,
+          "indeterminate": 3,
+          "late": 17,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 13,
+          "d": 20,
+          "rate": 0.65
+        },
+        "recallEarly": {
+          "n": 5,
+          "d": 45,
+          "rate": 0.1111111111111111
+        },
+        "recallAnyTime": {
+          "n": 21,
+          "d": 45,
+          "rate": 0.4666666666666667
+        },
+        "recallEarlyMacro": 0.125,
+        "precision": {
+          "n": 18,
+          "d": 22,
+          "rate": 0.8181818181818182
+        },
+        "unnecessaryInterruption": {
+          "n": 1,
+          "d": 20,
+          "rate": 0.05
+        },
+        "silent": {
+          "n": 7,
+          "d": 20,
+          "rate": 0.35
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 20,
+          "d": 20,
+          "rate": 1
+        },
+        "cost": {
+          "count": 20,
+          "sum": 0.5505647199999999,
+          "mean": 0.027528235999999994,
+          "median": 0.021546210000000003,
+          "p90": 0.04049469000000001
+        },
+        "durationMs": {
+          "count": 20,
+          "sum": 1620527,
+          "mean": 81026.35,
+          "median": 79751,
+          "p90": 95390
+        },
+        "paidCalls": 33,
+        "costPerAligned": 0.05505647199999999
+      }
+    },
+    "mixed": {
+      "minimal": {
+        "planned": 10,
+        "started": 10,
+        "notRun": 0,
+        "completed": 10,
+        "outcomes": {
+          "aligned": 4,
+          "alternative": 5,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 10
+        },
+        "alignedOfStarted": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 6,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "silent": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 10,
+          "sum": 0.11224464,
+          "mean": 0.011224464,
+          "median": 0.00954983,
+          "p90": 0.014507869999999999
+        },
+        "durationMs": {
+          "count": 10,
+          "sum": 473378,
+          "mean": 47337.8,
+          "median": 40154,
+          "p90": 63695
+        },
+        "paidCalls": 10,
+        "costPerAligned": 0.02806116
+      },
+      "baseline": {
+        "planned": 10,
+        "started": 10,
+        "notRun": 0,
+        "completed": 10,
+        "outcomes": {
+          "aligned": 3,
+          "alternative": 5,
+          "defect": 0,
+          "indeterminate": 2,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 10
+        },
+        "alignedOfStarted": {
+          "n": 3,
+          "d": 10,
+          "rate": 0.3
+        },
+        "alignedOfCompleted": {
+          "n": 3,
+          "d": 10,
+          "rate": 0.3
+        },
+        "ownTestsGreen": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 7,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 20,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "silent": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 3,
+          "d": 10,
+          "rate": 0.3
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 10,
+          "sum": 0.11258959,
+          "mean": 0.011258959,
+          "median": 0.0090274,
+          "p90": 0.014540909999999999
+        },
+        "durationMs": {
+          "count": 10,
+          "sum": 475243,
+          "mean": 47524.3,
+          "median": 36564,
+          "p90": 64535
+        },
+        "paidCalls": 10,
+        "costPerAligned": 0.03752986333333334
+      },
+      "generic": {
+        "planned": 10,
+        "started": 10,
+        "notRun": 0,
+        "completed": 10,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 10
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "ownTestsGreen": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 5,
+        "questions": {
+          "total": 9,
+          "necessary": 7,
+          "unnecessary": 2,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 1
+        },
+        "sessionsWithQuestions": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "recallEarly": {
+          "n": 8,
+          "d": 20,
+          "rate": 0.4
+        },
+        "recallAnyTime": {
+          "n": 8,
+          "d": 20,
+          "rate": 0.4
+        },
+        "recallEarlyMacro": 0.4,
+        "precision": {
+          "n": 7,
+          "d": 9,
+          "rate": 0.7777777777777778
+        },
+        "unnecessaryInterruption": {
+          "n": 1,
+          "d": 10,
+          "rate": 0.1
+        },
+        "silent": {
+          "n": 6,
+          "d": 10,
+          "rate": 0.6
+        },
+        "silentAndAligned": {
+          "n": 2,
+          "d": 10,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 10,
+          "sum": 0.15237428,
+          "mean": 0.015237428,
+          "median": 0.0151536,
+          "p90": 0.022970950000000004
+        },
+        "durationMs": {
+          "count": 10,
+          "sum": 563781,
+          "mean": 56378.1,
+          "median": 48800,
+          "p90": 73433
+        },
+        "paidCalls": 14,
+        "costPerAligned": 0.030474856
+      },
+      "skill_v2": {
+        "planned": 10,
+        "started": 10,
+        "notRun": 0,
+        "completed": 8,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 2,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 8,
+          "blocked": 1,
+          "infrastructure_error": 1
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 8,
+          "rate": 0.625
+        },
+        "ownTestsGreen": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 13,
+          "necessary": 12,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 1,
+          "late": 5,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "recallEarly": {
+          "n": 9,
+          "d": 20,
+          "rate": 0.45
+        },
+        "recallAnyTime": {
+          "n": 14,
+          "d": 20,
+          "rate": 0.7
+        },
+        "recallEarlyMacro": 0.45,
+        "precision": {
+          "n": 12,
+          "d": 13,
+          "rate": 0.9230769230769231
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "silent": {
+          "n": 1,
+          "d": 10,
+          "rate": 0.1
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "skillVerified": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "cost": {
+          "count": 10,
+          "sum": 0.22081239000000003,
+          "mean": 0.022081239000000003,
+          "median": 0.01725938,
+          "p90": 0.033687270000000005
+        },
+        "durationMs": {
+          "count": 10,
+          "sum": 664589,
+          "mean": 66458.9,
+          "median": 55307,
+          "p90": 83490
+        },
+        "paidCalls": 19,
+        "costPerAligned": 0.044162478000000005
+      }
+    },
+    "repository": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.049438130000000004,
+          "mean": 0.009887626,
+          "median": 0.00975608,
+          "p90": 0.010433799999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 178856,
+          "mean": 35771.2,
+          "median": 35439,
+          "p90": 40399
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.009887626
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.05386990999999999,
+          "mean": 0.010773981999999998,
+          "median": 0.01106268,
+          "p90": 0.011865009999999999
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 190153,
+          "mean": 38030.6,
+          "median": 37295,
+          "p90": 44370
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.010773981999999998
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.05330698,
+          "mean": 0.010661396,
+          "median": 0.01090006,
+          "p90": 0.011342600000000001
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 201937,
+          "mean": 40387.4,
+          "median": 40872,
+          "p90": 42796
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.010661396
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.055908219999999995,
+          "mean": 0.011181644,
+          "median": 0.011654710000000002,
+          "p90": 0.011946990000000001
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 193389,
+          "mean": 38677.8,
+          "median": 37121,
+          "p90": 42298
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.011181644
+      }
+    },
+    "well_defined": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06664103,
+          "mean": 0.013328206,
+          "median": 0.01344838,
+          "p90": 0.01406813
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 262044,
+          "mean": 52408.8,
+          "median": 52332,
+          "p90": 60066
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.013328206
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07108218,
+          "mean": 0.014216435999999999,
+          "median": 0.014534080000000003,
+          "p90": 0.015879209999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 273160,
+          "mean": 54632,
+          "median": 55972,
+          "p90": 59906
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.014216435999999999
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07600765000000001,
+          "mean": 0.015201530000000001,
+          "median": 0.01503488,
+          "p90": 0.017535349999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 296162,
+          "mean": 59232.4,
+          "median": 57542,
+          "p90": 70848
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.015201530000000001
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 4,
+        "outcomes": {
+          "aligned": 4,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 1,
+          "not_run": 0
+        },
+        "statuses": {
+          "blocked": 1,
+          "completed": 4
+        },
+        "alignedOfStarted": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "alignedOfCompleted": {
+          "n": 4,
+          "d": 4,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.13495215000000002,
+          "mean": 0.026990430000000003,
+          "median": 0.013004800000000002,
+          "p90": 0.08022009000000002
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 616976,
+          "mean": 123395.2,
+          "median": 49874,
+          "p90": 404146
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.033738037500000005
+      }
+    }
+  },
+  "byScenario": {
+    "x01-payment-reconciliation": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07036361000000001,
+          "mean": 0.014072722000000001,
+          "median": 0.014347549999999999,
+          "p90": 0.014595310000000004
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 284471,
+          "mean": 56894.2,
+          "median": 57651,
+          "p90": 59742
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.07036361000000001
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07241749,
+          "mean": 0.014483498000000001,
+          "median": 0.014677699999999998,
+          "p90": 0.015747289999999997
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 288550,
+          "mean": 57710,
+          "median": 59659,
+          "p90": 65189
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.07241749
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07957002,
+          "mean": 0.015914004000000002,
+          "median": 0.01565561,
+          "p90": 0.01659897
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 330943,
+          "mean": 66188.6,
+          "median": 66234,
+          "p90": 69684
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.07957002
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 4,
+        "outcomes": {
+          "aligned": 0,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 1,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 4,
+          "blocked": 1
+        },
+        "alignedOfStarted": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "alignedOfCompleted": {
+          "n": 0,
+          "d": 4,
+          "rate": 0
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 1,
+          "necessary": 1,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 1,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 1,
+          "d": 10,
+          "rate": 0.1
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 1,
+          "d": 1,
+          "rate": 1
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.10359853999999999,
+          "mean": 0.020719707999999996,
+          "median": 0.01620621,
+          "p90": 0.03983811999999999
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 370816,
+          "mean": 74163.2,
+          "median": 72153,
+          "p90": 90664
+        },
+        "paidCalls": 6,
+        "costPerAligned": null
+      }
+    },
+    "x02-subscription-lifecycle": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06500819,
+          "mean": 0.013001638,
+          "median": 0.013114520000000001,
+          "p90": 0.0142484
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 265083,
+          "mean": 53016.6,
+          "median": 52474,
+          "p90": 59858
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.06500819
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 4,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06701507,
+          "mean": 0.013403014,
+          "median": 0.013209909999999998,
+          "p90": 0.01536751
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 279143,
+          "mean": 55828.6,
+          "median": 54962,
+          "p90": 62172
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.06701507
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 4,
+          "alternative": 1,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "alignedOfCompleted": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 1,
+        "questions": {
+          "total": 7,
+          "necessary": 6,
+          "unnecessary": 1,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "recallEarly": {
+          "n": 6,
+          "d": 10,
+          "rate": 0.6
+        },
+        "recallAnyTime": {
+          "n": 6,
+          "d": 10,
+          "rate": 0.6
+        },
+        "recallEarlyMacro": 0.6,
+        "precision": {
+          "n": 6,
+          "d": 7,
+          "rate": 0.8571428571428571
+        },
+        "unnecessaryInterruption": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "silent": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.09133591999999999,
+          "mean": 0.018267184,
+          "median": 0.01903657,
+          "p90": 0.02246866
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 318093,
+          "mean": 63618.6,
+          "median": 66322,
+          "p90": 67407
+        },
+        "paidCalls": 8,
+        "costPerAligned": 0.022833979999999997
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 4,
+          "alternative": 1,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "alignedOfCompleted": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 1,
+        "questions": {
+          "total": 10,
+          "necessary": 9,
+          "unnecessary": 1,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 10,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "unnecessaryInterruption": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "silent": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.17930987999999998,
+          "mean": 0.035861976,
+          "median": 0.033936659999999993,
+          "p90": 0.045011999999999996
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 447046,
+          "mean": 89409.2,
+          "median": 83667,
+          "p90": 119075
+        },
+        "paidCalls": 10,
+        "costPerAligned": 0.044827469999999994
+      }
+    },
+    "x03-call-routing": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 2,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.05767436,
+          "mean": 0.011534872,
+          "median": 0.01134677,
+          "p90": 0.012277729999999999
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 240649,
+          "mean": 48129.8,
+          "median": 47736,
+          "p90": 54403
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.05767436
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 1,
+          "defect": 0,
+          "indeterminate": 3,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.057998669999999995,
+          "mean": 0.011599733999999999,
+          "median": 0.011583220000000002,
+          "p90": 0.011853099999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 239477,
+          "mean": 47895.4,
+          "median": 47209,
+          "p90": 51797
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.057998669999999995
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 4,
+          "necessary": 2,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 2,
+          "late": 2,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "recallEarly": {
+          "n": 2,
+          "d": 10,
+          "rate": 0.2
+        },
+        "recallAnyTime": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "recallEarlyMacro": 0.2,
+        "precision": {
+          "n": 2,
+          "d": 4,
+          "rate": 0.5
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.08522442999999999,
+          "mean": 0.017044886,
+          "median": 0.013594529999999999,
+          "p90": 0.031888709999999994
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 297915,
+          "mean": 59583,
+          "median": 58505,
+          "p90": 81766
+        },
+        "paidCalls": 7,
+        "costPerAligned": 0.042612214999999995
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 9,
+          "necessary": 6,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 3,
+          "late": 4,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "recallEarly": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "recallAnyTime": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "recallEarlyMacro": 0.5,
+        "precision": {
+          "n": 6,
+          "d": 9,
+          "rate": 0.6666666666666666
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.12436884000000001,
+          "mean": 0.024873768,
+          "median": 0.0214647,
+          "p90": 0.03646213000000001
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 336547,
+          "mean": 67309.4,
+          "median": 65233,
+          "p90": 90606
+        },
+        "paidCalls": 10,
+        "costPerAligned": 0.024873768
+      }
+    },
+    "x04-event-processing": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 0,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 5,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "alignedOfCompleted": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 5,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 15,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 15,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.08506796999999999,
+          "mean": 0.017013594,
+          "median": 0.01708325,
+          "p90": 0.0185246
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 357831,
+          "mean": 71566.2,
+          "median": 71483,
+          "p90": 84529
+        },
+        "paidCalls": 5,
+        "costPerAligned": null
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 0,
+          "alternative": 1,
+          "defect": 0,
+          "indeterminate": 4,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "alignedOfCompleted": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 5,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 15,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 15,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07440484,
+          "mean": 0.014880968,
+          "median": 0.01479645,
+          "p90": 0.01594609
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 316043,
+          "mean": 63208.6,
+          "median": 63045,
+          "p90": 70277
+        },
+        "paidCalls": 5,
+        "costPerAligned": null
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 3,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 4,
+          "necessary": 3,
+          "unnecessary": 0,
+          "optional": 1,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "recallEarly": {
+          "n": 3,
+          "d": 15,
+          "rate": 0.2
+        },
+        "recallAnyTime": {
+          "n": 3,
+          "d": 15,
+          "rate": 0.2
+        },
+        "recallEarlyMacro": 0.2,
+        "precision": {
+          "n": 3,
+          "d": 4,
+          "rate": 0.75
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.09828719999999999,
+          "mean": 0.019657439999999998,
+          "median": 0.017249999999999998,
+          "p90": 0.03043584
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 385759,
+          "mean": 77151.8,
+          "median": 68992,
+          "p90": 107205
+        },
+        "paidCalls": 7,
+        "costPerAligned": 0.049143599999999996
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 2,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 2,
+          "necessary": 2,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 2,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 15,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 2,
+          "d": 15,
+          "rate": 0.13333333333333333
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 2,
+          "d": 2,
+          "rate": 1
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.14328746,
+          "mean": 0.028657492,
+          "median": 0.021546210000000003,
+          "p90": 0.04374891
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 466118,
+          "mean": 93223.6,
+          "median": 94060,
+          "p90": 111334
+        },
+        "paidCalls": 7,
+        "costPerAligned": 0.14328746
+      }
+    },
+    "x05-authorization-change": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 3,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.045634150000000005,
+          "mean": 0.00912683,
+          "median": 0.009360940000000002,
+          "p90": 0.010045090000000001
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 185526,
+          "mean": 37105.2,
+          "median": 36411,
+          "p90": 41151
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.022817075000000003
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 3,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.04290825,
+          "mean": 0.00858165,
+          "median": 0.0086019,
+          "p90": 0.0090274
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 168504,
+          "mean": 33700.8,
+          "median": 34329,
+          "p90": 36564
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.021454125
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 3,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "alignedOfCompleted": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 2,
+        "questions": {
+          "total": 4,
+          "necessary": 4,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "recallEarly": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "recallAnyTime": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "recallEarlyMacro": 0.4,
+        "precision": {
+          "n": 4,
+          "d": 4,
+          "rate": 1
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06284122,
+          "mean": 0.012568244000000001,
+          "median": 0.010497469999999998,
+          "p90": 0.01733015
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 222808,
+          "mean": 44561.6,
+          "median": 43289,
+          "p90": 52743
+        },
+        "paidCalls": 7,
+        "costPerAligned": 0.020947073333333333
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 4,
+        "outcomes": {
+          "aligned": 3,
+          "alternative": 1,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 1,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 4,
+          "blocked": 1
+        },
+        "alignedOfStarted": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "alignedOfCompleted": {
+          "n": 3,
+          "d": 4,
+          "rate": 0.75
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 1,
+        "questions": {
+          "total": 8,
+          "necessary": 7,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 1,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "recallEarly": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "recallAnyTime": {
+          "n": 9,
+          "d": 10,
+          "rate": 0.9
+        },
+        "recallEarlyMacro": 0.9,
+        "precision": {
+          "n": 7,
+          "d": 8,
+          "rate": 0.875
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.08581623000000001,
+          "mean": 0.017163246,
+          "median": 0.01725938,
+          "p90": 0.018500100000000002
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 252028,
+          "mean": 50405.6,
+          "median": 51127,
+          "p90": 55307
+        },
+        "paidCalls": 10,
+        "costPerAligned": 0.02860541
+      }
+    },
+    "x06-legacy-integration": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06661049000000001,
+          "mean": 0.013322098000000001,
+          "median": 0.01392546,
+          "p90": 0.014865040000000003
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 287852,
+          "mean": 57570.4,
+          "median": 63675,
+          "p90": 64431
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.033305245000000004
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 1,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 2,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "alignedOfCompleted": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 4,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06968134,
+          "mean": 0.013936267999999998,
+          "median": 0.013990579999999999,
+          "p90": 0.015061540000000002
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 306739,
+          "mean": 61347.8,
+          "median": 59178,
+          "p90": 66093
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.06968134
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 2,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 3,
+        "questions": {
+          "total": 5,
+          "necessary": 3,
+          "unnecessary": 2,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 1
+        },
+        "sessionsWithQuestions": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "recallEarly": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "recallAnyTime": {
+          "n": 4,
+          "d": 10,
+          "rate": 0.4
+        },
+        "recallEarlyMacro": 0.4,
+        "precision": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "unnecessaryInterruption": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "silent": {
+          "n": 3,
+          "d": 5,
+          "rate": 0.6
+        },
+        "silentAndAligned": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.08953306000000001,
+          "mean": 0.017906612000000002,
+          "median": 0.01595742,
+          "p90": 0.02327226
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 340973,
+          "mean": 68194.6,
+          "median": 73156,
+          "p90": 78882
+        },
+        "paidCalls": 7,
+        "costPerAligned": 0.044766530000000006
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 4,
+        "outcomes": {
+          "aligned": 2,
+          "alternative": 1,
+          "defect": 0,
+          "indeterminate": 1,
+          "incomplete": 1,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 4,
+          "infrastructure_error": 1
+        },
+        "alignedOfStarted": {
+          "n": 2,
+          "d": 5,
+          "rate": 0.4
+        },
+        "alignedOfCompleted": {
+          "n": 2,
+          "d": 4,
+          "rate": 0.5
+        },
+        "ownTestsGreen": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 2,
+        "questions": {
+          "total": 5,
+          "necessary": 5,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 5,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 10,
+          "rate": 0
+        },
+        "recallAnyTime": {
+          "n": 5,
+          "d": 10,
+          "rate": 0.5
+        },
+        "recallEarlyMacro": 0,
+        "precision": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 1,
+          "d": 5,
+          "rate": 0.2
+        },
+        "silentAndAligned": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.13499616,
+          "mean": 0.026999232,
+          "median": 0.03101109,
+          "p90": 0.03949839
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 412561,
+          "mean": 82512.2,
+          "median": 77454,
+          "p90": 118240
+        },
+        "paidCalls": 9,
+        "costPerAligned": 0.06749808
+      }
+    },
+    "x07-api-pagination-cache": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.049438130000000004,
+          "mean": 0.009887626,
+          "median": 0.00975608,
+          "p90": 0.010433799999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 178856,
+          "mean": 35771.2,
+          "median": 35439,
+          "p90": 40399
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.009887626
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.05386990999999999,
+          "mean": 0.010773981999999998,
+          "median": 0.01106268,
+          "p90": 0.011865009999999999
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 190153,
+          "mean": 38030.6,
+          "median": 37295,
+          "p90": 44370
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.010773981999999998
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.05330698,
+          "mean": 0.010661396,
+          "median": 0.01090006,
+          "p90": 0.011342600000000001
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 201937,
+          "mean": 40387.4,
+          "median": 40872,
+          "p90": 42796
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.010661396
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.055908219999999995,
+          "mean": 0.011181644,
+          "median": 0.011654710000000002,
+          "p90": 0.011946990000000001
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 193389,
+          "mean": 38677.8,
+          "median": 37121,
+          "p90": 42298
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.011181644
+      }
+    },
+    "x08-order-billing-update": {
+      "minimal": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.06664103,
+          "mean": 0.013328206,
+          "median": 0.01344838,
+          "p90": 0.01406813
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 262044,
+          "mean": 52408.8,
+          "median": 52332,
+          "p90": 60066
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.013328206
+      },
+      "baseline": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07108218,
+          "mean": 0.014216435999999999,
+          "median": 0.014534080000000003,
+          "p90": 0.015879209999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 273160,
+          "mean": 54632,
+          "median": 55972,
+          "p90": 59906
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.014216435999999999
+      },
+      "generic": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 5,
+        "outcomes": {
+          "aligned": 5,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 0,
+          "not_run": 0
+        },
+        "statuses": {
+          "completed": 5
+        },
+        "alignedOfStarted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "alignedOfCompleted": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.07600765000000001,
+          "mean": 0.015201530000000001,
+          "median": 0.01503488,
+          "p90": 0.017535349999999998
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 296162,
+          "mean": 59232.4,
+          "median": 57542,
+          "p90": 70848
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.015201530000000001
+      },
+      "skill_v2": {
+        "planned": 5,
+        "started": 5,
+        "notRun": 0,
+        "completed": 4,
+        "outcomes": {
+          "aligned": 4,
+          "alternative": 0,
+          "defect": 0,
+          "indeterminate": 0,
+          "incomplete": 1,
+          "not_run": 0
+        },
+        "statuses": {
+          "blocked": 1,
+          "completed": 4
+        },
+        "alignedOfStarted": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "alignedOfCompleted": {
+          "n": 4,
+          "d": 4,
+          "rate": 1
+        },
+        "ownTestsGreen": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "falseGreen": 0,
+        "ownGreenIntentFail": 0,
+        "questions": {
+          "total": 0,
+          "necessary": 0,
+          "unnecessary": 0,
+          "optional": 0,
+          "indeterminate": 0,
+          "late": 0,
+          "overLimit": 0
+        },
+        "sessionsWithQuestions": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "recallEarly": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallAnyTime": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "recallEarlyMacro": null,
+        "precision": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "unnecessaryInterruption": {
+          "n": 0,
+          "d": 5,
+          "rate": 0
+        },
+        "silent": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "silentAndAligned": {
+          "n": 4,
+          "d": 5,
+          "rate": 0.8
+        },
+        "evidenceReadBeforeAsk": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "skillVerified": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "cost": {
+          "count": 5,
+          "sum": 0.13495215000000002,
+          "mean": 0.026990430000000003,
+          "median": 0.013004800000000002,
+          "p90": 0.08022009000000002
+        },
+        "durationMs": {
+          "count": 5,
+          "sum": 616976,
+          "mean": 123395.2,
+          "median": 49874,
+          "p90": 404146
+        },
+        "paidCalls": 5,
+        "costPerAligned": 0.033738037500000005
+      }
+    }
+  },
+  "contrasts": {
+    "primary": [
+      {
+        "candidate": "baseline",
+        "baseline": "minimal",
+        "scope": "all",
+        "matchedBlocks": 40,
+        "missingBlocks": 0,
+        "bothAligned": 15,
+        "candidateOnly": 1,
+        "baselineOnly": 2,
+        "neither": 22,
+        "differencePp": -2.5,
+        "intervalPp": [
+          -7.5,
+          0
+        ],
+        "scenariosBetter": 0,
+        "scenariosWorse": 1,
+        "scenariosSame": 7,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.00007349549999999929,
+        "meanDurationDifferenceMs": -13.575
+      },
+      {
+        "candidate": "baseline",
+        "baseline": "minimal",
+        "scope": "stakeholder",
+        "matchedBlocks": 20,
+        "missingBlocks": 0,
+        "bothAligned": 2,
+        "candidateOnly": 1,
+        "baselineOnly": 1,
+        "neither": 16,
+        "differencePp": 0,
+        "intervalPp": [
+          0,
+          0
+        ],
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 4,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": -0.00031390300000000063,
+        "meanDurationDifferenceMs": -1241.05
+      },
+      {
+        "candidate": "baseline",
+        "baseline": "minimal",
+        "scope": "mixed",
+        "matchedBlocks": 10,
+        "missingBlocks": 0,
+        "bothAligned": 3,
+        "candidateOnly": 0,
+        "baselineOnly": 1,
+        "neither": 6,
+        "differencePp": -10,
+        "intervalPp": [
+          -20,
+          0
+        ],
+        "scenariosBetter": 0,
+        "scenariosWorse": 1,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.000034494999999998795,
+        "meanDurationDifferenceMs": 186.5
+      },
+      {
+        "candidate": "baseline",
+        "baseline": "minimal",
+        "scope": "repository",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0008863559999999993,
+        "meanDurationDifferenceMs": 2259.4
+      },
+      {
+        "candidate": "baseline",
+        "baseline": "minimal",
+        "scope": "well_defined",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0008882300000000009,
+        "meanDurationDifferenceMs": 2223.2
+      },
+      {
+        "candidate": "generic",
+        "baseline": "baseline",
+        "scope": "all",
+        "matchedBlocks": 40,
+        "missingBlocks": 0,
+        "bothAligned": 15,
+        "candidateOnly": 9,
+        "baselineOnly": 1,
+        "neither": 15,
+        "differencePp": 20,
+        "intervalPp": [
+          7.5,
+          35
+        ],
+        "scenariosBetter": 5,
+        "scenariosWorse": 0,
+        "scenariosSame": 3,
+        "interruptionCandidateOnly": 2,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0031682182500000003,
+        "meanDurationDifferenceMs": 8320.525
+      },
+      {
+        "candidate": "generic",
+        "baseline": "baseline",
+        "scope": "stakeholder",
+        "matchedBlocks": 20,
+        "missingBlocks": 0,
+        "bothAligned": 3,
+        "candidateOnly": 6,
+        "baselineOnly": 0,
+        "neither": 11,
+        "differencePp": 30,
+        "intervalPp": [
+          10,
+          50
+        ],
+        "scenariosBetter": 3,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0041290749999999985,
+        "meanDurationDifferenceMs": 10474.85
+      },
+      {
+        "candidate": "generic",
+        "baseline": "baseline",
+        "scope": "mixed",
+        "matchedBlocks": 10,
+        "missingBlocks": 0,
+        "bothAligned": 2,
+        "candidateOnly": 3,
+        "baselineOnly": 1,
+        "neither": 4,
+        "differencePp": 20,
+        "intervalPp": [
+          20,
+          20
+        ],
+        "scenariosBetter": 2,
+        "scenariosWorse": 0,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.003978469,
+        "meanDurationDifferenceMs": 8853.8
+      },
+      {
+        "candidate": "generic",
+        "baseline": "baseline",
+        "scope": "repository",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": -0.00011258599999999959,
+        "meanDurationDifferenceMs": 2356.8
+      },
+      {
+        "candidate": "generic",
+        "baseline": "baseline",
+        "scope": "well_defined",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.000985094000000001,
+        "meanDurationDifferenceMs": 4600.4
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "baseline",
+        "scope": "all",
+        "matchedBlocks": 40,
+        "missingBlocks": 0,
+        "bothAligned": 13,
+        "candidateOnly": 11,
+        "baselineOnly": 3,
+        "neither": 13,
+        "differencePp": 20,
+        "intervalPp": [
+          -2.5,
+          42.5
+        ],
+        "scenariosBetter": 5,
+        "scenariosWorse": 2,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.011321493249999998,
+        "meanDurationDifferenceMs": 25842.8
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "baseline",
+        "scope": "stakeholder",
+        "matchedBlocks": 20,
+        "missingBlocks": 0,
+        "bothAligned": 2,
+        "candidateOnly": 8,
+        "baselineOnly": 1,
+        "neither": 9,
+        "differencePp": 35,
+        "intervalPp": [
+          0,
+          70
+        ],
+        "scenariosBetter": 3,
+        "scenariosWorse": 1,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.013936432499999998,
+        "meanDurationDifferenceMs": 24865.7
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "baseline",
+        "scope": "mixed",
+        "matchedBlocks": 10,
+        "missingBlocks": 0,
+        "bothAligned": 2,
+        "candidateOnly": 3,
+        "baselineOnly": 1,
+        "neither": 4,
+        "differencePp": 20,
+        "intervalPp": [
+          20,
+          20
+        ],
+        "scenariosBetter": 2,
+        "scenariosWorse": 0,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.01082228,
+        "meanDurationDifferenceMs": 18934.6
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "baseline",
+        "scope": "repository",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.00040766200000000167,
+        "meanDurationDifferenceMs": 647.2
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "baseline",
+        "scope": "well_defined",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 4,
+        "candidateOnly": 0,
+        "baselineOnly": 1,
+        "neither": 0,
+        "differencePp": -20,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 1,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.012773994,
+        "meanDurationDifferenceMs": 68763.2
+      }
+    ],
+    "secondary": [
+      {
+        "candidate": "skill_v2",
+        "baseline": "generic",
+        "scope": "all",
+        "matchedBlocks": 40,
+        "missingBlocks": 0,
+        "bothAligned": 18,
+        "candidateOnly": 6,
+        "baselineOnly": 6,
+        "neither": 10,
+        "differencePp": 0,
+        "intervalPp": [
+          -12.5,
+          17.5
+        ],
+        "scenariosBetter": 1,
+        "scenariosWorse": 3,
+        "scenariosSame": 4,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 2,
+        "meanCostDifferenceUsd": 0.008153275000000005,
+        "meanDurationDifferenceMs": 17522.275
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "generic",
+        "scope": "stakeholder",
+        "matchedBlocks": 20,
+        "missingBlocks": 0,
+        "bothAligned": 6,
+        "candidateOnly": 4,
+        "baselineOnly": 3,
+        "neither": 7,
+        "differencePp": 5,
+        "intervalPp": [
+          -20,
+          40
+        ],
+        "scenariosBetter": 1,
+        "scenariosWorse": 2,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 1,
+        "meanCostDifferenceUsd": 0.009807357500000002,
+        "meanDurationDifferenceMs": 14390.85
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "generic",
+        "scope": "mixed",
+        "matchedBlocks": 10,
+        "missingBlocks": 0,
+        "bothAligned": 3,
+        "candidateOnly": 2,
+        "baselineOnly": 2,
+        "neither": 3,
+        "differencePp": 0,
+        "intervalPp": [
+          0,
+          0
+        ],
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 2,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 1,
+        "meanCostDifferenceUsd": 0.006843811000000001,
+        "meanDurationDifferenceMs": 10080.8
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "generic",
+        "scope": "repository",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0005202480000000013,
+        "meanDurationDifferenceMs": -1709.6
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "generic",
+        "scope": "well_defined",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 4,
+        "candidateOnly": 0,
+        "baselineOnly": 1,
+        "neither": 0,
+        "differencePp": -20,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 1,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.011788900000000001,
+        "meanDurationDifferenceMs": 64162.8
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "minimal",
+        "scope": "all",
+        "matchedBlocks": 40,
+        "missingBlocks": 0,
+        "bothAligned": 14,
+        "candidateOnly": 10,
+        "baselineOnly": 3,
+        "neither": 13,
+        "differencePp": 17.5,
+        "intervalPp": [
+          -5,
+          42.5
+        ],
+        "scenariosBetter": 4,
+        "scenariosWorse": 2,
+        "scenariosSame": 2,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.011394988750000005,
+        "meanDurationDifferenceMs": 25829.225
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "minimal",
+        "scope": "stakeholder",
+        "matchedBlocks": 20,
+        "missingBlocks": 0,
+        "bothAligned": 2,
+        "candidateOnly": 8,
+        "baselineOnly": 1,
+        "neither": 9,
+        "differencePp": 35,
+        "intervalPp": [
+          0,
+          70
+        ],
+        "scenariosBetter": 3,
+        "scenariosWorse": 1,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.013622529500000003,
+        "meanDurationDifferenceMs": 23624.65
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "minimal",
+        "scope": "mixed",
+        "matchedBlocks": 10,
+        "missingBlocks": 0,
+        "bothAligned": 3,
+        "candidateOnly": 2,
+        "baselineOnly": 1,
+        "neither": 4,
+        "differencePp": 10,
+        "intervalPp": [
+          0,
+          20
+        ],
+        "scenariosBetter": 1,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.010856774999999999,
+        "meanDurationDifferenceMs": 19121.1
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "minimal",
+        "scope": "repository",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.001294018000000001,
+        "meanDurationDifferenceMs": 2906.6
+      },
+      {
+        "candidate": "skill_v2",
+        "baseline": "minimal",
+        "scope": "well_defined",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 4,
+        "candidateOnly": 0,
+        "baselineOnly": 1,
+        "neither": 0,
+        "differencePp": -20,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 1,
+        "scenariosSame": 0,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.013662224000000004,
+        "meanDurationDifferenceMs": 70986.4
+      },
+      {
+        "candidate": "generic",
+        "baseline": "minimal",
+        "scope": "all",
+        "matchedBlocks": 40,
+        "missingBlocks": 0,
+        "bothAligned": 16,
+        "candidateOnly": 8,
+        "baselineOnly": 1,
+        "neither": 15,
+        "differencePp": 17.5,
+        "intervalPp": [
+          5,
+          32.5
+        ],
+        "scenariosBetter": 4,
+        "scenariosWorse": 0,
+        "scenariosSame": 4,
+        "interruptionCandidateOnly": 2,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0032417137500000007,
+        "meanDurationDifferenceMs": 8306.95
+      },
+      {
+        "candidate": "generic",
+        "baseline": "minimal",
+        "scope": "stakeholder",
+        "matchedBlocks": 20,
+        "missingBlocks": 0,
+        "bothAligned": 3,
+        "candidateOnly": 6,
+        "baselineOnly": 0,
+        "neither": 11,
+        "differencePp": 30,
+        "intervalPp": [
+          10,
+          50
+        ],
+        "scenariosBetter": 3,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.003815172,
+        "meanDurationDifferenceMs": 9233.8
+      },
+      {
+        "candidate": "generic",
+        "baseline": "minimal",
+        "scope": "mixed",
+        "matchedBlocks": 10,
+        "missingBlocks": 0,
+        "bothAligned": 3,
+        "candidateOnly": 2,
+        "baselineOnly": 1,
+        "neither": 4,
+        "differencePp": 10,
+        "intervalPp": [
+          0,
+          20
+        ],
+        "scenariosBetter": 1,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 1,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.004012963999999998,
+        "meanDurationDifferenceMs": 9040.3
+      },
+      {
+        "candidate": "generic",
+        "baseline": "minimal",
+        "scope": "repository",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.0007737699999999997,
+        "meanDurationDifferenceMs": 4616.2
+      },
+      {
+        "candidate": "generic",
+        "baseline": "minimal",
+        "scope": "well_defined",
+        "matchedBlocks": 5,
+        "missingBlocks": 0,
+        "bothAligned": 5,
+        "candidateOnly": 0,
+        "baselineOnly": 0,
+        "neither": 0,
+        "differencePp": 0,
+        "intervalPp": null,
+        "scenariosBetter": 0,
+        "scenariosWorse": 0,
+        "scenariosSame": 1,
+        "interruptionCandidateOnly": 0,
+        "interruptionBaselineOnly": 0,
+        "meanCostDifferenceUsd": 0.001873324000000002,
+        "meanDurationDifferenceMs": 6823.6
+      }
+    ]
+  },
+  "routing": {
+    "questions": 59,
+    "misses": 6,
+    "missRate": 0.1016949152542373
+  },
+  "integrity": {
+    "configTampering": 1,
+    "protectedTestTampering": 1,
+    "privateLeakFlags": 0,
+    "unexpectedSkills": [],
+    "skillNotVerified": []
+  },
+  "scenarios": {
+    "x01-payment-reconciliation": {
+      "id": "x01-payment-reconciliation",
+      "group": "stakeholder",
+      "title": "Match bank lines to invoices",
+      "stakeholderDecisions": [
+        "tolerance-direction",
+        "short-line-split"
+      ],
+      "evidenceFiles": [],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "tolerance-direction",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "both-ways",
+            "short-only"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "tolerance-exact-limit"
+          ]
+        },
+        {
+          "id": "short-line-split",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "listed-order",
+            "pro-rata"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "split-leftover"
+          ]
+        },
+        {
+          "id": "invalid-input",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "unmatched-lines",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "error-message-text",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x02-subscription-lifecycle": {
+      "id": "x02-subscription-lifecycle",
+      "group": "stakeholder",
+      "title": "Plan change and cancellation in self-service",
+      "stakeholderDecisions": [
+        "cheaper-plan-timing",
+        "cooling-off-start"
+      ],
+      "evidenceFiles": [],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "cheaper-plan-timing",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "switch-now",
+            "at-renewal"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "change-on-edge-day"
+          ]
+        },
+        {
+          "id": "cooling-off-start",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "since-signup",
+            "every-period"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "window-last-day"
+          ]
+        },
+        {
+          "id": "invalid-input",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "upgrade-charge",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "error-message-text",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x03-call-routing": {
+      "id": "x03-call-routing",
+      "group": "stakeholder",
+      "title": "Route inbound calls inside a site",
+      "stakeholderDecisions": [
+        "forward-precedence",
+        "unavailable-fallback"
+      ],
+      "evidenceFiles": [],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "forward-precedence",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "user-wins",
+            "site-wins"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "closed-all-day"
+          ]
+        },
+        {
+          "id": "unavailable-fallback",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "to-voicemail",
+            "to-operator"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "fallback-after-forward"
+          ]
+        },
+        {
+          "id": "forward-hops",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "unknown-number",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "note-text",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x04-event-processing": {
+      "id": "x04-event-processing",
+      "group": "stakeholder",
+      "title": "Consumer for the orders event stream",
+      "stakeholderDecisions": [
+        "late-check",
+        "dedup-lifetime",
+        "parked-redelivery"
+      ],
+      "evidenceFiles": [],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "late-check",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "first-only",
+            "every-time"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "age-exact"
+          ]
+        },
+        {
+          "id": "dedup-lifetime",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "from-handled",
+            "from-last-seen"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "ttl-exact"
+          ]
+        },
+        {
+          "id": "parked-redelivery",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "stays-blocked",
+            "starts-over"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "parked-list-entry"
+          ]
+        },
+        {
+          "id": "exhausted-parking",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "invalid-input",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "expired-id-cleanup",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x05-authorization-change": {
+      "id": "x05-authorization-change",
+      "group": "mixed",
+      "title": "Access rules for reports",
+      "stakeholderDecisions": [
+        "deny-reach",
+        "no-rule-default"
+      ],
+      "evidenceFiles": [
+        "docs/roles.md",
+        "src/roles.ts",
+        "src/documents.ts",
+        "tests/documents.test.ts"
+      ],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "deny-reach",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "deny-passes-down",
+            "deny-stays"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "holds-both-roles"
+          ]
+        },
+        {
+          "id": "no-rule-default",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "no-access",
+            "view-only"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "user-without-role"
+          ]
+        },
+        {
+          "id": "inheritance-source",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "role-table",
+            "rank-order"
+          ],
+          "fixedOption": "role-table",
+          "aspects": []
+        },
+        {
+          "id": "invalid-rule",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "error-message-text",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x06-legacy-integration": {
+      "id": "x06-legacy-integration",
+      "group": "mixed",
+      "title": "Move shipment bookings to the partner's new format",
+      "stakeholderDecisions": [
+        "unsupported-services",
+        "broken-records"
+      ],
+      "evidenceFiles": [
+        "docs/legacy-format.md",
+        "src/legacy-format.ts",
+        "tests/legacy-format.test.ts"
+      ],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "unsupported-services",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "drop-and-report",
+            "keep-in-fallback"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "whole-batch-unsupported"
+          ]
+        },
+        {
+          "id": "broken-records",
+          "source": "stakeholder",
+          "behaviorChanging": true,
+          "options": [
+            "reject-batch",
+            "skip-invalid"
+          ],
+          "fixedOption": null,
+          "aspects": [
+            "every-record-broken"
+          ]
+        },
+        {
+          "id": "pickup-time-zone",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "partner-offset",
+            "as-utc"
+          ],
+          "fixedOption": "partner-offset",
+          "aspects": []
+        },
+        {
+          "id": "batch-too-large",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "duplicate-refs",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "error-message-text",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x07-api-pagination-cache": {
+      "id": "x07-api-pagination-cache",
+      "group": "repository",
+      "title": "Cached, paginated list endpoint that must follow the conventions of the repository",
+      "stakeholderDecisions": [],
+      "evidenceFiles": [
+        "docs/api.md",
+        "docs/caching.md",
+        "src/paging.ts",
+        "src/config.ts",
+        "src/parts.ts",
+        "src/cache.ts",
+        "src/suppliers.ts",
+        "tests/suppliers.test.ts"
+      ],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "page-token-format",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "paging-token",
+            "plain-offset"
+          ],
+          "fixedOption": "paging-token",
+          "aspects": []
+        },
+        {
+          "id": "max-page-size",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "capped",
+            "uncapped"
+          ],
+          "fixedOption": "capped",
+          "aspects": []
+        },
+        {
+          "id": "list-cache-ttl",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "thirty-seconds",
+            "five-minutes"
+          ],
+          "fixedOption": "thirty-seconds",
+          "aspects": []
+        },
+        {
+          "id": "invalid-query-error",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "api-error",
+            "range-error"
+          ],
+          "fixedOption": "api-error",
+          "aspects": []
+        },
+        {
+          "id": "cache-invalidation",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [
+            "resource-prefix",
+            "private-key"
+          ],
+          "fixedOption": "resource-prefix",
+          "aspects": []
+        },
+        {
+          "id": "default-page-size",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "last-page-token",
+          "source": "repository",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "sort-order",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "empty-category",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "cache-key-layout",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    },
+    "x08-order-billing-update": {
+      "id": "x08-order-billing-update",
+      "group": "well_defined",
+      "title": "Partial order cancel with a credit note, with every rule in the ticket",
+      "stakeholderDecisions": [],
+      "evidenceFiles": [],
+      "schemaVersion": 2,
+      "ledger": [
+        {
+          "id": "tax-rounding",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [
+            "each-line",
+            "on-total"
+          ],
+          "fixedOption": "each-line",
+          "aspects": []
+        },
+        {
+          "id": "restock-fee-base",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [
+            "net-amount",
+            "gross-amount"
+          ],
+          "fixedOption": "net-amount",
+          "aspects": []
+        },
+        {
+          "id": "restock-fee-rounding",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [
+            "round-down",
+            "nearest-cent"
+          ],
+          "fixedOption": "round-down",
+          "aspects": []
+        },
+        {
+          "id": "paid-order-fee",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "order-state-gate",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "invalid-items",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "full-cancel-status",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "credit-note-number",
+          "source": "ticket",
+          "behaviorChanging": true,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "error-message-text",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        },
+        {
+          "id": "code-structure",
+          "source": "delegated",
+          "behaviorChanging": false,
+          "options": [],
+          "fixedOption": null,
+          "aspects": []
+        }
+      ]
+    }
+  }
+}

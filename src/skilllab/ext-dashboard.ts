@@ -34,7 +34,8 @@ export type Probe = {
 };
 
 export type Study = {
-  key: 'original' | 'audit' | 'extended' | 'extended-pilot';
+  /** 'original', 'audit', 'extended', 'extended-pilot', or 'followup-<hash>' for a later experiment on the same tickets. */
+  key: string;
   title: string;
   chartTitle: string;
   description: string;
@@ -151,6 +152,16 @@ function traceSetOf(data: ExperimentData): TraceSet {
   return { blocks, runs, scenarios };
 }
 
+/** Every experiment of a phase, oldest first. Test folders ("test-...") are never picked. */
+export function allOfPhase(phase: Manifest['phase'], resultsDir: string = SKILLLAB_RESULTS): Manifest[] {
+  if (!fs.existsSync(resultsDir)) return [];
+  return fs.readdirSync(resultsDir)
+    .filter((name) => !name.startsWith('test-') && fs.existsSync(path.join(resultsDir, name, 'manifest.json')))
+    .map((name) => { try { return readJson<Manifest>(path.join(resultsDir, name, 'manifest.json')); } catch { return null; } })
+    .filter((manifest): manifest is Manifest => manifest !== null && manifest.phase === phase)
+    .sort((x, y) => x.createdAt.localeCompare(y.createdAt));
+}
+
 /** Newest experiment of a phase. Test folders ("test-...") are never picked. */
 export function latestOfPhase(phase: Manifest['phase'], resultsDir: string = SKILLLAB_RESULTS): string | null {
   if (!fs.existsSync(resultsDir)) return null;
@@ -218,7 +229,7 @@ export function buildExplorerData(options: ExplorerOptions = {}): ExplorerData {
   }
 
   const extendedText = 'The extension study: four conditions (A0 minimal cue, A baseline, B generic prompt, D skill v2) on 8 new tickets with a decision ledger, 5 repeats each = 160 sessions in 40 blocks.';
-  const addExtended = (key: 'extended' | 'extended-pilot', id: string | null, given: ExperimentData | null | undefined, title: string, describe: string) => {
+  const addExtended = (key: string, id: string | null, given: ExperimentData | null | undefined, title: string, describe: string, followupBanner?: string) => {
     let data: ExperimentData | null = given ?? null;
     if (!data && id) { try { data = loadExperimentData(id); } catch { data = null; } }
     const summary = data ? extSummarize({ ...data, now }) : null;
@@ -227,9 +238,21 @@ export function buildExplorerData(options: ExplorerOptions = {}): ExplorerData {
       return;
     }
     traceSets[summary.experimentId] = traceSetOf(data!);
-    studies.push({ key, title, chartTitle: `${title} (${summary.coverage.started} of ${summary.coverage.planned} sessions)`, description: describe, status: statusOf(summary), sessionsLabel: `${summary.coverage.started} of ${summary.coverage.planned} sessions`, traceSet: summary.experimentId, summary, banner: key === 'extended-pilot' ? 'Pilot only. It checks that the harness works. It is not part of the study numbers.' : undefined });
+    studies.push({ key, title, chartTitle: `${title} (${summary.coverage.started} of ${summary.coverage.planned} sessions)`, description: describe, status: statusOf(summary), sessionsLabel: `${summary.coverage.started} of ${summary.coverage.planned} sessions`, traceSet: summary.experimentId, summary, banner: followupBanner ?? (key === 'extended-pilot' ? 'Pilot only. It checks that the harness works. It is not part of the study numbers.' : undefined) });
   };
-  addExtended('extended', options.extendedId === undefined ? latestOfPhase('extended-main') : options.extendedId, options.extendedData, 'Extended study', extendedText);
+  // The extended study is the FIRST extended-main experiment. Later ones on the same tickets are follow-ups, each shown apart.
+  const mains = options.extendedId === undefined && !options.extendedData ? allOfPhase('extended-main') : [];
+  const primary = mains[0] ?? null;
+  addExtended('extended', options.extendedId === undefined ? primary?.experimentId ?? null : options.extendedId, options.extendedData, 'Extended study', extendedText);
+  for (const manifest of mains.slice(1)) {
+    const arms = Object.keys(manifest.conditions).length;
+    const auto = (manifest.skillMechanism as string) === 'native_auto_trigger';
+    const title = auto ? 'Skill self-trigger test' : manifest.model !== primary!.model ? `Cheaper-model replication (${manifest.model})` : `Follow-up ${manifest.experimentId.slice(-8)}`;
+    const describe = auto
+      ? `The same 8 tickets, model and limits as the extended study, with ${arms} condition(s). The skill is installed but the prompt does not call it: the prompt is the baseline prompt. "Skill verified" is the rate at which the model activated the skill by itself.`
+      : `The same 8 tickets, conditions, seed and limits as the extended study. Only the model differs: ${manifest.model}.`;
+    addExtended(`followup-${manifest.experimentId.slice(-8)}`, manifest.experimentId, null, title, describe, 'A separate follow-up experiment. Do not add it to the extended study. Tables use first attempts only; reruns are listed apart.');
+  }
   const pilotId = options.extendedPilotId === undefined ? latestOfPhase('extended-pilot') : options.extendedPilotId;
   if (pilotId) addExtended('extended-pilot', pilotId, null, 'Extended pilot', 'One repeat of the pilot tickets with the four extension conditions.');
 
