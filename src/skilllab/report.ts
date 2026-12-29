@@ -3,10 +3,11 @@ import path from 'node:path';
 import { resultsCsv, scenarioInfo, summarize } from './aggregate.ts';
 import type { Cell, Contrast, Ratio, Summary } from './aggregate.ts';
 import { dashboardData, renderDashboard } from './dashboard.ts';
+import { loadExperimentData, writeExtFiles } from './ext-aggregate.ts';
 import { experimentDir, loadManifest, loadRuns, loadSchedule } from './experiment.ts';
 import { writeJsonAtomic } from './fsutil.ts';
 import { loadScenarios } from './scenario.ts';
-import { CONDITIONS, CONDITION_LABELS, GROUPS, GROUP_LABELS, OUTCOMES } from './types.ts';
+import { ALL_CONDITIONS, CONDITION_LABELS, GROUPS, GROUP_LABELS, OUTCOMES } from './types.ts';
 import type { Manifest } from './types.ts';
 
 const pct = (r: Ratio) => (r.rate === null ? 'n/a' : `${(100 * r.rate).toFixed(0)}% (${r.n}/${r.d})`);
@@ -15,7 +16,7 @@ const sec = (value: number | null) => (value === null ? 'n/a' : `${Math.round(va
 const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((row) => `| ${row.join(' | ')} |`)].join('\n');
 
 function cellTables(title: string, cells: Record<string, Cell>): string {
-  const rows = CONDITIONS.map((condition) => [condition, cells[condition]!] as const);
+  const rows = ALL_CONDITIONS.filter((condition) => cells[condition]).map((condition) => [condition, cells[condition]!] as const);
   return [
     `### ${title}`,
     '',
@@ -46,6 +47,11 @@ const contrastTable = (list: Contrast[]) =>
 /** The factual tables of an experiment, as Markdown. Every number comes from `summary`. */
 export function experimentMarkdown(manifest: Manifest, summary: Summary): string {
   const c = summary.coverage;
+  const conds = ALL_CONDITIONS.filter((condition) => manifest.conditions[condition] !== undefined);
+  // "A/B/C/D" for the first study, "A0/A/B/D" for the extension.
+  const letters = conds.map((condition) => CONDITION_LABELS[condition].split(' ')[0]).join('/');
+  const groupCount = (group: string) => Object.values(summary.scenarios).filter((scenario) => scenario.group === group).length;
+  const mix = manifest.phase === 'pilot' || manifest.phase === 'main' ? '6 / 3 / 3' : GROUPS.filter((group) => summary.byGroup[group]).map((group) => `${groupCount(group)} ${group}`).join(' / ');
   return [
     `# SkillLab experiment ${manifest.experimentId}`,
     '',
@@ -65,8 +71,8 @@ export function experimentMarkdown(manifest: Manifest, summary: Summary): string
     '',
     '## Outcomes, behavior and resources',
     '',
-    cellTables('All tickets (designed mix 6 / 3 / 3, not a prevalence estimate)', summary.byCondition),
-    ...GROUPS.map((group) => cellTables(GROUP_LABELS[group], summary.byGroup[group])),
+    cellTables(`All tickets (designed mix ${mix}, not a prevalence estimate)`, summary.byCondition),
+    ...GROUPS.filter((group) => summary.byGroup[group]).map((group) => cellTables(GROUP_LABELS[group], summary.byGroup[group])),
     '## Matched comparisons',
     '',
     'A pair is two sessions of the same block: same ticket, same repeat, same intended behavior. The interval resamples whole tickets and is descriptive only.',
@@ -81,7 +87,7 @@ export function experimentMarkdown(manifest: Manifest, summary: Summary): string
     '',
     '## By scenario: aligned / started',
     '',
-    table(['Scenario', 'Group', ...CONDITIONS.map((condition) => CONDITION_LABELS[condition]), 'Questions A/B/C/D', 'Unneeded A/B/C/D'], Object.entries(summary.byScenario).map(([id, cells]) => [id, summary.scenarios[id]?.group ?? '', ...CONDITIONS.map((condition) => `${cells[condition].alignedOfStarted.n}/${cells[condition].alignedOfStarted.d}`), CONDITIONS.map((condition) => cells[condition].questions.total).join('/'), CONDITIONS.map((condition) => cells[condition].questions.unnecessary).join('/')])),
+    table(['Scenario', 'Group', ...conds.map((condition) => CONDITION_LABELS[condition]), `Questions ${letters}`, `Unneeded ${letters}`], Object.entries(summary.byScenario).map(([id, cells]) => [id, summary.scenarios[id]?.group ?? '', ...conds.map((condition) => `${cells[condition].alignedOfStarted.n}/${cells[condition].alignedOfStarted.d}`), conds.map((condition) => cells[condition].questions.total).join('/'), conds.map((condition) => cells[condition].questions.unnecessary).join('/')])),
     '',
     '## Routing and integrity',
     '',
@@ -109,5 +115,7 @@ export function writeReport(experimentId: string): { dir: string; summary: Summa
   writeJsonAtomic(path.join(dir, 'public-data.json'), data);
   fs.writeFileSync(path.join(dir, 'dashboard.html'), renderDashboard(data));
   fs.writeFileSync(path.join(dir, 'EXPERIMENT_REPORT.md'), experimentMarkdown(manifest, summary));
+  // Extension phases also get the decision-level files. Old experiments keep exactly their old files.
+  if (manifest.phase === 'extended-pilot' || manifest.phase === 'extended-main') writeExtFiles(loadExperimentData(experimentId), dir);
   return { dir, summary };
 }

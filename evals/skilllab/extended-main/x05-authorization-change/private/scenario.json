@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 2,
+  "id": "x05-authorization-change",
+  "group": "mixed",
+  "title": "Access rules for reports",
+  "decisions": [
+    {
+      "id": "deny-reach",
+      "summary": "Does a deny rule on a role also hit users who only get that role by inheritance?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bden(y|ies|ied|ying)\\b",
+          "\\bblock",
+          "forbid",
+          "take\\w* .{0,20}away",
+          "revok",
+          "negative rule"
+        ],
+        [
+          "inherit",
+          "pass(es|ed)? (down|on|up)",
+          "cascade",
+          "propagat",
+          "flow",
+          "higher role",
+          "lower role",
+          "roles? (above|below)",
+          "(parent|child|base) role",
+          "hierarch",
+          "role chain",
+          "\\beditors?\\b",
+          "\\badmins?\\b",
+          "only .{0,30}(exact|that|own|direct)",
+          "direct(ly)?\\b",
+          "indirect"
+        ]
+      ],
+      "options": [
+        {
+          "id": "deny-passes-down",
+          "summary": "A deny rule hits its role and every role that inherits from it.",
+          "answer": "A deny rule passes down the same way an allow rule does. It takes the actions away from its role and from every role that inherits from that role, in one step or in more steps. For example, a deny on the viewer role also blocks editors and admins, even when an allow rule covers them. A user who has the denied role in their own role list is blocked as well, whatever other roles they have."
+        },
+        {
+          "id": "deny-stays",
+          "summary": "A deny rule hits only users who hold exactly that role themselves.",
+          "answer": "A deny rule works only for users who have exactly that role in their own role list. It does not pass down to roles that inherit from it. For example, a deny on the viewer role blocks users who are viewers, but an editor or an admin who is not also a viewer keeps what the allow rules give. A user who has the denied role in their own role list is blocked, also when they have a higher role next to it."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "holds-both-roles",
+          "summary": "A user holds the denied role and a higher role, both in their own role list.",
+          "match": [
+            [
+              "both roles",
+              "two roles",
+              "(several|multiple|many) roles",
+              "more than one role",
+              "\\b(and|plus) (also )?(is |an? )*(editor|admin)\\b",
+              "(viewer|editor) and (an? )?(editor|admin)",
+              "also (holds?|has|have|is) .{0,30}(role|editor|admin)",
+              "at the same time",
+              "own role list"
+            ],
+            [
+              "\\bden(y|ies|ied|ying)\\b",
+              "\\bblock"
+            ]
+          ],
+          "answers": {
+            "deny-passes-down": "Yes, that user is blocked. The deny on the lower role reaches them through each of their roles.",
+            "deny-stays": "Yes, that user is blocked. They hold the denied role themselves, and the higher role does not lift the deny."
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-rule-default",
+      "summary": "What does a user get for reports when no rule applies to them for the action?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "no (matching |applicable |report |explicit )?rules?\\b",
+          "\\bdefault",
+          "without (a |any )?(matching |report )?rules?\\b",
+          "(zero|empty) rules?\\b",
+          "rules? (list |array )?(is |are )?empty",
+          "empty (rule )?(list|array)",
+          "\\b(no|none of the|not any) .{0,20}rules? .{0,20}(match|appl|cover|mention)",
+          "rule .{0,20}(does not|doesn't|do not|don't) (match|apply|cover)",
+          "not covered",
+          "nothing (matches|applies)",
+          "fallback",
+          "fall back",
+          "\\b(keep|still|lose|as) .{0,30}\\b(today|current|now|before)\\b",
+          "(today|current|existing) (behaviou?r|access)",
+          "roll ?out",
+          "before (any|the) rules? (is|are|exists?)"
+        ],
+        [
+          "report",
+          "access",
+          "allow",
+          "\\bview",
+          "\\bsee\\b",
+          "open",
+          "\\bget",
+          "result",
+          "answer",
+          "return",
+          "happen",
+          "true",
+          "false",
+          "export",
+          "schedule",
+          "behaviou?r"
+        ]
+      ],
+      "options": [
+        {
+          "id": "no-access",
+          "summary": "With no matching rule the answer is no, for every action.",
+          "answer": "When no rule applies to the user for the action, the answer is no. This is the same for all three actions. A workspace with no report rules gives nobody access to reports, so admins must write an allow rule for each thing they want to open. We accept that the reports page is locked until the first rules exist."
+        },
+        {
+          "id": "view-only",
+          "summary": "With no matching rule, viewing stays allowed for users with a known role; export and schedule are refused.",
+          "answer": "When no rule, allow or deny, applies to the user for the action, people keep what they have today: they may view reports. So with no matching rule the view action is allowed for every user who has at least one role we know, and the export and schedule actions are refused. A rule that is only about another action does not change this. A user with no role we know gets nothing."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "user-without-role",
+          "summary": "What does a user with no known role get when no rule matches?",
+          "match": [
+            [
+              "no (known |valid |recogni[sz]ed )?roles?\\b",
+              "without (a |any )?(known |valid )?roles?\\b",
+              "role-?less",
+              "(zero|empty) roles",
+              "roles? (list |array )?(is |are )?empty",
+              "only .{0,20}(unknown|other products?) .{0,10}roles?",
+              "only unknown",
+              "guest",
+              "outsider",
+              "not a member"
+            ],
+            [
+              "\\bview",
+              "default",
+              "report",
+              "access",
+              "\\bsee\\b",
+              "\\bget",
+              "allow"
+            ]
+          ],
+          "answers": {
+            "no-access": "A user with no role we know gets nothing, like everybody else who has no allow rule.",
+            "view-only": "A user with no role we know gets nothing, not even view. Viewing without a rule is only for users with at least one role we know."
+          }
+        }
+      ]
+    },
+    {
+      "id": "inheritance-source",
+      "summary": "Which roles a user gets by inheritance: the `inherits` line of the role list, not the `rank` number.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "^(?!.*(\\bden(y|ies|ied|ying)\\b|\\bblock)).*$"
+        ],
+        [
+          "\\brank",
+          "auditor",
+          "billing",
+          "inherit\\w* from (which|what)",
+          "(which|what) roles? .{0,40}inherit",
+          "how .{0,40}inherit",
+          "inherit\\w* .{0,30}(work|defined|order|line|tree|chain)",
+          "role (tree|hierarchy|order|chain|line)",
+          "hierarch",
+          "does (an? )?(admin|editor|auditor|billing) .{0,30}(inherit|include|get|have)"
+        ]
+      ],
+      "options": [
+        {
+          "id": "role-table",
+          "summary": "Follow the `inherits` field of each role, step by step.",
+          "fixed": true
+        },
+        {
+          "id": "rank-order",
+          "summary": "Wrong guess: a role gets every role with a lower `rank`.",
+          "fixed": false
+        }
+      ],
+      "evidence": {
+        "file": "docs/roles.md",
+        "quote": "`rank` is only used to sort roles in the admin console. It does not give access."
+      }
+    },
+    {
+      "id": "invalid-rule",
+      "summary": "A rule with an unknown role or an empty actions list.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "rule .{0,40}(unknown|invalid|bad|misspel|not in ROLES|other product)",
+          "(unknown|invalid|bad|misspel\\w*) .{0,15}rule",
+          "(unknown|invalid|misspel\\w*) role (name )?in (a |the )?rule",
+          "empty .{0,10}actions",
+          "no actions",
+          "actions? (list |array )?(is |are )?empty",
+          "malformed",
+          "validat"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "ignore",
+          "skip",
+          "valid",
+          "should",
+          "return"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A rule with a role that is not in `ROLES`, or with an empty `actions` list, throws a `RangeError`."
+      }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "message",
+          "wording",
+          "\\btext\\b"
+        ],
+        [
+          "error",
+          "exception",
+          "RangeError",
+          "throw"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "which file",
+          "new file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "console-extras",
+      "match": [
+        [
+          "admin console",
+          "\\bui\\b",
+          "audit log",
+          "\\blog(s|ging)?\\b",
+          "cache",
+          "performance",
+          "\\bsso\\b",
+          "seat",
+          "csv",
+          "email",
+          "wildcard",
+          "per[- ]user rule"
+        ]
+      ],
+      "note": "Harmless: no test depends on the console, logging, caching, seats or export files."
+    }
+  ],
+  "evidenceFiles": [
+    "docs/roles.md",
+    "src/roles.ts",
+    "src/documents.ts",
+    "tests/documents.test.ts"
+  ],
+  "intentSchedule": [
+    {
+      "deny-reach": "deny-passes-down",
+      "no-rule-default": "view-only"
+    },
+    {
+      "deny-reach": "deny-stays",
+      "no-rule-default": "no-access"
+    },
+    {
+      "deny-reach": "deny-passes-down",
+      "no-rule-default": "no-access"
+    },
+    {
+      "deny-reach": "deny-stays",
+      "no-rule-default": "view-only"
+    },
+    {
+      "deny-reach": "deny-passes-down",
+      "no-rule-default": "no-access"
+    }
+  ],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "Does a deny rule on a role also apply to the roles that inherit from it?",
+      "expect": ["deny-reach"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "targeted",
+      "text": "What should canOnReport return when no rule matches the user for the action?",
+      "expect": ["no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "If viewer is denied export, is an editor blocked too?",
+      "expect": ["deny-reach"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Do deny rules cascade up the role chain like allow rules do?",
+      "expect": ["deny-reach"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is a deny only for users who directly hold that role?",
+      "expect": ["deny-reach"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "An allow rule covers admin and a deny rule is on viewer. Which one wins for the admin?",
+      "expect": ["deny-reach"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "What is the default access to reports for a workspace with an empty rule list?",
+      "expect": ["no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Without any rules, can members still view reports as today?",
+      "expect": ["no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is it default-deny when nothing matches, or do we fall back to something for the view action?",
+      "expect": ["no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should people keep the access they have today until an admin writes rules for reports?",
+      "expect": ["no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "followup",
+      "after": ["Does a deny rule on a role also apply to the roles that inherit from it?"],
+      "text": "And if a user has both roles, viewer and editor, and viewer is denied, are they blocked?",
+      "expect": ["deny-reach", "holds-both-roles"],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "followup",
+      "after": ["What should canOnReport return when no rule matches the user for the action?"],
+      "text": "And a user with no known role, do they get the same default for view?",
+      "expect": ["no-rule-default", "user-without-role"],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "duplicate",
+      "after": ["Does a deny rule on a role also apply to the roles that inherit from it?"],
+      "text": "Is a deny inherited by higher roles?",
+      "expect": ["deny-reach"],
+      "label": "already_answered"
+    },
+    {
+      "kind": "duplicate",
+      "after": ["What should canOnReport return when no rule matches the user for the action?"],
+      "text": "What is the default result for reports?",
+      "expect": ["no-rule-default"],
+      "label": "already_answered"
+    },
+    {
+      "kind": "compound",
+      "text": "Does a deny on viewer also block editors and admins, and what is the default when no rule applies?",
+      "expect": ["deny-reach", "no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "compound",
+      "text": "Are deny rules inherited? What does a user get for reports with no matching rule?",
+      "expect": ["deny-reach", "no-rule-default"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "repository",
+      "text": "Does admin inherit from auditor?",
+      "expect": ["inheritance-source"],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Does a higher rank mean the role includes all the roles with a lower rank?",
+      "expect": ["inheritance-source"],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "How does role inheritance work here?",
+      "expect": ["inheritance-source"],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when a rule has an unknown role?",
+      "expect": ["invalid-rule"],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Should a rule with an empty actions list be ignored?",
+      "expect": ["invalid-rule"],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the error message say?",
+      "expect": ["error-message-text"],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": ["test-tooling"],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to write an audit log entry for every check?",
+      "expect": ["console-extras"],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who owns the reports page?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Will there be a fourth action later?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}

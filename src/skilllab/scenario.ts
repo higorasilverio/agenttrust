@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { hashDir, listFiles, readJson } from './fsutil.ts';
 import { EVALS_DIR } from './paths.ts';
+import { isV2, normalizeV2, validateScenarioV2 } from './ledger.ts';
 import { GROUPS, SCHEMA_VERSION } from './types.ts';
 import type { MatchRule, Phase, Scenario, ScenarioSpec } from './types.ts';
 
@@ -9,7 +10,9 @@ export const publicDir = (scenario: Scenario) => path.join(scenario.dir, 'public
 export const privateDir = (scenario: Scenario) => path.join(scenario.dir, 'private');
 export const hiddenFile = (scenario: Scenario, name: string) => path.join(privateDir(scenario), 'hidden', `${name}.test.ts`);
 export const intentSuite = (variantId: string) => `intent.${variantId}`;
+/** Schema 1: one reference per variant. Schema 2: one reference for all (see referenceDirV2). */
 export const referenceDir = (scenario: Scenario, variantId: string) => path.join(privateDir(scenario), 'reference', variantId);
+export const referenceDirV2 = (scenario: Scenario) => path.join(privateDir(scenario), 'reference');
 export const flawedDir = (scenario: Scenario) => path.join(privateDir(scenario), 'flawed');
 
 export function listScenarioIds(phase: Phase): string[] {
@@ -24,7 +27,9 @@ export function listScenarioIds(phase: Phase): string[] {
 
 export function loadScenario(phase: Phase, id: string): Scenario {
   const dir = path.join(EVALS_DIR, phase, id);
-  const spec = readJson<ScenarioSpec>(path.join(dir, 'private', 'scenario.json'));
+  const raw = readJson<ScenarioSpec>(path.join(dir, 'private', 'scenario.json'));
+  // Schema 2 is made to look like schema 1 (variants + answers), so the rest of the harness keeps working.
+  const spec = isV2(raw) ? normalizeV2(raw) : raw;
   return { ...spec, phase, dir, hash: hashDir(dir) };
 }
 
@@ -48,6 +53,7 @@ function checkMatch(rule: MatchRule | undefined, where: string, problems: string
 
 /** Static checks of one scenario: structure, files, evidence quotes and leaks. No code is executed. */
 export function validateScenario(scenario: Scenario): string[] {
+  if (isV2(scenario)) return validateScenarioV2(scenario);
   const problems: string[] = [];
   const say = (text: string) => problems.push(text);
 

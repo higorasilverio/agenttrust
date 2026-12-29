@@ -7,7 +7,7 @@ import { runDir } from './experiment.ts';
 import { listFiles } from './fsutil.ts';
 import { SL_EVAL, SL_LAB } from './paths.ts';
 import { publicDir } from './scenario.ts';
-import { CONDITIONS, CONDITION_LABELS, GROUP_LABELS } from './types.ts';
+import { ALL_CONDITIONS, CONDITION_LABELS, GROUPS, GROUP_LABELS } from './types.ts';
 import type { Manifest, RunResult, Scenario } from './types.ts';
 
 const MAX_FILE = 12_000;
@@ -36,9 +36,10 @@ export function dashboardData(manifest: Manifest, summary: Summary | null, runs:
     generatedAt: new Date().toISOString(),
     manifest: { ...manifest, environment: Object.fromEntries(Object.entries(manifest.environment).map(([key, value]) => [key, sanitize(value)])) },
     summary,
-    conditions: Object.fromEntries(CONDITIONS.map((condition) => [condition, { label: CONDITION_LABELS[condition], prompt: initialPrompt(condition, manifest.limits, manifest.skillMechanism) }])),
-    skills: Object.fromEntries((['skill_v1', 'skill_v2'] as const).map((condition) => [condition, fs.readFileSync(skillFile(condition)!, 'utf8')])),
-    groups: GROUP_LABELS,
+    conditions: Object.fromEntries(ALL_CONDITIONS.filter((condition) => manifest.conditions[condition] !== undefined).map((condition) => [condition, { label: CONDITION_LABELS[condition], prompt: initialPrompt(condition, manifest.limits, manifest.skillMechanism) }])),
+    skills: Object.fromEntries((['skill_v1', 'skill_v2'] as const).filter((condition) => manifest.conditions[condition] !== undefined).map((condition) => [condition, fs.readFileSync(skillFile(condition)!, 'utf8')])),
+    // "mixed" is listed only when a scenario has it, so old dashboards keep their shape.
+    groups: Object.fromEntries(GROUPS.filter((group) => group !== 'mixed' || scenarios.some((scenario) => scenario.group === 'mixed')).map((group) => [group, GROUP_LABELS[group]])),
     scenarios: Object.fromEntries(
       scenarios.map((scenario) => [
         scenario.id,
@@ -234,7 +235,8 @@ function versions() {
   const c = hasData ? S.contrasts.primary.find((k) => k.candidate === 'skill_v2' && k.baseline === 'skill_v1' && k.scope === 'all') : null;
   if (c && c.matchedBlocks) html += '<p><b>' + c.matchedBlocks + '</b> matched blocks. v2 aligned where v1 did not: <b>' + c.candidateOnly + '</b>. v1 aligned where v2 did not: <b>' + c.baselineOnly + '</b>. Both: ' + c.bothAligned + '. Neither: ' + c.neither + '.<br>Unneeded question only in v2: ' + c.interruptionCandidateOnly + '. Only in v1: ' + c.interruptionBaselineOnly + '. Mean cost change: ' + (c.meanCostDifferenceUsd === null ? 'n/a' : (c.meanCostDifferenceUsd >= 0 ? '+' : '-') + usd(Math.abs(c.meanCostDifferenceUsd))) + '. Mean time change: ' + (c.meanDurationDifferenceMs === null ? 'n/a' : Math.round(c.meanDurationDifferenceMs / 1000) + ' s') + '.</p><p class="hint">v2 differs from v1 in several lines at once. This compares two whole versions. It does not prove which line made the difference.</p>';
   else html += pending();
-  html += '<details><summary>Text change, v1 to v2</summary><pre>' + esc(diffLines(D.skills.skill_v1, D.skills.skill_v2)) + '</pre></details>';
+  if (D.skills.skill_v1 && D.skills.skill_v2) html += '<details><summary>Text change, v1 to v2</summary><pre>' + esc(diffLines(D.skills.skill_v1, D.skills.skill_v2)) + '</pre></details>';
+  else html = '<p><small>This experiment runs only one skill version. There is no version comparison.</small></p>';
   $('versions').innerHTML = html;
 }
 

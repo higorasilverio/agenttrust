@@ -26,6 +26,10 @@ jobs:
         run: |
           mkdir _site
           cp results/dashboard.html _site/index.html
+      - name: Add the SkillLab (v2) dashboard at /skilllab/
+        run: |
+          mkdir _site/skilllab
+          cp results/skilllab/main-2026-12-29-db65980d/dashboard.html _site/skilllab/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

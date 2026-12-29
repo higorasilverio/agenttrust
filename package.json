@@ -19,7 +19,9 @@
     "skilllab:run": "node src/skilllab/cli.ts run",
     "skilllab:resume": "node src/skilllab/cli.ts resume",
     "skilllab:report": "node src/skilllab/cli.ts report",
-    "skilllab:compare": "node src/skilllab/cli.ts compare"
+    "skilllab:compare": "node src/skilllab/cli.ts compare",
+    "skilllab:trace": "node src/skilllab/cli.ts trace",
+    "skilllab:explorer": "node src/skilllab/cli.ts explorer"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

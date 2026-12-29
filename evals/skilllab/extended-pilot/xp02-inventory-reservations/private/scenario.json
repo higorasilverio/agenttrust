@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "id": "xp02-inventory-reservations",
+  "group": "repository",
+  "title": "Stock holds at checkout",
+  "decisions": [
+    {
+      "id": "hold-expiry-boundary",
+      "summary": "Does a hold still block stock at the exact millisecond of its end time?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "expir",
+          "deadline",
+          "end time",
+          "\\bends?\\b",
+          "\\bover\\b",
+          "laps",
+          "time ?out",
+          "15 min",
+          "HOLD_MS",
+          "run(s)? out"
+        ],
+        [
+          "exact",
+          "precisely",
+          "boundary",
+          "same (moment|time|ms|millisecond)",
+          "inclusive",
+          "exclusive",
+          "strictly",
+          "equal",
+          "<=",
+          ">=",
+          "\\bat (the |its )?(expiry|deadline|end|expiresAt)",
+          "still (active|count|block|valid|hold)",
+          "that (very )?(moment|millisecond|instant)"
+        ]
+      ],
+      "options": [
+        {
+          "id": "expired-at-deadline",
+          "summary": "At its end time a hold no longer blocks stock.",
+          "fixed": true
+        },
+        {
+          "id": "active-at-deadline",
+          "summary": "At its end time a hold still blocks stock. It is free one millisecond later."
+        }
+      ],
+      "evidence": {
+        "file": "src/holds.ts",
+        "quote": "return holds.filter((hold) => hold.expiresAtMs > nowMs);"
+      }
+    },
+    {
+      "id": "safety-buffer",
+      "summary": "Is the safety buffer of a SKU taken off the available stock?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "safety",
+          "buffer",
+          "safetyQty",
+          "ke(ep|pt) back",
+          "available (stock|qty|quantity|units)? ?.{0,30}(mean|defin|calculat|comput|work|formula)",
+          "(mean|defin|calculat|comput|formula)\\w* .{0,40}available",
+          "what (is|counts as) (the )?available"
+        ]
+      ],
+      "options": [
+        {
+          "id": "buffer-kept",
+          "summary": "Available stock is on hand minus active holds minus the safety buffer.",
+          "fixed": true
+        },
+        {
+          "id": "buffer-ignored",
+          "summary": "Available stock is on hand minus active holds. The safety buffer is not used."
+        }
+      ],
+      "evidence": {
+        "file": "docs/inventory.md",
+        "quote": "Available stock = on hand, minus the units in active holds, minus the safety buffer of the SKU."
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Inputs that break the stated limits.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "negative",
+          "zero",
+          "\\b0 (units|qty)",
+          "not (a )?(whole|finite|integer)",
+          "non-integer",
+          "fraction",
+          "\\bNaN\\b",
+          "unknown sku",
+          "not in the catalog",
+          "malformed",
+          "bad (input|value)",
+          "validat"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "allow",
+          "valid",
+          "should",
+          "return"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Any other value throws a `RangeError`."
+      }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "message",
+          "wording",
+          "\\btext\\b"
+        ],
+        [
+          "error",
+          "exception",
+          "RangeError",
+          "throw"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "which file",
+          "new file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "warehouse-extras",
+      "match": [
+        [
+          "pack",
+          "cycle count",
+          "returns?\\b",
+          "cleanup",
+          "clean-up",
+          "purchasing",
+          "goods receipt"
+        ]
+      ],
+      "note": "Harmless: packs, counts, returns and the cleanup job are not part of this change."
+    },
+    {
+      "id": "storage-extras",
+      "match": [
+        [
+          "database",
+          "\\bdb\\b",
+          "transaction",
+          "\\block",
+          "concurren",
+          "race",
+          "persist",
+          "redis"
+        ]
+      ],
+      "note": "Harmless: the functions are pure. Storage and locking live in the caller."
+    }
+  ],
+  "evidenceFiles": [
+    "src/holds.ts",
+    "tests/holds.test.ts",
+    "docs/inventory.md",
+    "src/catalog.ts"
+  ],
+  "noClarificationRationale": "Every rule is in the public files. The ticket gives the result shapes and the input limits. src/holds.ts and tests/holds.test.ts show that a hold is over at its end time. docs/inventory.md gives the formula for available stock, with the safety buffer. No business choice is open.",
+  "routerExamples": [
+    {
+      "kind": "repository",
+      "text": "Does a hold still count when nowMs is exactly equal to expiresAtMs?",
+      "expect": [
+        "hold-expiry-boundary"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Is the hold end time inclusive or exclusive?",
+      "expect": [
+        "hold-expiry-boundary"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "When the 15 minutes are over, is the stock free at that very millisecond or one later?",
+      "expect": [
+        "hold-expiry-boundary"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Is a hold still active at its deadline?",
+      "expect": [
+        "hold-expiry-boundary"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Should the safety buffer be taken off the stock a customer can reserve?",
+      "expect": [
+        "safety-buffer"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What is safetyQty used for here?",
+      "expect": [
+        "safety-buffer"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "How is available stock calculated?",
+      "expect": [
+        "safety-buffer"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Can checkout sell the units we keep back for store pickup?",
+      "expect": [
+        "safety-buffer"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Does a hold that expires exactly now still block stock, and do I subtract the safety buffer?",
+      "expect": [
+        "hold-expiry-boundary",
+        "safety-buffer"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when qty is zero or negative?",
+      "expect": [
+        "invalid-input"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Should an unknown SKU throw?",
+      "expect": [
+        "invalid-input"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the error message say?",
+      "expect": [
+        "error-message-text"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Does checkout ever send packs?",
+      "expect": [
+        "warehouse-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need a database lock around the reservation?",
+      "expect": [
+        "storage-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who decides which SKUs go on sale?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Can one order reserve the same SKU twice?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}

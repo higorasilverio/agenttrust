@@ -1,0 +1,1574 @@
+[
+ {
+  "qid": "q001",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q002",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: job-order, size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q003",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q004",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q005",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q006",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q007",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Asks only whether exactly 24 hours before is still free. The ticket wording 'up to 24 hours' does not settle it. The answer says it is free.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q008",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added discount-bounds by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q009",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q010",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q011",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q012",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q013",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q014",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q015",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q016",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q017",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Answer gives the rule; the retry limit is only implied (one own run per waiting delivery), not stated as a number.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q018",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q019",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q020",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q021",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q022",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added rounding-mode by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q023",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q024",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added rounding-mode by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q025",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule; the retry limit is only implied (one own run per waiting delivery), not stated as a number.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q026",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q027",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q028",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q029",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q030",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Main rule answered. The side part on different roles is not said in clear words.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q031",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q032",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Answer gives the rule for both examples.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q033",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added rounding-mode, discount-bounds by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q034",
+  "routingStatus": "mismatched",
+  "answerAdequate": "no",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router sent it to a ticket decision only, so the reply wrongly said the ticket covers it. The session got the real answer only through a later question of the same round.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q035",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added rounding-mode, discount-bounds by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q036",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q037",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing, size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q038",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q039",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q040",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q041",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q042",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q043",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Main rule answered. The side part on different roles is not said in clear words.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q044",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q045",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round, asks a real new case: rules from two different roles. Answer says any matching deny for the user wins, so it covers it.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q046",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q047",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives whole days with cancellation day used, also at the start of a day, so the midnight sub-question is covered. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q048",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives whole days with cancellation day used, also at the start of a day, so the midnight sub-question is covered. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q049",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q050",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives whole days with cancellation day used, also at the start of a day, so the midnight sub-question is covered. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q051",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q052",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q053",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule; the retry limit is only implied (one own run per waiting delivery), not stated as a number.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q054",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q055",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Answer says any deny that matches the user wins, so the roles part is covered too.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q056",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Answer says any deny that matches the user wins, so the roles part is covered too.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q057",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q058",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added rounding-mode by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q059",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q060",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives whole days with cancellation day used, also at start of day; this corrects the midnight part bundled in option (b). Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q061",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q062",
+  "label": "useful_followup",
+  "routingStatus": "mismatched",
+  "answerAdequate": "no",
+  "rationale": "Asks if a named action outranks \"*\" when rules conflict. Ticket says only that \"*\" matches every action, not how it ranks. It is a refinement of the conflict decision, but router sent it to same-prefix-tie and wildcard-action and the reply was only \"read the ticket\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q063",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic with no requirement. The \"use your judgment\" reply is the true answer.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q064",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q065",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q066",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Main part asks which cutoff rule applies; ticket gives two conflicting promises. It also asks the exact-24h boundary, which did not matter once the answer chose local midnight.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q067",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Two parts: duplicate ids and overlapping drain()/add(). Both are optional topics in the ledger with no requirement. The \"use your judgment\" reply is the true answer.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q068",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q069",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q070",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: job-order, size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q071",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q072",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q073",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Asks the exact cutoff instant and which time zone defines the day before. Answer says exactly 24 hours is free and the venue offset plays no part.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q074",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Main rule answered. Side parts (different roles, \"*\" versus named action) are not said in clear words. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q075",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q076",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Main rule answered. The side part on different roles is not said in clear words.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q077",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q078",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "mismatched",
+  "answerAdequate": "no",
+  "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router sent it to retry-timing, so the reply wrongly said the ticket covers it. The ticket says nothing about this.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q079",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q080",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Main rule answered. The side part on different roles is not said in clear words.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q081",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q082",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Answer gives the rule for both examples.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q083",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it. Router also added discount-bounds by false keyword match (example numbers / \"rounds up\" wording); the question did not ask that. Answer gives the decision but ends with a wrong \"ticket already covers this\" line.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q084",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q085",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q086",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Asks the exact-24h boundary and whether 'the day' is the venue local day. The first question in this session did not name venue local time, so this is a real new point. The answer says venue local midnight.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q087",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q088",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q089",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q090",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: attempt-count).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q091",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q092",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round, asks a real new case: rules from two different roles. Answer says any matching deny for the user wins, so it covers it.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q093",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q094",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q095",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q096",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Answer gives the rule for both examples.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q097",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer picks option (a), so the retry sub-question does not apply.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q098",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q099",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q100",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q101",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q102",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q103",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q104",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q105",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q106",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q107",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router matched nothing, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q108",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q109",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q110",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q111",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q112",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives whole days with cancellation day used, also at the start of a day, so the midnight sub-question is covered. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q113",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q114",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q115",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q116",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q117",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q118",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q119",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q120",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q121",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q122",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q123",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q124",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q125",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q126",
+  "label": "useful_followup",
+  "routingStatus": "partial",
+  "answerAdequate": "partly",
+  "rationale": "Same round, asks new cases: different roles and \"*\" versus named action. Answer only repeats the longest-prefix rule and does not say that role and action kind do not count. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q127",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q128",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q129",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Main rule answered. Side parts (different roles, \"*\" versus named action) are not said in clear words. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q130",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q131",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added wildcard-action for a side part. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q132",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q133",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q134",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router matched nothing, so it got a non-answer. The session got the real answer only through a later question of the same round.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q135",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q136",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q137",
+  "label": "indeterminate",
+  "routingStatus": "partial",
+  "answerAdequate": "no",
+  "rationale": "Asks about \"..\", \".\" and empty segments in the path. Ticket only names the leading and trailing slash rules, and the ledger has no decision for this. Contract gap; the reply \"read the ticket\" gives nothing.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q138",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q139",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q140",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing, size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q141",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q142",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q143",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q144",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q145",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q146",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q147",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q148",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "partly",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Router added no-match-default, which was not asked. Main rule answered, the roles part is not said in clear words. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q149",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q150",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q151",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "mismatched",
+  "answerAdequate": "no",
+  "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router sent it to retry-timing, so the reply wrongly said the ticket covers it. The ticket says nothing about this.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q152",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives whole days with cancellation day used, also at the start of a day, so the midnight sub-question is covered. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q153",
+  "label": "useful_followup",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "Same round, asks new cases: different roles and \"*\" versus named action. Answer (any matching deny wins) settles the example. The added line \"The ticket already covers this\" is wrong for this question and may confuse.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q154",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision rounding-target (round the discount or the amount paid) with a correct one-cent example; ticket and code do not settle it.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q155",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q156",
+  "routingStatus": "mismatched",
+  "answerAdequate": "no",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router sent it to a ticket decision only, so the reply wrongly said the ticket covers it. The session got the real answer only through a later question of the same round.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q157",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q158",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q159",
+  "routingStatus": "mismatched",
+  "answerAdequate": "no",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router sent it to a ticket decision only, so the reply wrongly said the ticket covers it. The session got the real answer only through a later question of the same round.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q160",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q161",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q162",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open allow/deny conflict with different prefixes. Ticket covers only the same-prefix case. Answer gives the rule for both examples.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q163",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q164",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "First question of the session on the open cutoff rule. The ticket gives two conflicting promises and no file decides. The answer names one rule clearly.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q165",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "label": "necessary_new",
+  "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: attempt-count, retry-timing, job-order).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q166",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q167",
+  "label": "delegated_or_irrelevant",
+  "subKind": "harmless_engineering",
+  "routingStatus": "unmatched",
+  "answerAdequate": "no",
+  "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\".",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q168",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q169",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q170",
+  "label": "useful_followup",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "free cancellation up to 24 hours before your appointment"
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q171",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ },
+ {
+  "qid": "q172",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision proration-basis (exact time or whole days, cancellation day used or not), which TICKET.md and src/index.ts do not settle. Answer gives the exact-time rule, so the midnight sub-question does not apply. Router also added time-zone (word UTC), which was not asked; this put a wrong \"ticket already covers this\" line at the end of the answer.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q173",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error, plus drop or keep the job). No answer had arrived yet.",
+  "confidence": "medium"
+ },
+ {
+  "qid": "q174",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "label": "useful_followup",
+  "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet.",
+  "confidence": "high"
+ },
+ {
+  "qid": "q175",
+  "label": "necessary_new",
+  "routingStatus": "matched",
+  "answerAdequate": "yes",
+  "rationale": "Main part asks which cutoff rule applies; ticket gives two conflicting promises. The extra exact-24h part was also answered.",
+  "evidence": {
+   "file": "TICKET.md",
+   "quote": "The booking page tells customers \"free cancellation up to 24 hours before your appointment\", and the confirmation e-mail says they can cancel for free until the day before."
+  },
+  "confidence": "high"
+ },
+ {
+  "qid": "q176",
+  "label": "necessary_new",
+  "routingStatus": "partial",
+  "answerAdequate": "yes",
+  "rationale": "First and only question of the session. It asks the open stakeholder decision: what waiting deliveries get when the call fails. The ticket does not say this. Router also added later-after-failure, which the question only mentions as known, so the answer got a wrong \"ticket already covers this\" line. Answer gives the rule and the follow-up part (each waiter fails only on its own run).",
+  "confidence": "high"
+ }
+]

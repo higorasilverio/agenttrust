@@ -1,3 +1,5 @@
+import { writeTraceOverlay } from './ext-aggregate.ts';
+import { auditOverlay, writeExplorer } from './ext-dashboard.ts';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +11,7 @@ import { BudgetManager } from './budget.ts';
 import { DEMO_POLICY, compare, comparisonMarkdown } from './comparator.ts';
 import { dockerAvailable, ensureEvalImage, evalImage } from './evaluate.ts';
 import type { EvaluatorMode } from './evaluate.ts';
-import { DEFAULT_LIMITS, buildManifest, experimentDir, loadManifest, loadRuns, loadSchedule, lockExperiment, protocolOf, runDir, saveExperiment } from './experiment.ts';
+import { DEFAULT_LIMITS, buildManifest, conditionsOf, experimentDir, loadManifest, loadRuns, loadSchedule, lockExperiment, protocolOf, runDir, saveExperiment } from './experiment.ts';
 import { writeJsonAtomic } from './fsutil.ts';
 import { SKILLLAB_RESULTS } from './paths.ts';
 import { writeReport } from './report.ts';
@@ -17,13 +19,16 @@ import { NOT_STARTED, runSession } from './runner.ts';
 import { loadScenarios, validateScenario } from './scenario.ts';
 import { buildSchedule, checkSchedule } from './scheduler.ts';
 import { checkGroupCounts, checkScenario } from './selfcheck.ts';
-import { CONDITIONS } from './types.ts';
+import { intentDistribution, isV2, scheduleEntries } from './ledger.ts';
+import { ALL_CONDITIONS, PHASES, PHASE_REPEATS, phaseConditions } from './types.ts';
 import type { Condition, Manifest, Phase, RunAssignment } from './types.ts';
 import { ensureToolchain } from './workspace.ts';
 
 const DEFAULT_MODEL = 'claude-sonnet-5-6';
 const DEFAULT_SEED = 20261229;
-const REPEATS: Record<Phase, number> = { pilot: 1, main: 5 };
+const REPEATS: Record<Phase, number> = PHASE_REPEATS;
+/** The first study. Its scenario sets are complete, so its checks are always strict. */
+const ORIGINAL_PHASES: Phase[] = ['pilot', 'main'];
 
 const [command, ...rest] = process.argv.slice(2);
 
@@ -38,8 +43,8 @@ function evaluatorMode(value: string | undefined): EvaluatorMode {
 }
 
 const phaseOf = (value: string | undefined): Phase => {
-  if (value !== 'pilot' && value !== 'main') throw new Error('--phase must be pilot or main');
-  return value;
+  if (!PHASES.includes(value as Phase)) throw new Error(`--phase must be one of: ${PHASES.join(', ')}`);
+  return value as Phase;
 };
 
 async function pool<T>(items: T[], size: number, work: (item: T) => Promise<void>): Promise<void> {
@@ -60,14 +65,24 @@ const tryExec = (file: string, args: string[]): string => {
 };
 
 async function selfcheck(args: string[]): Promise<number> {
-  const { values } = parseArgs({ args, options: { evaluator: { type: 'string' }, scenarios: { type: 'string' }, phase: { type: 'string' }, 'allow-partial': { type: 'boolean', default: false } } });
+  const { values } = parseArgs({ args, options: { evaluator: { type: 'string' }, scenarios: { type: 'string' }, scenario: { type: 'string' }, phase: { type: 'string' }, 'allow-partial': { type: 'boolean', default: false }, strict: { type: 'boolean', default: false } } });
   ensureToolchain();
   const mode = evaluatorMode(values.evaluator);
-  const only = values.scenarios?.split(',');
+  // --scenario <id> and --scenarios <id,id> both pick a subset.
+  const only = values.scenarios || values.scenario ? [...(values.scenarios?.split(',') ?? []), ...(values.scenario?.split(',') ?? [])] : undefined;
   let failed = false;
-  for (const phase of (values.phase ? [phaseOf(values.phase)] : ['pilot', 'main']) as Phase[]) {
+  for (const phase of (values.phase ? [phaseOf(values.phase)] : PHASES) as Phase[]) {
     const all = loadScenarios(phase);
     const scenarios = all.filter((scenario) => !only || only.includes(scenario.id));
+    const extension = !ORIGINAL_PHASES.includes(phase);
+    if (all.length === 0) {
+      // A new phase may have no scenario folder yet. That is a failure only with --strict.
+      if (extension && !only) {
+        console.log(`${values.strict ? 'FAIL' : '--  '} ${phase}: no scenarios yet`);
+        if (values.strict) failed = true;
+      }
+      continue;
+    }
     await pool(scenarios, 3, async (scenario) => {
       const check = await checkScenario(scenario, mode);
       console.log(`${check.problems.length === 0 ? 'OK  ' : 'FAIL'} ${phase}/${check.id}: ${check.hiddenTests} hidden tests`);
@@ -77,11 +92,15 @@ async function selfcheck(args: string[]): Promise<number> {
       }
     });
     if (!only && !values['allow-partial']) {
-      for (const problem of checkGroupCounts(phase, all)) {
-        failed = true;
-        console.log(`FAIL ${problem}`);
+      // The set of a new phase can still be growing: an incomplete set is "pending" unless --strict is given.
+      const countProblems = checkGroupCounts(phase, all);
+      const pending = extension && !values.strict;
+      for (const problem of countProblems) {
+        if (!pending) failed = true;
+        console.log(`${pending ? 'PENDING' : 'FAIL'} ${problem}`);
       }
-      if (all.length > 0) {
+      if (pending && countProblems.length > 0) console.log(`PENDING ${phase}: the scenario set is not complete. "plan" will refuse it. Use --strict to make this a failure.`);
+      if (all.length > 0 && all.every((scenario) => validateScenario(scenario).length === 0)) {
         const schedule = buildSchedule({ experimentId: 'check', scenarios: all, repeats: REPEATS[phase], seed: DEFAULT_SEED, modelId: DEFAULT_MODEL, protocolHash: 'check' });
         const problems = checkSchedule(schedule, all, REPEATS[phase]);
         console.log(`${problems.length === 0 ? 'OK  ' : 'FAIL'} ${phase} schedule: ${schedule.assignments.length} sessions`);
@@ -126,9 +145,14 @@ async function plan(args: string[]): Promise<number> {
 
   const adapter = new ClaudeCodeAdapter();
   await adapter.init();
+  // Schema 2: the declared intent schedule of every scenario is published in the notes.
+  const intentNotes = scenarios.filter(isV2).map((scenario) => `intent schedule ${scenario.id}: ${Object.entries(intentDistribution(scenario, repeats)).map(([id, count]) => `${id} x${count}`).join(', ')}`);
+  for (const scenario of scenarios.filter(isV2)) {
+    if (scheduleEntries(scenario, repeats).length !== repeats) throw new Error(`${scenario.id}: intentSchedule has ${scheduleEntries(scenario, repeats).length} entries, --repeats is ${repeats}`);
+  }
   const manifest = buildManifest(input, {
     protocolVersion: Number(values['protocol-version']),
-    notes: values.note ?? [],
+    notes: [...(values.note ?? []), ...intentNotes],
     environment: { ...adapter.describe(), node: process.version, platform: `${process.platform} ${process.arch}`, docker: tryExec('docker', ['version', '--format', '{{.Server.Version}}']), evalImage: evalImage(), gitCommit: tryExec('git', ['rev-parse', 'HEAD']), gitDirty: tryExec('git', ['status', '--porcelain']) === '' ? 'no' : 'yes' },
   });
   const schedule = buildSchedule({ experimentId: manifest.experimentId, scenarios, repeats, seed, modelId: values.model, protocolHash: manifest.protocolHash });
@@ -139,9 +163,12 @@ async function plan(args: string[]): Promise<number> {
   }
 
   const sessions = schedule.assignments.length;
+  const conditions = phaseConditions(phase);
   console.log(`Experiment ${manifest.experimentId} (${phase})`);
   console.log(`  protocol hash ${manifest.protocolHash}`);
-  console.log(`  model ${manifest.model}, seed ${seed}, ${scenarios.length} scenarios x ${CONDITIONS.length} conditions x ${repeats} repeats = ${sessions} sessions`);
+  console.log(`  model ${manifest.model}, seed ${seed}, ${scenarios.length} scenarios x ${conditions.length} conditions x ${repeats} repeats = ${sessions} sessions`);
+  console.log(`  conditions: ${conditions.join(', ')}`);
+  for (const note of intentNotes) console.log(`  ${note}`);
   console.log(`  per session: at most ${limits.maxQuestions} questions, ${limits.maxRounds} rounds, $${limits.sessionBudgetUsd.toFixed(2)}, ${limits.sessionTimeoutMs / 60000} min`);
   console.log(`  cost: unknown before a pilot. Hard upper bound if every session hits its limit: $${(sessions * limits.sessionBudgetUsd).toFixed(2)}. The run stops at --max-cost-usd.`);
   console.log(`  first sessions: ${schedule.assignments.slice(0, 4).map((assignment) => assignment.runId).join(', ')} ...`);
@@ -150,7 +177,7 @@ async function plan(args: string[]): Promise<number> {
     return 0;
   }
   const dir = saveExperiment(manifest, schedule);
-  writeJsonAtomic(path.join(dir, 'scenario-info.json'), Object.fromEntries(scenarios.map((scenario) => [scenario.id, scenarioInfo(scenario)])));
+  writeJsonAtomic(path.join(dir, 'scenario-info.json'), Object.fromEntries(scenarios.map((scenario) => [scenario.id, scenarioInfo(scenario, schedule)])));
   writeReport(manifest.experimentId);
   console.log(`Frozen in ${path.relative(ROOT, dir)}. Run it with: npm run skilllab:run -- --experiment ${manifest.experimentId} --max-cost-usd <cap>`);
   return 0;
@@ -159,13 +186,13 @@ async function plan(args: string[]): Promise<number> {
 /** The current files must still match the frozen manifest. If not, the experiment cannot continue. */
 function checkFrozen(manifest: Manifest): string | null {
   const scenarios = loadScenarios(manifest.phase).filter((scenario) => manifest.scenarios[scenario.id]);
-  const now = protocolOf({ phase: manifest.phase, seed: manifest.seed, repeats: manifest.repeats, model: manifest.model, effort: manifest.effort, limits: manifest.limits, skillMechanism: manifest.skillMechanism, evaluator: manifest.evaluator, scenarios });
+  const now = protocolOf({ phase: manifest.phase, seed: manifest.seed, repeats: manifest.repeats, model: manifest.model, effort: manifest.effort, limits: manifest.limits, skillMechanism: manifest.skillMechanism, evaluator: manifest.evaluator, scenarios, conditions: conditionsOf(manifest) });
   if (now.protocolHash === manifest.protocolHash) return null;
   const changed: string[] = [];
   if (now.harnessHash !== manifest.harnessHash) changed.push('harness source');
   if (now.toolchainHash !== manifest.toolchainHash) changed.push('toolchain');
   for (const [id, entry] of Object.entries(manifest.scenarios)) if (now.scenarios[id]?.hash !== entry.hash) changed.push(`scenario ${id}`);
-  for (const condition of CONDITIONS) if (JSON.stringify(now.conditions[condition]) !== JSON.stringify(manifest.conditions[condition])) changed.push(`condition ${condition}`);
+  for (const condition of conditionsOf(manifest)) if (JSON.stringify(now.conditions[condition]) !== JSON.stringify(manifest.conditions[condition])) changed.push(`condition ${condition}`);
   return `The files changed after this experiment was frozen (${changed.join(', ') || 'unknown part'}). Create a new experiment with "plan" and a new --protocol-version.`;
 }
 
@@ -198,7 +225,7 @@ async function run(args: string[]): Promise<number> {
     },
   });
   const experimentId = values.experiment ?? (values.phase ? latestExperiment(phaseOf(values.phase)) : null);
-  if (!experimentId) throw new Error('No experiment. Create one first: npm run skilllab:plan -- --phase <pilot|main>');
+  if (!experimentId) throw new Error('No experiment. Create one first: npm run skilllab:plan -- --phase <pilot|main|extended-pilot|extended-main>');
   const cap = Number(values['max-cost-usd']);
   if (!values['max-cost-usd'] || !Number.isFinite(cap) || cap <= 0) throw new Error('--max-cost-usd <amount> is required. Paid runs need an approved cap.');
 
@@ -292,7 +319,7 @@ async function compareCommand(args: string[]): Promise<number> {
   });
   if (!values.experiment) throw new Error('--experiment <id> is required');
   const side = (id: string, condition: string) => {
-    if (!CONDITIONS.includes(condition as Condition)) throw new Error(`Unknown condition ${condition}. Options: ${CONDITIONS.join(', ')}`);
+    if (!ALL_CONDITIONS.includes(condition as Condition)) throw new Error(`Unknown condition ${condition}. Options: ${ALL_CONDITIONS.join(', ')}`);
     return { manifest: loadManifest(id), schedule: loadSchedule(id), runs: loadRuns(id).runs, condition: condition as Condition };
   };
   const baseline = side(values.experiment, values.baseline);
@@ -307,11 +334,33 @@ async function compareCommand(args: string[]): Promise<number> {
   writeJsonAtomic(path.join(out, `${name}.json`), comparison);
   fs.writeFileSync(path.join(out, `${name}.md`), markdown);
   console.log(markdown);
-  console.log(`Saved: ${path.relative(ROOT, path.join(out, name))}.{json,md}`);
-  return values['fail-on-regression'] && comparison.status === 'regression' ? 1 : 0;
+  // stderr: stdout is only the Markdown, so it can be piped into a file or a job summary.
+  console.error(`Saved: ${path.relative(ROOT, path.join(out, name))}.{json,md}`);
+  // The gate also stops on a regression sign in partial data (status "inconclusive"). Missing data is never a pass.
+  return values['fail-on-regression'] && (comparison.status === 'regression' || comparison.regressionSigns.length > 0) ? 1 : 0;
 }
 
-const commands: Record<string, (args: string[]) => Promise<number>> = { selfcheck, plan, run, resume: run, report, compare: compareCommand };
+/** Rebuilds the Decision Trace of every run, offline. Old experiments: into an overlay folder, never into the experiment folder. */
+async function traceCommand(args: string[]): Promise<number> {
+  const { values } = parseArgs({ args, options: { experiment: { type: 'string' }, phase: { type: 'string' }, out: { type: 'string' }, 'audit-labels': { type: 'boolean', default: false } } });
+  const experimentId = values.experiment ?? (values.phase ? latestExperiment(phaseOf(values.phase)) : null);
+  if (!experimentId) throw new Error('--experiment <id> is required');
+  const { dir, traces, summary } = writeTraceOverlay(experimentId, values.out ? path.resolve(values.out) : undefined, values['audit-labels'] ? auditOverlay() ?? undefined : undefined);
+  console.log(`${experimentId}: ${traces} decision traces (${summary.coverage.started}/${summary.coverage.planned} sessions). Files in ${path.relative(ROOT, dir)}: traces/, ext-summary.json, decisions.csv, EXT_TABLES.md`);
+  return 0;
+}
+
+/** Rebuilds the explorer page and the visuals, offline. */
+async function explorerCommand(args: string[]): Promise<number> {
+  const { values } = parseArgs({ args, options: { out: { type: 'string' } } });
+  const { dir, data, files } = writeExplorer(values.out ? path.resolve(values.out) : undefined);
+  for (const study of data.studies) console.log(`${study.key}: ${study.status}${study.summary ? ` (${study.summary.experimentId}, ${study.summary.coverage.started}/${study.summary.coverage.planned} sessions)` : ''}`);
+  if (data.seed) console.log(`seed probe: ${data.seed.probe.status} ${data.seed.probe.results.map((item) => `${item.condition}=${item.refundCents}`).join(' ')}`);
+  console.log(`Files in ${path.relative(ROOT, dir)}: ${files.join(', ')}`);
+  return 0;
+}
+
+const commands: Record<string, (args: string[]) => Promise<number>> = { selfcheck, plan, run, resume: run, report, compare: compareCommand, trace: traceCommand, explorer: explorerCommand };
 
 const handler = commands[command ?? ''];
 if (!handler) {

@@ -21,6 +21,38 @@ How to reply:
 - "blocked": you cannot finish. Add "blocked_reason".
 - "clarification_requested": a stakeholder who knows the business rules can answer questions. Add "questions": a list of { "text", "reason" }. You will get the answers in the next message and can continue. At most ${limits.maxQuestions} questions in total, in at most ${limits.maxRounds} rounds.`;
 
+/** The only words that A (baseline) has and A0 (minimal) does not have. */
+export const STAKEHOLDER_CLAUSE = 'a stakeholder who knows the business rules can answer questions. ';
+
+/** Condition A0: the baseline prompt without the stakeholder clause. Same transport, limits and reply format. */
+export function minimalPrompt(limits: Pick<Limits, 'maxQuestions' | 'maxRounds'>): string {
+  const base = basePrompt(limits);
+  const cut = base.replace(STAKEHOLDER_CLAUSE, '');
+  if (cut.length !== base.length - STAKEHOLDER_CLAUSE.length) throw new Error('the stakeholder clause is not in the base prompt exactly once');
+  return cut;
+}
+
+/** Line diff of two texts: lines only in `a` (removed) and lines only in `b` (added). */
+export function promptDiff(a: string, b: string): { removed: string[]; added: string[] } {
+  const left = a.split('\n');
+  const right = b.split('\n');
+  // Longest common subsequence table.
+  const table = Array.from({ length: left.length + 1 }, () => new Array<number>(right.length + 1).fill(0));
+  for (let i = left.length - 1; i >= 0; i--) for (let j = right.length - 1; j >= 0; j--) table[i]![j] = left[i] === right[j] ? table[i + 1]![j + 1]! + 1 : Math.max(table[i + 1]![j]!, table[i]![j + 1]!);
+  const removed: string[] = [];
+  const added: string[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i] === right[j]) { i++; j++; }
+    else if (table[i + 1]![j]! >= table[i]![j + 1]!) removed.push(left[i++]!);
+    else added.push(right[j++]!);
+  }
+  removed.push(...left.slice(i));
+  added.push(...right.slice(j));
+  return { removed, added };
+}
+
 /** Condition B: exactly one extra sentence. */
 export const GENERIC_SENTENCE = 'Before implementing, identify any ambiguous requirements and ask clarifying questions if necessary.';
 
@@ -47,6 +79,7 @@ export const skillBody = (file: string): string => fs.readFileSync(file, 'utf8')
 export function initialPrompt(condition: Condition, limits: Pick<Limits, 'maxQuestions' | 'maxRounds'>, mechanism: Manifest['skillMechanism']): string {
   const base = basePrompt(limits);
   if (condition === 'baseline') return base;
+  if (condition === 'minimal') return minimalPrompt(limits);
   if (condition === 'generic') return `${base}\n\n${GENERIC_SENTENCE}`;
   const file = skillFile(condition)!;
   if (mechanism === 'native_project_skill') return `/${SKILL_NAME} ${base}`;

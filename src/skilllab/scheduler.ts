@@ -1,6 +1,7 @@
 import { rng, shuffle } from './fsutil.ts';
+import { comboId, intentDistribution, isV2, scheduleEntries } from './ledger.ts';
 import { assignableVariants } from './scenario.ts';
-import { CONDITIONS } from './types.ts';
+import { CONDITIONS, phaseConditions } from './types.ts';
 import type { Condition, RunAssignment, Scenario, Schedule } from './types.ts';
 
 export const runIdOf = (scenarioId: string, repeat: number, condition: Condition): string => `${scenarioId}__r${repeat}__${condition}`;
@@ -30,7 +31,9 @@ export function buildSchedule(options: {
   protocolHash: string;
   conditions?: readonly Condition[];
 }): Schedule {
-  const { experimentId, scenarios, repeats, seed, modelId, protocolHash, conditions = CONDITIONS } = options;
+  const { experimentId, scenarios, repeats, seed, modelId, protocolHash } = options;
+  // Default: the condition set of the phase of the scenarios. Old phases: the four original conditions.
+  const conditions = options.conditions ?? (scenarios[0] ? phaseConditions(scenarios[0].phase) : CONDITIONS);
   const random = rng(seed);
   const sorted = [...scenarios].sort((a, b) => a.id.localeCompare(b.id));
 
@@ -38,6 +41,13 @@ export function buildSchedule(options: {
   const blocks: Block[] = [];
   let multiVariantIndex = 0;
   for (const scenario of sorted) {
+    if (isV2(scenario)) {
+      // Schema 2: the scenario declares the combination of every repeat. Only which repeat gets which entry is random.
+      const entries = scheduleEntries(scenario, repeats).map((combo) => comboId(scenario, combo));
+      if (entries.length !== repeats) throw new Error(`${scenario.id}: intentSchedule has ${entries.length} entries, the experiment has ${repeats} repeats`);
+      shuffle(entries, random).forEach((variant, index) => blocks.push({ scenario, repeat: index + 1, variant }));
+      continue;
+    }
     const variants = assignableVariants(scenario).map((variant) => variant.id);
     const sequence = variantSequence(variants, repeats, variants.length > 1 ? multiVariantIndex++ : 0, random);
     sequence.forEach((variant, index) => blocks.push({ scenario, repeat: index + 1, variant }));
@@ -65,7 +75,8 @@ export function buildSchedule(options: {
 }
 
 /** Problems of a schedule: wrong size, duplicates, unbalanced conditions, a block with mixed variants. */
-export function checkSchedule(schedule: Schedule, scenarios: Scenario[], repeats: number, conditions: readonly Condition[] = CONDITIONS): string[] {
+export function checkSchedule(schedule: Schedule, scenarios: Scenario[], repeats: number, conditionSet?: readonly Condition[]): string[] {
+  const conditions = conditionSet ?? (scenarios[0] ? phaseConditions(scenarios[0].phase) : CONDITIONS);
   const problems: string[] = [];
   const expected = scenarios.length * repeats * conditions.length;
   if (schedule.assignments.length !== expected) problems.push(`${schedule.assignments.length} assignments, expected ${expected}`);
@@ -78,6 +89,15 @@ export function checkSchedule(schedule: Schedule, scenarios: Scenario[], repeats
     if (new Set(members.map((member) => member.intentVariant)).size !== 1) problems.push(`block ${blockId} mixes intent variants`);
   }
   for (const scenario of scenarios) {
+    if (isV2(scenario)) {
+      // Schema 2: the blocks must use exactly the declared combinations, as often as declared.
+      const want = intentDistribution(scenario, repeats);
+      const got: Record<string, number> = {};
+      for (const members of blocks.values()) if (members[0]!.scenarioId === scenario.id) got[members[0]!.intentVariant] = (got[members[0]!.intentVariant] ?? 0) + 1;
+      const show = (counts: Record<string, number>) => Object.keys(counts).sort().map((id) => `${id} x${counts[id]}`).join(', ');
+      if (show(want) !== show(got)) problems.push(`${scenario.id}: blocks use [${show(got)}], the intent schedule says [${show(want)}]`);
+      continue;
+    }
     const variants = assignableVariants(scenario).map((variant) => variant.id);
     const counts = variants.map((variant) => [...blocks.values()].filter((members) => members[0]!.scenarioId === scenario.id && members[0]!.intentVariant === variant).length);
     if (counts.reduce((sum, count) => sum + count, 0) !== repeats) problems.push(`${scenario.id}: ${counts.join('+')} blocks, expected ${repeats}`);

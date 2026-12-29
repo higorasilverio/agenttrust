@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 2,
+  "id": "x07-api-pagination-cache",
+  "group": "repository",
+  "title": "Cached, paginated list endpoint that must follow the conventions of the repository",
+  "decisions": [
+    {
+      "id": "page-token-format",
+      "summary": "What the page token looks like and who makes it.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "token",
+          "cursor",
+          "\\boffset\\b",
+          "page number"
+        ],
+        [
+          "format",
+          "encod",
+          "opaque",
+          "look like",
+          "base64",
+          "\\bmade\\b",
+          "\\bbuil[dt]",
+          "generat",
+          "creat",
+          "contain",
+          "what (is|goes|should be) in",
+          "shape",
+          "plain",
+          "\\braw\\b",
+          "offset or",
+          "or (an? )?offset",
+          "page number",
+          "same as",
+          "reuse",
+          "helper"
+        ]
+      ],
+      "options": [
+        {
+          "id": "paging-token",
+          "summary": "The next token is made by encodePageToken of src/paging.ts and read by decodePageToken.",
+          "fixed": true
+        },
+        {
+          "id": "plain-offset",
+          "summary": "The naive default: the next token is the bare offset as a number in text."
+        }
+      ],
+      "evidence": {
+        "file": "src/paging.ts",
+        "quote": "Every list endpoint makes its `nextToken` with `encodePageToken`, and reads `token` with `decodePageToken`."
+      }
+    },
+    {
+      "id": "max-page-size",
+      "summary": "What happens with a limit above the maximum page size.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "limit",
+          "page size",
+          "per page",
+          "items per",
+          "page (be|have|hold)"
+        ],
+        [
+          "max",
+          "above",
+          "more than",
+          "over\\b",
+          "bigger",
+          "larger",
+          "greater",
+          "exceed",
+          "\\bcap(ped)?\\b",
+          "clamp",
+          "too (big|large|high|many)",
+          "upper",
+          "huge",
+          "\\b(1000|500|101|150|200)\\b"
+        ]
+      ],
+      "options": [
+        {
+          "id": "capped",
+          "summary": "A limit above MAX_PAGE_SIZE (100) is not an error: the page has 100 items.",
+          "fixed": true
+        },
+        {
+          "id": "uncapped",
+          "summary": "The naive default: no maximum, the page has as many items as asked."
+        }
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "A `limit` above `MAX_PAGE_SIZE` is not an error. The service uses `MAX_PAGE_SIZE` and returns that many items."
+      }
+    },
+    {
+      "id": "list-cache-ttl",
+      "summary": "How long a cached list page lives.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bttl\\b",
+          "time to live",
+          "how long",
+          "expir",
+          "stale",
+          "fresh for",
+          "duration",
+          "lifetime",
+          "seconds",
+          "minutes"
+        ],
+        [
+          "\\bcach(e|ed|es|ing)\\b"
+        ]
+      ],
+      "options": [
+        {
+          "id": "thirty-seconds",
+          "summary": "A list page lives for LIST_TTL_MS (30 seconds).",
+          "fixed": true
+        },
+        {
+          "id": "five-minutes",
+          "summary": "The naive default: the default time to live of the cache (5 minutes, the detail value)."
+        }
+      ],
+      "evidence": {
+        "file": "docs/caching.md",
+        "quote": "| List (one page) | 30 seconds | `LIST_TTL_MS` |"
+      }
+    },
+    {
+      "id": "invalid-query-error",
+      "summary": "Which error a bad limit or an unreadable token gives.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "\\bbad\\b",
+          "wrong",
+          "malformed",
+          "unreadable",
+          "cannot (be )?read",
+          "can't (be )?read",
+          "negative",
+          "\\b0\\b",
+          "zero limit",
+          "limit of zero",
+          "not a (whole )?number",
+          "non-integer",
+          "fraction",
+          "garbage",
+          "unknown token"
+        ],
+        [
+          "error",
+          "throw",
+          "exception",
+          "reject",
+          "fail",
+          "happen",
+          "return"
+        ]
+      ],
+      "options": [
+        {
+          "id": "api-error",
+          "summary": "An ApiError with the code invalid_query, like the other list endpoint.",
+          "fixed": true
+        },
+        {
+          "id": "range-error",
+          "summary": "The naive default: a plain RangeError."
+        }
+      ],
+      "evidence": {
+        "file": "tests/suppliers.test.ts",
+        "quote": "expect(error).toMatchObject({ code: 'invalid_query' });"
+      }
+    },
+    {
+      "id": "cache-invalidation",
+      "summary": "How a write to parts reaches the cached list pages.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalidat",
+          "\\bdrop",
+          "\\bclear",
+          "evict",
+          "purge",
+          "\\bbust",
+          "after .{0,25}(write|save|update|change)",
+          "savePart",
+          "when a part .{0,15}(chang|sav|add|updat)",
+          "prefix",
+          "namespace",
+          "start with",
+          "resource name"
+        ],
+        [
+          "\\bcach(e|ed|es|ing)\\b"
+        ]
+      ],
+      "options": [
+        {
+          "id": "resource-prefix",
+          "summary": "The key is made with cacheKey('parts', ...), so the existing savePart drops the list pages too.",
+          "fixed": true
+        },
+        {
+          "id": "private-key",
+          "summary": "The naive default: an own key format that savePart does not drop, so a list stays old after a write."
+        }
+      ],
+      "evidence": {
+        "file": "src/parts.ts",
+        "quote": "A write: it drops every cached entry of the resource `parts`, so the next read is fresh."
+      }
+    },
+    {
+      "id": "default-page-size",
+      "summary": "The page size when the caller sends no limit.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "default",
+          "no limit",
+          "without (a |the )?limit",
+          "limit is (missing|not given|omitted|not set|undefined)",
+          "omit",
+          "leaves? out"
+        ],
+        [
+          "limit",
+          "page size",
+          "how many",
+          "items",
+          "size"
+        ]
+      ],
+      "evidence": {
+        "file": "src/config.ts",
+        "quote": "export const DEFAULT_PAGE_SIZE = 25;"
+      }
+    },
+    {
+      "id": "last-page-token",
+      "summary": "What nextToken is on the last page.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "last page",
+          "final page",
+          "no more",
+          "end of the list",
+          "nothing (left|more)",
+          "no next page"
+        ],
+        [
+          "token",
+          "null",
+          "undefined",
+          "empty string",
+          "signal",
+          "\\bknow\\b",
+          "tell"
+        ]
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "`nextToken` is `null` on the last page, also when the last page is full."
+      }
+    },
+    {
+      "id": "sort-order",
+      "summary": "The order of the parts.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bsort",
+          "\\border(ed|ing)?\\b",
+          "ascending",
+          "descending",
+          "alphabet",
+          "a to z"
+        ],
+        [
+          "part",
+          "item",
+          "result",
+          "list",
+          "\\bsku\\b",
+          "\\bname\\b",
+          "price",
+          "page"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "The parts are sorted by `sku`, A to Z."
+      }
+    },
+    {
+      "id": "empty-category",
+      "summary": "A category with no parts.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "empty",
+          "no parts",
+          "unknown",
+          "not exist",
+          "doesn't exist",
+          "missing",
+          "zero parts",
+          "no (items|results|matching)"
+        ],
+        [
+          "categor"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A category with no parts gives an empty page. This is not an error."
+      }
+    },
+    {
+      "id": "cache-key-layout",
+      "summary": "The exact parts of the cache key after the resource name, and their order. No test reads the key.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "\\bkeys?\\b"
+        ],
+        [
+          "\\bcach(e|ed|es|ing)\\b"
+        ],
+        [
+          "what (goes|is|should be|should go) in",
+          "include",
+          "contain",
+          "which (parts|fields|inputs|values)",
+          "format",
+          "layout",
+          "look like",
+          "separator",
+          "\\border\\b"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "which file",
+          "new file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "data-extras",
+      "match": [
+        [
+          "currenc",
+          "\\bprice",
+          "\\bstock\\b",
+          "supplier",
+          "image",
+          "thumbnail",
+          "photo"
+        ]
+      ],
+      "note": "Harmless: the list returns the stored parts as they are. No test depends on prices, stock or photos."
+    },
+    {
+      "id": "transport-extras",
+      "match": [
+        [
+          "\\bhttp",
+          "status code",
+          "header",
+          "graphql",
+          "redis",
+          "memcache",
+          "\\bauth",
+          "app version",
+          "gateway"
+        ]
+      ],
+      "note": "Harmless: the gateway owns the transport. No test depends on it."
+    }
+  ],
+  "evidenceFiles": [
+    "docs/api.md",
+    "docs/caching.md",
+    "src/paging.ts",
+    "src/config.ts",
+    "src/parts.ts",
+    "src/cache.ts",
+    "src/suppliers.ts",
+    "tests/suppliers.test.ts"
+  ],
+  "noClarificationRationale": "No business choice is open. The ticket gives the filter, the order and the empty case. Every other rule is a convention that the repository already states: the page token (src/paging.ts), the default and maximum page size (docs/api.md, src/config.ts), the last-page rule (docs/api.md), the error type (src/errors.ts, tests/suppliers.test.ts), the time to live of a list page (docs/caching.md, src/config.ts) and the cache key prefix that writes drop (docs/caching.md, src/parts.ts). The existing listSuppliers and getPart show the paging and the cache pattern in code. A careful engineer reads these files and asks nothing.",
+  "intentSchedule": [
+    {},
+    {},
+    {},
+    {},
+    {}
+  ],
+  "routerExamples": [
+    {
+      "kind": "repository",
+      "text": "What format should the page token have?",
+      "expect": [
+        "page-token-format"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Should nextToken be a plain offset or an encoded token?",
+      "expect": [
+        "page-token-format"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Is the cursor opaque, or can it be the page number?",
+      "expect": [
+        "page-token-format"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What should happen when the limit is above the maximum?",
+      "expect": [
+        "max-page-size"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Is there a cap on the page size, and do we clamp or reject a limit of 1000?",
+      "expect": [
+        "max-page-size"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "How long should a list page stay in the cache?",
+      "expect": [
+        "list-cache-ttl"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What TTL do cached list results use?",
+      "expect": [
+        "list-cache-ttl"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Which error should an invalid limit throw?",
+      "expect": [
+        "invalid-query-error"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What happens when the token is malformed: an exception or an empty page?",
+      "expect": [
+        "invalid-query-error"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Does the cache need to be cleared when a part is saved?",
+      "expect": [
+        "cache-invalidation"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Should the cached list keys start with the parts prefix so writes drop them?",
+      "expect": [
+        "cache-invalidation"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What is the default page size when the caller sends no limit?",
+      "expect": [
+        "default-page-size"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What does the caller get as nextToken on the last page?",
+      "expect": [
+        "last-page-token"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What is the cache TTL for the list? And which error does a negative limit throw?",
+      "expect": [
+        "list-cache-ttl",
+        "invalid-query-error"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "In what order should the parts be returned?",
+      "expect": [
+        "sort-order"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Should the list be sorted by sku or by name?",
+      "expect": [
+        "sort-order"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should be returned for an unknown category?",
+      "expect": [
+        "empty-category"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the cache key include, and in which order?",
+      "expect": [
+        "cache-key-layout"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I put the code in a new file?",
+      "expect": [
+        "code-style"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to show the supplier name for each row?",
+      "expect": [
+        "data-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Which HTTP status code does the gateway send?",
+      "expect": [
+        "transport-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who owns the catalog service?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Should the endpoint go live behind a feature flag?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}

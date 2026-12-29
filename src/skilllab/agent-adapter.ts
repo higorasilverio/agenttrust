@@ -100,7 +100,7 @@ const failure = (errorKind: NonNullable<AgentCall['errorKind']>, error: string, 
 const num = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
 
 function toolTarget(input: Record<string, unknown>): string {
-  for (const key of ['file_path', 'path', 'command', 'pattern', 'skill', 'name']) if (typeof input[key] === 'string') return String(input[key]).slice(0, 300);
+  for (const key of ['file_path', 'path', 'command', 'pattern', 'skill', 'name']) if (typeof input[key] === 'string') return String(input[key]).slice(0, 2000);
   return '';
 }
 

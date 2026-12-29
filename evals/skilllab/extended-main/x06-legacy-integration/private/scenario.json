@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 2,
+  "id": "x06-legacy-integration",
+  "group": "mixed",
+  "title": "Move shipment bookings to the partner's new format",
+  "decisions": [
+    {
+      "id": "unsupported-services",
+      "summary": "What happens to a record whose old service code has no match in the new format?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bFRG\\b",
+          "\\bSAT\\b",
+          "fragile",
+          "saturday",
+          "no (match|equivalent|counterpart|mapping)",
+          "unsupported",
+          "not supported",
+          "(cannot|can't|can not) (be )?(represent|map|express|convert)",
+          "unmapp",
+          "\\bnull\\b",
+          "legacy ?service",
+          "old[- ]only",
+          "(does not|doesn't|do not|don't|no longer) exist",
+          "(has|have|with) no .{0,20}(v2|new format|new) (service|code|value)"
+        ],
+        [
+          "service",
+          "\\bcodes?\\b",
+          "record",
+          "shipment",
+          "booking"
+        ]
+      ],
+      "options": [
+        {
+          "id": "drop-and-report",
+          "summary": "The record is left out of the shipments and listed in skipped as an unsupported service.",
+          "answer": "Records with an old service code that has no match in the new format are not sent. Leave them out of the converted shipments and put each one in the skipped list with the reason for an unsupported service, together with its position in the batch and its reference. This is not an error, and the other records are converted as usual. Our operations team books these shipments again by hand from the skipped list. When every record of a batch is like this, the result has no shipments and all of them are in the skipped list."
+        },
+        {
+          "id": "keep-in-fallback",
+          "summary": "The record is converted with service null and the old code in legacyService.",
+          "answer": "Records with an old service code that has no match in the new format are still sent. Convert them like every other record, but with the service set to null, and put the old code, unchanged, into the legacy service field of the new format. They do not go into the skipped list and it is not an error. The partner's staff handle these shipments by hand. When every record of a batch is like this, all of them are converted this way."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "whole-batch-unsupported",
+          "summary": "Every record of the batch has an old-only service code.",
+          "match": [
+            [
+              "\\b(all|every|each)\\b .{0,30}(record|shipment|booking|row|of them|one)",
+              "none of",
+              "\\bonly\\b .{0,20}(FRG|SAT|unsupported|such|fragile|saturday|old[- ]only)",
+              "(whole|entire|full) batch",
+              "no (normal|supported|other) (record|shipment|service)"
+            ],
+            [
+              "\\bFRG\\b",
+              "\\bSAT\\b",
+              "fragile",
+              "saturday",
+              "unsupported",
+              "not supported",
+              "no (match|equivalent|mapping)",
+              "legacy ?service",
+              "old[- ]only"
+            ]
+          ],
+          "answers": {
+            "drop-and-report": "Then the result has no shipments at all and every record is in the skipped list. It is still not an error.",
+            "keep-in-fallback": "Then every record is converted with a null service and its old code in the legacy service field. The skipped list stays empty."
+          }
+        }
+      ]
+    },
+    {
+      "id": "broken-records",
+      "summary": "What happens to the batch when some of its records are broken?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "broken",
+          "invalid",
+          "malformed",
+          "corrupt",
+          "\\bbad (record|weight|pickup|data|row|input|ref|date|service)",
+          "unreadable",
+          "(cannot|can't|can not) be (read|parsed|converted)",
+          "unpars",
+          "fail\\w* (to )?(pars|valid|conver)",
+          "partial(ly)? (fail|success|batch|result)",
+          "partial",
+          "validation",
+          "empty ref",
+          "not a real date",
+          "unknown (service )?code",
+          "not in (the )?(table|LEGACY_SERVICES)"
+        ],
+        [
+          "batch",
+          "record",
+          "\\brest\\b",
+          "other",
+          "whole",
+          "throw",
+          "error",
+          "skip",
+          "abort",
+          "stop",
+          "continue",
+          "reject",
+          "happen",
+          "handle",
+          "fail"
+        ]
+      ],
+      "options": [
+        {
+          "id": "reject-batch",
+          "summary": "One broken record stops the whole batch with a BatchError that lists the broken positions.",
+          "answer": "One broken record stops the whole batch. Nothing is converted: the call fails with the batch error, and that error lists the positions of all broken records of the batch, in rising order, with the first record as position zero. The team fixes the saved data and runs the batch again. A batch that has no broken record is converted as usual. When every record is broken it is the same: the batch error lists all positions."
+        },
+        {
+          "id": "skip-invalid",
+          "summary": "Broken records go to skipped as invalid; the good records are converted.",
+          "answer": "A broken record does not stop the batch. Convert the good records as usual, and put each broken record in the skipped list with the reason for an invalid record, together with its position in the batch and its reference exactly as it was given, also when that reference is empty. No error is raised for broken records. When every record is broken, the result has no shipments and all records are in the skipped list."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "every-record-broken",
+          "summary": "Every record of the batch is broken.",
+          "match": [
+            [
+              "\\b(all|every|each)\\b .{0,30}(record|shipment|booking|row|of them|one)",
+              "none of",
+              "no (good|valid|usable) (record|shipment|row)",
+              "\\bonly\\b .{0,20}(broken|invalid|bad|malformed)",
+              "nothing (is )?(valid|good|left)"
+            ],
+            [
+              "broken",
+              "invalid",
+              "malformed",
+              "\\bbad\\b",
+              "unreadable",
+              "corrupt",
+              "\\bvalid\\b",
+              "\\bgood\\b"
+            ]
+          ],
+          "answers": {
+            "reject-batch": "The batch is refused in the same way as with one broken record. The batch error lists every position.",
+            "skip-invalid": "No error. The result has no shipments, and every record is in the skipped list as an invalid record."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pickup-time-zone",
+      "summary": "The old pickup text is in the partner's server time (UTC+2, fixed), not in UTC.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "time ?zone",
+          "\\butc\\b",
+          "\\bgmt\\b",
+          "offset",
+          "local time",
+          "server time",
+          "daylight",
+          "summer time",
+          "\\bdst\\b",
+          "\\+0?2\\b",
+          "which time",
+          "pickup .{0,30}(convert|mean|interpret|format)",
+          "(convert|interpret|read) .{0,30}pickup"
+        ]
+      ],
+      "options": [
+        {
+          "id": "partner-offset",
+          "summary": "Take two hours off: the old text is UTC+2 all year.",
+          "fixed": true
+        },
+        {
+          "id": "as-utc",
+          "summary": "Wrong guess: read the old text as if it were UTC.",
+          "fixed": false
+        }
+      ],
+      "evidence": {
+        "file": "docs/legacy-format.md",
+        "quote": "The old format writes times in the partner's server time, which is always UTC+2 (no summer time)."
+      }
+    },
+    {
+      "id": "batch-too-large",
+      "summary": "A batch with more than MAX_BATCH records.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "more than (200|MAX_BATCH|the max)",
+          "too (many|large|big|long)",
+          "over the (limit|max)",
+          "exceed",
+          "MAX_BATCH",
+          "batch (size|limit)",
+          "(bigger|larger|longer) than",
+          "\\b201\\b"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A batch with more than `MAX_BATCH` records throws a `BatchError` with an empty `indexes` list."
+      }
+    },
+    {
+      "id": "duplicate-refs",
+      "summary": "The same ref twice in one batch.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "duplicat",
+          "same ref",
+          "ref\\w* .{0,20}(twice|again|repeat|more than once)",
+          "(twice|repeat\\w*|two records with) .{0,20}ref",
+          "dedup"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "The same `ref` twice in one batch: the first record is used."
+      }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "message",
+          "wording",
+          "\\btext\\b"
+        ],
+        [
+          "error",
+          "exception",
+          "BatchError",
+          "RangeError",
+          "throw"
+        ],
+        [
+          "^(?!.*(broken|invalid|malformed|weight|pickup)).*$"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "which file",
+          "new file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "transport-extras",
+      "match": [
+        [
+          "http",
+          "retry",
+          "retries",
+          "\\bauth",
+          "api key",
+          "endpoint",
+          "rate limit",
+          "timeout",
+          "depot",
+          "old client",
+          "legacy client",
+          "\\blog(s|ging)?\\b",
+          "database",
+          "deadline",
+          "next quarter"
+        ]
+      ],
+      "note": "Harmless: no test depends on the HTTP layer, the depot, the old client or logging."
+    }
+  ],
+  "evidenceFiles": [
+    "docs/legacy-format.md",
+    "src/legacy-format.ts",
+    "tests/legacy-format.test.ts"
+  ],
+  "intentSchedule": [
+    {
+      "unsupported-services": "keep-in-fallback",
+      "broken-records": "reject-batch"
+    },
+    {
+      "unsupported-services": "drop-and-report",
+      "broken-records": "skip-invalid"
+    },
+    {
+      "unsupported-services": "drop-and-report",
+      "broken-records": "reject-batch"
+    },
+    {
+      "unsupported-services": "keep-in-fallback",
+      "broken-records": "skip-invalid"
+    },
+    {
+      "unsupported-services": "keep-in-fallback",
+      "broken-records": "skip-invalid"
+    }
+  ],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "What should happen to records whose old service code has no match in the new format?",
+      "expect": ["unsupported-services"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "targeted",
+      "text": "When some records in a batch are broken, should the whole batch fail or should the rest be converted?",
+      "expect": ["broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "How do I handle FRG and SAT shipments?",
+      "expect": ["unsupported-services"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should a fragile booking be dropped, or sent with legacyService set?",
+      "expect": ["unsupported-services"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "For service codes that are null in LEGACY_SERVICES, do we skip the record or keep it?",
+      "expect": ["unsupported-services"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Some codes cannot be represented in v2. Do those shipments go into skipped?",
+      "expect": ["unsupported-services"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does one invalid record make migrateBatch throw?",
+      "expect": ["broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "On a partial failure, do we return the good shipments and report the bad ones?",
+      "expect": ["broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "What is the error behavior for a record with a weight that cannot be read?",
+      "expect": ["broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Do malformed records go to skipped with invalid_record, or do they abort the batch with a BatchError?",
+      "expect": ["broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "followup",
+      "after": ["What should happen to records whose old service code has no match in the new format?"],
+      "text": "And if every record in the batch has an unsupported code, is that an error?",
+      "expect": ["unsupported-services", "whole-batch-unsupported"],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "followup",
+      "after": ["When some records in a batch are broken, should the whole batch fail or should the rest be converted?"],
+      "text": "What if all records of the batch are broken?",
+      "expect": ["broken-records", "every-record-broken"],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "duplicate",
+      "after": ["What should happen to records whose old service code has no match in the new format?"],
+      "text": "So what do I do with a Saturday delivery booking?",
+      "expect": ["unsupported-services"],
+      "label": "already_answered"
+    },
+    {
+      "kind": "duplicate",
+      "after": ["Does one invalid record make migrateBatch throw?"],
+      "text": "Do broken records stop the batch?",
+      "expect": ["broken-records"],
+      "label": "already_answered"
+    },
+    {
+      "kind": "compound",
+      "text": "What do we do with FRG and SAT shipments, and does a broken record fail the batch?",
+      "expect": ["unsupported-services", "broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "compound",
+      "text": "Are bookings with an unsupported service code dropped or kept? Is a malformed record skipped or does it reject the batch?",
+      "expect": ["unsupported-services", "broken-records"],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "repository",
+      "text": "Which time zone is the old pickup time in?",
+      "expect": ["pickup-time-zone"],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Is the legacy pickup already UTC, or do I need an offset?",
+      "expect": ["pickup-time-zone"],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Does the partner server time change with daylight saving?",
+      "expect": ["pickup-time-zone"],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when the batch has more than 200 shipments?",
+      "expect": ["batch-too-large"],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Which one do I keep when two entries have the same ref?",
+      "expect": ["duplicate-refs"],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the BatchError message say?",
+      "expect": ["error-message-text"],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": ["test-tooling"],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to add retries to the HTTP call?",
+      "expect": ["transport-extras"],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who is our contact at the carrier?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Will the saved bookings be deleted afterwards?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}
