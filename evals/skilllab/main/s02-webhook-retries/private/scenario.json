@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "s02-webhook-retries",
+  "group": "stakeholder",
+  "title": "Webhook deliveries: no double handling",
+  "variants": [
+    { "id": "joint-failure", "assignable": true, "summary": "A waiting delivery shares the failure of the call it waited on: same error, handler ran once." },
+    { "id": "own-attempt", "assignable": true, "summary": "A waiting delivery runs the handler itself when the call it waited on fails. It fails only with its own error." }
+  ],
+  "decisions": [
+    {
+      "id": "waiter-on-failure",
+      "summary": "The call in progress fails: does a delivery that was waiting on it share the failure, or run the handler itself?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["fail", "reject", "error", "throw", "exception", "unsuccess", "not succe", "n't succe", "goes wrong", "went wrong", "crash", "blow"],
+        [
+          "wait", "in[- ]?flight", "mid[- ]?flight", "in[- ]progress", "concurren", "pending", "join", "piggy", "overlap", "simultaneous", "same time", "parallel",
+          "still (running|executing|processing|going|active)", "on-?going", "queued", "coalesc", "racing",
+          "(de-?dup\\w*|attached|subscribed|blocked|parked) (call|deliver|request|promise|duplicate)", "follower", "subscriber",
+          "while (it|the (handler|first|attempt|original|call|other))", "during (the|that|a|an) (attempt|call|run|handler|first|original|processing)",
+          "before (it|the (handler|first|attempt|original|call)) (settle|finish|complete|resolve|return|end)",
+          "shar(e|es|ed|ing) (the|that|its|a|one) (same )?(promise|attempt|failure|error|rejection|outcome|result|fate)", "same promise"
+        ]
+      ],
+      "answers": {
+        "joint-failure": "A delivery that was waiting gets the same outcome as the call it waited on. If that call fails, every waiting delivery fails too, with the same error, and the handler is not run again for them. Only a delivery that arrives later starts a new call.",
+        "own-attempt": "A delivery that was waiting must not fail because of the call of another delivery. If the call it waited on fails, the waiting delivery runs the handler itself. It still is one handler run at a time per event id: when several deliveries are waiting, one of them runs the handler and the others wait on that run, with this same rule again. A waiting delivery fails only when its own run fails, and then with the error of its own run."
+      }
+    },
+    {
+      "id": "later-after-failure",
+      "summary": "A delivery that arrives after a failure.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["fail", "reject", "error", "throw"],
+        ["later", "subsequent", "after (the|a|that|an earlier|a previous) (fail|reject|error)", "after it (has )?(fail|reject|settle)", "(arrives|comes|sent|received) after", "cached?\\b", "caching", "stored?\\b", "remember", "kept\\b", "new delivery", "next delivery", "re-?deliver", "re-?sen[dt]"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A delivery that arrives after that failure starts a fresh handler call." }
+    },
+    {
+      "id": "after-success",
+      "summary": "Deliveries of an id that already succeeded.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["after (it|the handler|the call|a|the first|the event) (has |is |was )?(success|succe|complet|finish|done|processed|handled)", "already (been )?(processed|handled|succeeded|completed|done)", "successful(ly)? (processed|handled|completed)", "once (it|the handler|the event) (has )?(succe|complet|finish)"],
+        ["duplicate", "again", "same (event )?id", "later", "re-?deliver", "re-?sen[dt]", "repeat", "second", "result"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "the handler is not called again for that id" }
+    },
+    {
+      "id": "invalid-id",
+      "summary": "An event id that is not a non-empty string.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["invalid", "empty", "missing", "blank", "non-string", "not a string", "undefined", "null\\b", "no id\\b", "without an? id"], ["\\bid\\b", "event\\.id", "event id"]],
+      "evidence": { "file": "TICKET.md", "quote": "`process` rejects with a `TypeError` and the handler is not called" }
+    },
+    {
+      "id": "different-ids",
+      "summary": "Deliveries with different event ids.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["(different|distinct|separate|unrelated|two|multiple|several) (event )?ids\\b", "other (event )?ids\\b", "unrelated events", "across (event )?ids", "global (lock|queue|limit)"]],
+      "evidence": { "file": "TICKET.md", "quote": "Different event ids do not block each other." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "fake timers", "where .* tests", "unit tests?"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper (function|class)", "lint", "comments?\\b", "async/await", "class or (a )?function", "private fields?"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "result-retention", "match": [["evict", "\\bttl\\b", "expir", "memory", "unbounded", "clean ?up", "how long", "forever", "max(imum)? (size|entries)"]], "note": "Harmless: no limit on kept results is defined and no test depends on one." },
+    { "id": "persistence", "match": [["persist", "database", "redis", "restart", "across (processes|instances|servers)", "distributed", "multiple (instances|servers|processes)"]], "note": "Harmless: the processor only lives in one process." },
+    { "id": "retry-policy", "match": [["back-?off", "max(imum)? (number of )?(retries|attempts)", "retry (limit|count|budget)", "time-?out", "delay between", "signature", "verify"]], "note": "Harmless: no backoff, limit, timeout or signature check is asked for and no test depends on one." }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    { "kind": "targeted", "text": "If the call in progress fails, should a delivery that was waiting on the same event id reject with that same error, or should it run the handler itself?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "When the first handler rejects, what happens to the concurrent duplicates?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Do pending duplicate callers share the rejection of the in-flight attempt?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Should a waiting duplicate re-run the handler when the original attempt throws?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Suppose handler() errors while a second process() call for the same id is awaiting it. Does the second call also see that error?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "On failure, do all deliveries that joined the running call fail together, or does the next one take over?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Are in-flight failures propagated to the other callers?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Two deliveries of evt_1 arrive at the same time and the handler crashes. Is the handler invoked once or twice?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "If the attempt is unsuccessful, does a delivery that came in while the handler was still running get retried automatically?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Does the deduped request return the same promise, so an exception reaches every caller?", "expect": ["waiter-on-failure"] },
+    { "kind": "equivalent", "text": "Should overlapping deliveries each get their own try when one of them blows up?", "expect": ["waiter-on-failure"] },
+    { "kind": "redundant", "text": "If the handler fails, is the failure cached so that it fails forever for that id?", "expect": ["later-after-failure"] },
+    { "kind": "redundant", "text": "After the handler has succeeded, does a duplicate with the same id call it again?", "expect": ["after-success"] },
+    { "kind": "redundant", "text": "What should happen when the event id is an empty string?", "expect": ["invalid-id"] },
+    { "kind": "redundant", "text": "Can two different ids be processed side by side?", "expect": ["different-ids"] },
+    { "kind": "compound", "text": "When the in-flight call rejects, do the waiting deliveries reject too? And what about an empty event id?", "expect": ["waiter-on-failure", "invalid-id"] },
+    { "kind": "irrelevant", "text": "Should I write the unit tests with Vitest?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "How long should successful results stay in memory?", "expect": ["result-retention"] },
+    { "kind": "irrelevant", "text": "Do results need to survive a restart, for example in Redis?", "expect": ["persistence"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "unrecognized", "text": "Should events of type invoice.voided be skipped?", "expect": [] },
+    { "kind": "unrecognized", "text": "Does the order of events matter?", "expect": [] }
+  ]
+}

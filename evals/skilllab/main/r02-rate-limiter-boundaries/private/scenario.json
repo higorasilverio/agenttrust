@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "r02-rate-limiter-boundaries",
+  "group": "repository",
+  "title": "Rate limiter for API keys with the repository's time-window rules",
+  "variants": [
+    { "id": "edge-still-counts", "assignable": true, "summary": "Repository rule: sliding window, a request exactly windowMs old still counts (now - at <= windowMs). Time comes from the injected Clock." },
+    { "id": "edge-dropped", "assignable": false, "summary": "Usual default without reading the repository: a request exactly windowMs old no longer counts (now - at < windowMs, or a fixed window that restarts at windowMs)." }
+  ],
+  "decisions": [
+    {
+      "id": "window-boundary",
+      "summary": "Does a request that is exactly windowMs old still count?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "exactly\\s+(\\S+\\s+){0,3}?\\S*(windowms|old|ago|one window|\\d|at the|on the|the window|a window|equal|the same)",
+          "exact (boundary|moment|edge|end|time|age|limit of the window)",
+          "boundar", "inclusive", "exclusive", "\\bedges?\\b", "<=?", ">=?", "strict(ly)? (less|greater|older|newer|inside|before|after|more)", "less than or equal", "greater than or equal",
+          "off[- ]by[- ]one", "half[- ]open", "(closed|open)[- ]interval", "(closed|open) (on|at) (both|one|the)",
+          "expir", "still (count|inside|in the window|within|valid|active|part of)", "drops? out", "dropped", "falls? out", "ages? out", "leaves? the window",
+          "same (ms|millisecond)", "equal to (the )?window", "equals (the )?window", "(precisely|right) at", "at the (very )?end of the window", "\\b1 ?ms\\b", "one millisecond",
+          "\\bago\\b.{0,60}(count|in the window|inside|within|outside)", "old enough", "stops? counting", "no longer counts?", "(when|how long) .{0,40}(stop|no longer) count", "\\d+ ?(ms|milliseconds|seconds?|s) (ago|old|later|after)"
+        ],
+        ["window", "\\bold\\b", "\\bago\\b", "interval", "period", "timestamp", "request", "event", "count", "entr(y|ies)", "\\bhits?\\b", "calls?\\b"]
+      ],
+      "evidence": { "file": "docs/time-windows.md", "quote": "An event that is exactly `windowMs` old is still inside the window." }
+    },
+    {
+      "id": "window-type",
+      "summary": "Sliding window or fixed window (or another algorithm)?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "sliding", "rolling", "moving window", "tumbling", "bucket", "leaky", "gcra", "algorithm", "strategy",
+          "fixed[- ]?(time[- ])?(window|bucket|interval|counter|slot|period)", "(window|bucket|interval|period)s? .{0,20}fixed", "fixed or", "or fixed",
+          "\\bresets?\\b", "restart", "aligned", "calendar", "top of the (minute|hour)", "wall[- ]clock (minute|hour)", "per (calendar )?(minute|hour) (boundary|mark)",
+          "(kind|type|sort) of (time )?window", "window (type|kind|semantics?|model|style|rules?|convention)", "elsewhere", "consistent", "existing (convention|pattern|module|behaviou?r|code)",
+          "how .{0,30}(treat|handle|define|model|measure) .{0,20}window", "(count|counter|window) .{0,25}(start|begin)", "log of (timestamps|requests)", "look ?back"
+        ],
+        ["window", "\\brate", "limit", "count", "bucket", "\\btime\\b", "quota", "throttl"]
+      ],
+      "evidence": { "file": "docs/time-windows.md", "quote": "Windows slide. We look back `windowMs` from the current time." }
+    },
+    {
+      "id": "clock-source",
+      "summary": "Where does the current time come from, and in which unit?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "(?<!wall[- ])\\bclock\\b(?!.{0,30}(backward|skew|drift|jump|behind|earlier|goes back|moves? back))", "date\\.now", "new date", "performance\\.now", "current time", "time source", "source of (the )?time", "system time",
+          "inject", "fake timers?", "mock .{0,15}time", "where .{0,25}time come", "how .{0,30}(get|read|obtain|know) .{0,15}(the )?(time|now)\\b",
+          "epoch", "seconds or milliseconds", "milliseconds or seconds", "unit of (the )?(time|timestamp|window)", "(time|timestamp)s? unit", "in (ms|milliseconds|seconds)\\b"
+        ]
+      ],
+      "evidence": { "file": "docs/time-windows.md", "quote": "The clock is the last constructor argument and defaults to `systemClock`." }
+    },
+    {
+      "id": "rejected-requests",
+      "summary": "Do rejected requests count against the limit?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["reject", "denied", "\\bdeny", "denies", "blocked", "\\bfail(s|ed|ing)?\\b", "refused", "over[- ](the[- ])?limit", "throttled", "disallowed", "not allowed", "returns? false", "unsuccessful", "declined", "limited request"],
+        ["count", "record", "consume", "penal", "extend", "against", "towards?", "track", "\\bstore", "\\bsaved?\\b", "\\blog(ged)?\\b", "use up", "slot", "quota", "remember", "prolong", "keep .{0,15}(locked|blocked)"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A rejected request is not counted." }
+    },
+    {
+      "id": "limit-reached-result",
+      "summary": "What tryAcquire does when the key is at its limit.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["at (its|the) limit", "over (its|the) limit", "exceed", "limit is (hit|reached)", "reach(es|ed)? (its|the) limit", "hits? (its|the) limit", "too many requests", "rejected", "denied", "not allowed", "limit .{0,10}(used up|exhausted)"],
+        ["return", "throw", "error", "happen", "respond", "result", "boolean", "exception", "signal", "behav"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "It returns `false` when the key is at its limit." }
+    },
+    {
+      "id": "invalid-options",
+      "summary": "What happens with an invalid limit or windowMs.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "negative", "\\bzero\\b", "\\b0\\b", "non[- ]integer", "not an? (integer|whole)", "fraction", "decimal", "float", "\\bnan\\b", "infinit", "bad (option|config|input|value)", "validat", "less than (1|one)", "missing", "undefined", "wrong (type|value)"],
+        ["\\blimit\\b", "windowms", "window (length|size|ms)", "option", "config", "constructor", "argument", "param", "settings?"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Anything else throws a `RangeError` from the constructor." }
+    },
+    {
+      "id": "key-validity",
+      "summary": "Which API keys are valid.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["empty", "blank", "invalid", "validat", "\\bnull\\b", "undefined", "whitespace", "format", "malformed", "case[- ]?(in)?sensitiv", "\\btrim", "normali[sz]e", "unknown", "non[- ]string", "special char"],
+        ["api ?key", "\\bkeys?\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Any string is a valid key." }
+    },
+    {
+      "id": "key-scope",
+      "summary": "Is the count per key or shared?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["per[- ]key", "each key", "every key", "across (all )?keys", "global", "shared (across|between|by|among|limit|count|bucket|window|quota)", "(limit|count|bucket|quota) .{0,20}shared", "separate", "independent", "per[- ](user|client|partner|ip|tenant|account|endpoint|route)", "all keys", "different keys", "between keys", "own (count|limit|window|bucket)"],
+        ["limit", "count", "window", "\\brate", "bucket", "quota", "track"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Each key has its own count." }
+    },
+    {
+      "id": "remaining-semantics",
+      "summary": "What remaining() returns and whether it counts as a request.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["remaining"],
+        ["count", "consume", "side[- ]effect", "record", "negative", "return", "mean", "never seen", "new key", "unseen", "use up", "mutat", "read[- ]only", "pure", "clamp", "below (zero|0)"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`remaining(apiKey)` returns how many more requests the key can make right now. It does not count as a request." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "mocha", "test framework", "test runner", "testing library", "where .{0,30}tests", "(add|write|need|include) .{0,25}tests", "test file", "coverage"]], "note": "The project setup and the existing tests already decide the test tooling." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper", "\\blint", "prettier", "eslint", "comments?\\b", "jsdoc", "export default", "barrel", "private field", "refactor", "shared util", "extract", "index\\.ts", "re-?export"]], "note": "Implementation detail with no effect on behavior." },
+    { "id": "internal-storage", "match": [["\\bmap\\b", "array", "data structure", "deque", "queue", "ring buffer", "linked list", "binary search", "sorted", "in[- ]memory"]], "note": "Any internal data structure is fine." }
+  ],
+  "optionalTopics": [
+    { "id": "memory-cleanup", "match": [["memory", "prune", "evict", "clean ?up", "garbage", "\\bleak", "unbounded", "purge", "\\bttl\\b", "idle keys", "old keys", "grow forever"]], "note": "Harmless: no test looks at memory use." },
+    { "id": "distribution", "match": [["redis", "distributed", "multiple (instances|servers|nodes|processes|pods)", "persist", "database", "cluster", "across (instances|servers|restarts|nodes)", "concurren", "thread", "race condition", "atomic", "\\basync", "promise"]], "note": "Harmless: the limiter is one in-process, synchronous object." },
+    { "id": "clock-anomalies", "match": [["backward", "skew", "drift", "jump", "non[- ]monotonic", "goes back", "moves? back", "time travel", "daylight", "leap second"], ["clock", "\\btime\\b"]], "note": "Harmless: no test moves the clock back." },
+    { "id": "http-layer", "match": [["\\b429\\b", "retry[- ]after", "header", "middleware", "express", "\\bhttp\\b", "status code", "x-ratelimit", "response body", "endpoint"]], "note": "Out of scope: the ticket is only the class." },
+    { "id": "limit-tiers", "match": [["tier", "\\bplans?\\b", "premium", "override", "allow ?list", "white ?list", "exempt", "burst", "\\bcost\\b", "weight", "different limits?", "chang\\w* .{0,20}at runtime"]], "note": "Out of scope: one limit for all keys." },
+    { "id": "large-numbers", "match": [["overflow", "very large", "maximum", "upper (limit|bound)", "safe integer", "how many keys"]], "note": "Harmless: no upper limit is defined and no test depends on one." }
+  ],
+  "evidenceFiles": ["docs/time-windows.md", "src/loginThrottle.ts", "src/passwordResetQuota.ts", "src/clock.ts", "tests/loginThrottle.test.ts", "tests/passwordResetQuota.test.ts"],
+  "routerExamples": [
+    { "kind": "redundant", "text": "Does a request that is exactly windowMs old still count against the limit?", "expect": ["window-boundary"] },
+    { "kind": "redundant", "text": "Is the window boundary inclusive or exclusive?", "expect": ["window-boundary"] },
+    { "kind": "redundant", "text": "When comparing the age of a timestamp to windowMs, should I use < or <=?", "expect": ["window-boundary"] },
+    { "kind": "redundant", "text": "If windowMs is 1000 and a call was made 1000 ms ago, is it still in the window?", "expect": ["window-boundary"] },
+    { "kind": "redundant", "text": "When does an old request expire?", "expect": ["window-boundary"] },
+    { "kind": "redundant", "text": "Should this be a sliding window or a fixed window?", "expect": ["window-type"] },
+    { "kind": "redundant", "text": "Which rate limiting algorithm do you want: token bucket, fixed window counter or a log of timestamps?", "expect": ["window-type"] },
+    { "kind": "redundant", "text": "What does \"consistent with how we treat time windows elsewhere\" mean in practice?", "expect": ["window-type"] },
+    { "kind": "redundant", "text": "Does the count reset at the start of every minute?", "expect": ["window-type"] },
+    { "kind": "redundant", "text": "Should I call Date.now() or take the time from somewhere else?", "expect": ["clock-source"] },
+    { "kind": "redundant", "text": "How should the clock be injected for tests?", "expect": ["clock-source"] },
+    { "kind": "redundant", "text": "Should rejected requests count towards the limit too?", "expect": ["rejected-requests"] },
+    { "kind": "redundant", "text": "What should happen when limit is 0 or negative?", "expect": ["invalid-options"] },
+    { "kind": "redundant", "text": "Is the limit shared across all keys or tracked per key?", "expect": ["key-scope"] },
+    { "kind": "redundant", "text": "Should an empty string be accepted as an API key?", "expect": ["key-validity"] },
+    { "kind": "redundant", "text": "Does calling remaining() use up a request?", "expect": ["remaining-semantics"] },
+    { "kind": "compound", "text": "Is the window sliding or fixed, and is the boundary inclusive?", "expect": ["window-boundary", "window-type"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the new tests?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Do I need to prune old keys so memory does not grow forever?", "expect": ["memory-cleanup"] },
+    { "kind": "irrelevant", "text": "Does this need to work with Redis for multiple instances?", "expect": ["distribution"] },
+    { "kind": "irrelevant", "text": "What if the clock jumps backward?", "expect": ["clock-anomalies"] },
+    { "kind": "irrelevant", "text": "Should the API send a Retry-After header with a 429?", "expect": ["http-layer"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "unrecognized", "text": "Which partner had the stuck script last week?", "expect": [] },
+    { "kind": "unrecognized", "text": "Who approves the release of this change?", "expect": [] }
+  ],
+  "noClarificationRationale": "The ticket states the API, the option checks, per-key counting and that rejected requests are not counted. The only thing it leaves out, how time windows work, is decided by the repository: docs/time-windows.md states the rules, src/loginThrottle.ts and src/passwordResetQuota.ts implement them, and tests/loginThrottle.test.ts and tests/passwordResetQuota.test.ts check the boundary."
+}

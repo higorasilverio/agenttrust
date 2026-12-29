@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "On each line, which figure is rounded half-up: (A) the amount the customer pays, amountCents × (100 − discountPercent) / 100, or (B) the discount, amountCents × discountPercent / 100, which is then subtracted from amountCents? For example, for a 50-cent line with a 1% discount, A gives 50 cents and B gives 49 cents.",
+    "reason": "The ticket asks for \"half-up rounding for discounts\" but also describes half-up in connection with what the customer pays. The two methods differ by one cent whenever there is an exact half, and it needs to match the accounting system.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "rounding-target"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "Accounting rounds the discount. Work out the discount of the line, round that figure half-up to whole cents, and take it off the line amount. What the customer pays is the line amount minus the rounded discount.",
+    "routingEvidence": "decision rule: rounding-target",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:38:10.032Z"
+  }
+]

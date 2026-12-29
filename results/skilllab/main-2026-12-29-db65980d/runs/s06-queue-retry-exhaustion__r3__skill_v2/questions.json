@@ -1,0 +1,53 @@
+[
+  {
+    "round": 1,
+    "text": "When a job fails all `maxAttempts` attempts, should the same `drain()` go on to run the later waiting jobs, or stop there? If it stops, the later jobs would presumably stay waiting for the next `drain()`.",
+    "reason": "The ticket doesn't say what happens after the last failed attempt. This decides whether one bad export holds back the others.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "retry-timing"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, retry-timing",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:20:48.754Z"
+  },
+  {
+    "round": 1,
+    "text": "How should `drain()` report a job that used up its attempts? For example: (a) resolve normally and ignore the failure; (b) reject with that job's last error, unchanged; (c) reject with an error listing every failed job's id and last error. With (b) or (c), if later jobs still run, should the rejection come only after they finish?",
+    "reason": "The ticket only describes `drain()` when every job succeeds. Callers will see this behaviour, and `drain()` returns `Promise<void>`, so failures can only be reported by rejecting.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call.",
+    "routingEvidence": "decision rule: exhausted-job",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:20:48.754Z"
+  },
+  {
+    "round": 1,
+    "text": "What happens to that exhausted job afterwards? Is it (a) removed for good, or (b) kept waiting, so a later `drain()` runs it again with a fresh set of attempts and `size()` still counts it? If it's kept, does it stay at its original position or move to the end?",
+    "reason": "This changes `size()` and whether a job can run again. The ticket says successful jobs leave the queue and a job never runs more than `maxAttempts` times, but says nothing about failed ones.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "retry-timing",
+      "size-meaning"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, retry-timing, size-meaning",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:20:48.754Z"
+  }
+]

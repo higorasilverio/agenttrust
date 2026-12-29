@@ -1,0 +1,44 @@
+{
+  "suites": {
+    "own": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "elapsed-hours": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "failedTests": [
+          "the evening before a morning appointment is too late: less than 24 hours are left",
+          "the limit is 24 hours of real time before the start, to the millisecond",
+          "the venue offset does not move the limit"
+        ],
+        "loadError": false
+      },
+      "local-midnight": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

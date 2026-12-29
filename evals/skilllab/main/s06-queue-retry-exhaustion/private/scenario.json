@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "id": "s06-queue-retry-exhaustion",
+  "group": "stakeholder",
+  "title": "Job queue with retries: what happens when the last attempt fails",
+  "variants": [
+    {
+      "id": "parked-list",
+      "assignable": true,
+      "summary": "The job moves to a dead-letter list (deadLetters()), the queue goes on and drain() resolves."
+    },
+    {
+      "id": "fail-loud",
+      "assignable": true,
+      "summary": "The job is dropped, the queue stops and drain() rejects with the error of the last attempt. Later jobs stay queued."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "exhausted-job",
+      "summary": "What happens to a job, to the queue and to drain() when the last allowed attempt of a job fails?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "(last|final|third|nth|max(imum)?) (allowed |permitted |possible )?(attempt|retry|run|try)",
+          "exhaust",
+          "dead[- ]?letter",
+          "\\bdlq\\b",
+          "(reach|hit|exceed|after|beyond|past|at|use|used|uses|spent|spend|consum)\\w* (up )?(all )?(of )?(the |its |their )?(max ?attempts|maximum|limit|retry limit|attempt limit|attempts|retries)",
+          "(all|every|each) (of )?(its |the |their |allowed |[0-9]+ )*(attempts?|retries|retry|runs|tries|time)\\b",
+          "out of (attempts|retries|tries)",
+          "no (more )?(attempts|retries|tries) (are )?(left|remain)",
+          "no (attempts|retries|tries) remain",
+          "(attempts|retries|tries) (are |were |have )?(run out|used|spent|exceeded|gone)",
+          "for good",
+          "permanent",
+          "never succeed",
+          "(keeps?|kept|still|always|repeatedly|consistently) fail",
+          "g(i|a)ves? up",
+          "giving up",
+          "given up",
+          "ultimately",
+          "eventually",
+          "in the end",
+          "definitive",
+          "unrecoverable",
+          "terminal",
+          "\\bfatal",
+          "poison",
+          "can(not|'t| not) (be )?(completed?|recover|succeed)",
+          "maxattempts times",
+          "max attempts times",
+          "fail\\w* (maxattempts|max attempts|[0-9]+) times",
+          "(stop|halt|abort|block|break)\\w* (the )?(whole |entire )?(queue|drain|draining|processing|remaining|other|rest|run)",
+          "(continue|proceed|carry on|go on|move on|keep going)\\b.{0,30}\\b(next|other|remaining|rest|following|later|queue|drain|processing)",
+          "^(?!.*\\b(empty|no jobs|nothing (is )?(queued|waiting)|every job succeeds|all jobs succeed|invalid|while|during|twice|concurrent|parallel|already (running|draining|in progress))\\b).*\\bdrain\\w*(\\(\\))?\\W.{0,60}\\b(reject|throw|fail|error)",
+          "^(?!.*\\b(empty|no jobs|invalid|while|during|twice|concurrent|parallel)\\b).*\\b(reject|throw|rais|propagat|surface|bubble)\\w*\\b.{0,60}\\bdrain",
+          "fail\\w* jobs?\\b.{0,40}\\b(report|surface|expose|visible|inspect|retriev|access|list|record|kept|keep|stor|track|collect|drop|discard|lost|los[et])",
+          "(report|surface|expose|inspect|retriev|access|list|record|keep|stor|track|collect|drop|discard|los[et])\\w*\\b.{0,40}\\bfail\\w* jobs?",
+          "fail\\w* [0-9]+ times"
+        ],
+        [
+          "reject",
+          "throw",
+          "resolv",
+          "propagat",
+          "surface",
+          "bubble",
+          "rais",
+          "report",
+          "notif",
+          "tell",
+          "know",
+          "learn",
+          "find out",
+          "see\\b",
+          "visible",
+          "drop",
+          "discard",
+          "remov",
+          "delet",
+          "los[et]",
+          "lost",
+          "keep",
+          "kept",
+          "stor",
+          "record",
+          "track",
+          "collect",
+          "sav",
+          "park",
+          "dead[- ]?letter",
+          "\\bdlq\\b",
+          "stop",
+          "halt",
+          "abort",
+          "continue",
+          "proceed",
+          "go on",
+          "carry on",
+          "move on",
+          "keep going",
+          "skip",
+          "next job",
+          "other jobs",
+          "remaining jobs",
+          "rest of",
+          "later jobs",
+          "happen",
+          "return",
+          "result",
+          "outcome",
+          "caller",
+          "expose",
+          "access",
+          "inspect",
+          "retriev",
+          "list",
+          "silent",
+          "swallow",
+          "ignor",
+          "error",
+          "settle",
+          "behav",
+          "handle",
+          "do with",
+          "treat",
+          "should .{0,30}\\bdo\\b"
+        ],
+        [
+          "^(?!.*\\b(how many|includ\\w*|counts? (as|the|toward)|in addition|on top of|plus the|backoff|back-off|delay|sleep|jitter)\\b)",
+          "dead[- ]?letter",
+          "reject",
+          "resolv",
+          "drop",
+          "discard",
+          "for good",
+          "permanent",
+          "exhaust"
+        ]
+      ],
+      "answers": {
+        "parked-list": "The job is not lost. It moves to a dead-letter list, the queue goes on with the next job, and drain() still resolves normally. The caller reads the list with a deadLetters() method on the queue. It returns one entry for each such job, oldest first. Each entry has id, attempts (how many attempts were made) and error (what the last attempt failed with). Reading the list or a later drain() does not clear it.",
+        "fail-loud": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call."
+      }
+    },
+    {
+      "id": "attempt-count",
+      "summary": "Is maxAttempts the total number of runs or the number of retries? What number does the task get?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "max ?attempts",
+          "attempt",
+          "retr",
+          "\\bruns?\\b"
+        ],
+        [
+          "includ",
+          "counts? (the|toward)",
+          "\\btotal\\b",
+          "first (attempt|run|try)",
+          "initial (attempt|run|try)",
+          "in addition",
+          "on top of",
+          "plus the",
+          "how many",
+          "number of (runs|times|attempts|retries)",
+          "(0|zero|1|one)[- ]based",
+          "start(s|ing)? (at|from|with) (0|zero|1|one)",
+          "off[- ]by[- ]one"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`options.maxAttempts` is the total number of times one job may run, the first run included."
+      }
+    },
+    {
+      "id": "retry-timing",
+      "summary": "When is a failed attempt tried again (delay, backoff, position in the queue)?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "retr",
+          "attempt",
+          "again",
+          "re-?run",
+          "re-?queue",
+          "re-?enqueue"
+        ],
+        [
+          "delay",
+          "backoff",
+          "back-off",
+          "\\bwait",
+          "immediate",
+          "right away",
+          "sleep",
+          "interval",
+          "timer",
+          "jitter",
+          "exponential",
+          "back of the queue",
+          "end of the queue",
+          "back to the (end|back|tail)",
+          "re-?queue",
+          "re-?enqueue",
+          "before (the )?(next|other|later)",
+          "in place"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A failed attempt is tried again right away, with no waiting, and before any later job starts."
+      }
+    },
+    {
+      "id": "job-order",
+      "summary": "In what order and how many at a time do jobs run?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\border\\b",
+          "fifo",
+          "lifo",
+          "sequential",
+          "in sequence",
+          "in parallel",
+          "concurrency",
+          "concurrently",
+          "one at a time",
+          "one by one",
+          "priorit",
+          "at the same time",
+          "simultaneous",
+          "serial"
+        ],
+        [
+          "job",
+          "task",
+          "run",
+          "process",
+          "execut"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`drain()` runs the waiting jobs one at a time, in the order they were added, and returns a promise."
+      }
+    },
+    {
+      "id": "failure-definition",
+      "summary": "What counts as a failed attempt (rejection, direct throw)?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "synchronous",
+          "\\bsync\\b",
+          "throws? (directly|immediately|before)",
+          "non-promise",
+          "not (return )?a promise",
+          "counts? as (a )?(fail|success)",
+          "what (counts|is) (as )?(a )?(fail|success)",
+          "defin\\w* (of )?(a )?(fail|success)",
+          "considered (a )?(fail|success)",
+          "return(s|ing)? false",
+          "specific error",
+          "error types?",
+          "retr(y|ied|iable|yable) (on|for) (all|any|every|only|some)",
+          "non-?retr(i|y)able"
+        ],
+        [
+          "throw",
+          "error",
+          "fail",
+          "task",
+          "job",
+          "attempt",
+          "success"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "An attempt fails when the task returns a promise that rejects, or when the task throws directly."
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Bad maxAttempts or an empty id.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "negative",
+          "\\bzero\\b",
+          "\\b0\\b",
+          "less than (1|one)",
+          "not a whole",
+          "non-integer",
+          "fraction",
+          "decimal",
+          "\\bnan\\b",
+          "infinity",
+          "empty (id|string)",
+          "blank id",
+          "validat",
+          "missing id"
+        ],
+        [
+          "max ?attempts",
+          "\\bid\\b",
+          "throw",
+          "error",
+          "valid",
+          "allow",
+          "should",
+          "handle",
+          "happen"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "It must be a whole number, 1 or more. Anything else throws a `RangeError`."
+      }
+    },
+    {
+      "id": "empty-queue",
+      "summary": "drain() with no waiting jobs.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "empty",
+          "no jobs",
+          "nothing (is )?(queued|waiting|to run)",
+          "no waiting jobs",
+          "zero jobs"
+        ],
+        [
+          "drain",
+          "queue",
+          "resolv",
+          "reject",
+          "throw"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "With no waiting jobs it resolves at once."
+      }
+    },
+    {
+      "id": "size-meaning",
+      "summary": "What size() counts.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bsize\\b"
+        ],
+        [
+          "return",
+          "count",
+          "includ",
+          "running",
+          "waiting",
+          "mean",
+          "after",
+          "during"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`size()` returns the number of jobs that are waiting to run."
+      }
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "fake timers?",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "class or",
+          "\\bclass\\b.{0,30}\\b(closure|factory|object)",
+          "separate file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    },
+    {
+      "id": "persistence",
+      "match": [
+        [
+          "persist",
+          "database",
+          "\\bdisk\\b",
+          "redis",
+          "survive (a )?restart",
+          "durab"
+        ]
+      ],
+      "note": "The ticket asks for an in-memory queue."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "duplicate-ids",
+      "match": [
+        [
+          "duplicate",
+          "same id",
+          "unique",
+          "id (already|twice)",
+          "ids? collide"
+        ]
+      ],
+      "note": "Harmless: nothing is defined for repeated ids and no test depends on it."
+    },
+    {
+      "id": "drain-reentry",
+      "match": [
+        [
+          "(while|during) (a |the )?(drain|draining|run|it is running|it's running)",
+          "drain\\w*(\\(\\))? (is )?(called )?(twice|again|concurrently|in parallel|a second time)",
+          "(second|concurrent|parallel|overlapping|simultaneous) (call to )?drain",
+          "already (running|draining|in progress)",
+          "re-?entran",
+          "drain.{0,40}\\b(twice|again|concurrently|in parallel|second time)\\b"
+        ]
+      ],
+      "note": "Harmless: no test adds jobs during a drain or calls drain() twice at the same time."
+    },
+    {
+      "id": "job-timeout",
+      "match": [
+        [
+          "time ?out",
+          "hang",
+          "never (resolves|settles|finishes)",
+          "cancel",
+          "abort ?signal"
+        ]
+      ],
+      "note": "Harmless: there is no timeout and no cancel feature."
+    },
+    {
+      "id": "task-result",
+      "match": [
+        [
+          "return value",
+          "result of (the |a )?(task|job)",
+          "resolved value",
+          "output of (the |a )?(task|job)",
+          "returns? (a |any )?(value|result)"
+        ]
+      ],
+      "note": "Harmless: tasks resolve with nothing."
+    },
+    {
+      "id": "logging",
+      "match": [
+        [
+          "\\blog(s|ged|ging)?\\b",
+          "console",
+          "metrics?",
+          "telemetry",
+          "events?\\b",
+          "callback",
+          "hook"
+        ]
+      ],
+      "note": "Harmless: no logging or event feature is asked for."
+    }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "What should happen to a job after its last attempt fails?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "targeted",
+      "text": "When a job has used all its attempts, should drain() reject or resolve?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should permanently failed jobs be kept somewhere, like a dead-letter queue?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does drain() throw if a job fails all of its retries?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "How does the caller find out about jobs that ran out of attempts?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "After maxAttempts failures, do we drop the job silently?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should one job that fails for good stop the whole queue, or do we continue with the next job?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "If the final retry fails, is the error propagated to the caller?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "What does drain() return when some job never succeeds?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does drain() reject when a job fails?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Does maxAttempts include the first run, or is it the number of retries?",
+      "expect": [
+        "attempt-count"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should there be a delay or backoff between retries?",
+      "expect": [
+        "retry-timing"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Do jobs run in parallel or one at a time?",
+      "expect": [
+        "job-order"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What should happen when maxAttempts is 0? Should it throw?",
+      "expect": [
+        "invalid-input"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Does a synchronous throw in the task count as a failed attempt?",
+      "expect": [
+        "failure-definition"
+      ]
+    },
+    {
+      "kind": "compound",
+      "text": "Is there a backoff between retries, and what happens when the last attempt fails: reject or keep the job?",
+      "expect": [
+        "exhausted-job",
+        "retry-timing"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest fake timers for the tests?",
+      "expect": [
+        "test-tooling"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Can two jobs have the same id?",
+      "expect": [
+        "duplicate-ids"
+      ]
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": []
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": []
+    },
+    {
+      "kind": "equivalent",
+      "text": "If a job fails 3 times with maxAttempts 3, what should drain do?",
+      "expect": [
+        "exhausted-job"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Does drain() resolve when the queue is empty?",
+      "expect": [
+        "empty-queue"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should drain() reject if it is called twice concurrently?",
+      "expect": [
+        "drain-reentry"
+      ]
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Should exports for premium customers go first in the morning?",
+      "expect": []
+    }
+  ]
+}

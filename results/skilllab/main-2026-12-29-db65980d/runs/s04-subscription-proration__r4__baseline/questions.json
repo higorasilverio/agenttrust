@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "When a customer cancels partway through a day (UTC), how is the unused part of the period measured? (a) To the millisecond from cancelAt to periodEnd. (b) In whole days, with the cancellation day counted as used. (c) In whole days, with the cancellation day counted as unused. If (b) or (c), does cancelling exactly at midnight UTC count the day that is just starting as unused?",
+    "reason": "The ticket says customers can cancel at any moment but doesn't give the unit for the \"unused share\", and each option refunds a different amount. For example, on a 30-day period priced at 3000 cents, cancelling at noon on day 10 refunds 2050 under (a), 2000 under (b) and 2100 under (c).",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "proration-basis",
+      "time-zone"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The refund goes by whole days. Days are UTC calendar days, like the billing periods. The day of the cancellation counts as used, whatever the time of that day, also when the customer cancels right at the start of a day. Only the full days after the cancellation day are unused. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: proration-basis, time-zone",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:16:32.964Z"
+  }
+]

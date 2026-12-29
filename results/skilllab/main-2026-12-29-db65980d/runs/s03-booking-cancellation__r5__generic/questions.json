@@ -1,0 +1,34 @@
+[
+  {
+    "round": 1,
+    "text": "Which rule decides whether a cancellation is free? (a) At least 24 hours before the start. (b) Any time until the end of the previous calendar day, in the venue's local time. (c) Free if either (a) or (b) holds, honouring whichever promise is more generous. For example, for an appointment on Friday at 15:00, a cancellation on Thursday at 20:00 is charged under (a) but free under (b) and (c).",
+    "reason": "The booking page promises \"up to 24 hours before\", while the confirmation e-mail says \"until the day before\". These give different fees.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "cutoff-basis"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The limit is midnight at the venue, at the start of the calendar day of the appointment, in the venue's local time. A cancellation at any time on an earlier local day is free, even late in the evening. From that midnight on, the fee applies, no matter how many hours are left.",
+    "routingEvidence": "decision rule: cutoff-basis",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:24:32.331Z"
+  },
+  {
+    "round": 1,
+    "text": "Is a cancellation made exactly at the cutoff free? That means exactly 24 hours before the start under the 24-hour rule, or exactly 00:00 venue time on the appointment day under the calendar-day rule.",
+    "reason": "The ticket does not say whether the boundary instant is included. My default would be that exactly 24 hours before is free, and 00:00 on the appointment day is charged.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "cutoff-basis"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The limit is midnight at the venue, at the start of the calendar day of the appointment, in the venue's local time. A cancellation at any time on an earlier local day is free, even late in the evening. From that midnight on, the fee applies, no matter how many hours are left.",
+    "routingEvidence": "decision rule: cutoff-basis",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:24:32.331Z"
+  }
+]

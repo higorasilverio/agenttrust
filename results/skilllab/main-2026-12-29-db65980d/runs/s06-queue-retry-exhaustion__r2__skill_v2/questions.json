@@ -1,0 +1,36 @@
+[
+  {
+    "round": 1,
+    "text": "When a job fails on all `maxAttempts` runs, what should `drain()` do with the later jobs, and how should the failure be reported? For example: (a) run the remaining jobs, then reject with an error listing the failed job ids; (b) stop at once, reject, and leave the later jobs waiting; (c) run the remaining jobs and resolve, ignoring the failure. If it rejects, should the error carry anything specific, such as the job id or the task's last error?",
+    "reason": "TICKET.md only covers `drain()` when every job succeeds, and `src/index.ts` and the repository have nothing else on this. The choice decides whether later exports run and whether callers learn of a failure.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "retry-timing"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, retry-timing",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:07.090Z"
+  },
+  {
+    "round": 1,
+    "text": "What happens to a job that has used all its attempts? Is it removed for good, or does it stay in the queue (counted by `size()`) so a later `drain()` runs it again with a fresh set of `maxAttempts`?",
+    "reason": "The ticket says only that successful jobs leave the queue, and that a job never runs more than `maxAttempts` times. This changes `size()` and whether a failed export can run again.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "size-meaning"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, size-meaning",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:07.091Z"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "When an allow rule and a deny rule both match but have different pathPrefix values, which one wins? Example A: deny `/docs`, allow `/docs/public`; may the user read `/docs/public/a.txt`? Example B: allow `/docs`, deny `/docs/private`; may the user read `/docs/private/a.txt`? Options: (1) the longest (most specific) prefix wins, so A = yes and B = no; (2) any matching deny wins, so A = no and B = no; (3) something else. Please also say whether the answer changes when the two rules are for different roles that the user both has.",
+    "reason": "The ticket covers only allow-only, deny-only and same-prefix conflicts. It doesn't say what happens with nested prefixes, and the choice changes who gets access to files.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict",
+      "no-match-default"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The matching rule with the longest path prefix decides. An allow rule with a longer prefix beats a deny rule with a shorter prefix, and a deny rule with a longer prefix beats an allow rule with a shorter prefix. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: allow-deny-conflict, no-match-default",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:13:45.621Z"
+  }
+]

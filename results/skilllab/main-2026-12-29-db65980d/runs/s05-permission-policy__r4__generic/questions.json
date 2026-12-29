@@ -1,0 +1,36 @@
+[
+  {
+    "round": 1,
+    "text": "When a matching allow rule and a matching deny rule have different pathPrefix values, which one wins? For example, with deny `/docs` and allow `/docs/public`, can the user act on `/docs/public/a.txt`? And with allow `/docs` and deny `/docs/private`, I assume `/docs/private/a.txt` is refused. Should the most specific (longest) prefix win, or should any matching deny always win? Does the answer change when the two rules are for different roles that the user holds, or when one lists the action explicitly and the other uses `*`?",
+    "reason": "The ticket covers only allow-only, deny-only and same-prefix conflicts. This choice decides whether an allow rule can reopen a folder inside a closed one, so a wrong guess could grant access that should be refused.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict",
+      "wildcard-action"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The matching rule with the longest path prefix decides. An allow rule with a longer prefix beats a deny rule with a shorter prefix, and a deny rule with a longer prefix beats an allow rule with a shorter prefix. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: allow-deny-conflict, wildcard-action",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:27:08.882Z"
+  },
+  {
+    "round": 1,
+    "text": "Can `resourcePath` contain `.`, `..` or empty segments, such as `/docs/public/../private/a.txt` or `/docs//private`? Should `isAllowed` throw a `RangeError` for these, or does the file service normalize paths before calling it?",
+    "reason": "The ticket only forbids a missing leading slash and a trailing slash. Under plain segment matching, such a path could get past a deny rule if the file system later resolves it.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "prefix-matching",
+      "invalid-input"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: prefix-matching, invalid-input",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:27:08.883Z"
+  }
+]

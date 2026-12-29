@@ -1,0 +1,19 @@
+[
+  {
+    "index": 1,
+    "kind": "initial",
+    "startedAt": "2026-12-29T10:12:36.142Z",
+    "durationMs": 25705,
+    "costUsd": 0.1122848,
+    "inputTokens": 12,
+    "outputTokens": 3981,
+    "cacheReadTokens": 98508,
+    "cacheCreationTokens": 15650,
+    "turns": 16,
+    "modelIds": [
+      "claude-sonnet-5-6"
+    ],
+    "ok": true,
+    "responseStatus": "completed"
+  }
+]

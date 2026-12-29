@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "pilot-2026-12-29-28a4235b",
+  "phase": "pilot",
+  "createdAt": "2026-12-29T08:45:29.795Z",
+  "frozen": true,
+  "protocolVersion": 1,
+  "seed": 20261229,
+  "repeats": 1,
+  "model": "claude-sonnet-5-6",
+  "effort": null,
+  "limits": {
+    "maxQuestions": 3,
+    "maxRounds": 2,
+    "sessionBudgetUsd": 0.75,
+    "sessionTimeoutMs": 1200000,
+    "callTimeoutMs": 720000
+  },
+  "transport": "structured_output",
+  "skillMechanism": "native_project_skill",
+  "evaluator": "docker",
+  "conditions": {
+    "baseline": {
+      "promptHash": "ecdb128ec5dd26546c4fb9a93017c58980cf58417231e6be4e88ed5aed998825",
+      "skillHash": null
+    },
+    "generic": {
+      "promptHash": "adce39ef130ec99a91c291a71ce140bf4b097dbbc8f82a2207eb3db88a2eefb9",
+      "skillHash": null
+    },
+    "skill_v1": {
+      "promptHash": "c229881acd478e46316d6ff95c1173c1611f0fae1932f6798f65ab71c28cb555",
+      "skillHash": "e91f81174ba6ffac2075ddbf52e6669534acf04248041671e1f42ee5284bed5b"
+    },
+    "skill_v2": {
+      "promptHash": "c229881acd478e46316d6ff95c1173c1611f0fae1932f6798f65ab71c28cb555",
+      "skillHash": "b805f843645782e596983f6c45cbbd47aefc83ab49581e9b71a3eacd8ba237ec"
+    }
+  },
+  "scenarios": {
+    "p01-loyalty-points": {
+      "group": "stakeholder",
+      "hash": "2e8111a7fdd4566592232a839d675ac8820ecd3f00c7d7d4e57fba928a626f6a"
+    },
+    "p02-slug-conventions": {
+      "group": "repository",
+      "hash": "c9b92091c8159868271506e372274376dea40dd3bccf05b1c1809aa67bc2bc74"
+    },
+    "p03-duration-parser": {
+      "group": "well_defined",
+      "hash": "b79efc1e480688ec7288e89c9c6e135fbf997892ad1150f65285c887027e4721"
+    }
+  },
+  "toolchainHash": "46346bb550c5a2b84b07f45a5d71a4487a6f43f408799bb4d4fe7ed4ea2ec5ed",
+  "harnessHash": "968a0bfbe2f650622750f9e9453ab184e7852a12d64ab459623ea2347e2cd07a",
+  "protocolHash": "28a4235bb62b368eb1afd5c670773061508da71d27f74691d84f50feb0bacd13",
+  "environment": {
+    "agent": "claude-code-cli",
+    "cliVersion": "2.1.358 (Claude Code)",
+    "tools": "Bash,Read,Write,Edit,Glob,Grep,Skill",
+    "allowedTools": "Bash(npm test:*) Bash(npm run test:*) Bash(npm run typecheck:*) Bash(npx vitest:*) Bash(npx tsc:*) Skill",
+    "permissionMode": "acceptEdits",
+    "settingSources": "project",
+    "bashSandbox": "enabled, no network, home folder not readable except the node install",
+    "node": "v24.23.0",
+    "platform": "darwin arm64",
+    "docker": "29.6.2",
+    "evalImage": "agenttrust-skilllab-eval:46346bb550c5",
+    "gitCommit": "da9062cbe79bc5c3f66e2b50fcaa953e033ba3f3",
+    "gitDirty": "yes"
+  },
+  "notes": [
+    "smoke 2: sandbox allows node install, skill proof from saved session"
+  ]
+}

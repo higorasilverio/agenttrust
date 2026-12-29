@@ -1,0 +1,7 @@
+{
+  "TICKET.md": "44e567d09b37fdce835da6361a2e58bec2acd3761c1210731c77b895fb9fbc60",
+  "package.json": "09815544bd5c0e711b191c09b766eb76781c93eefaaf6e52410425439a5ccac4",
+  "src/index.ts": "23e315b52eb6d7ae9cd50d5b276495ea9d1156b9de6822590726a542dbd3abca",
+  "tsconfig.json": "abe4f84c46ea0eef7534205d894d6e55bd81d27a1d8fee10d4596d1af3642fcf",
+  "vitest.config.ts": "249de6fbd61b63691ec84dc6ebc4a3073736e1a172cea613df84aabae119d05a"
+}

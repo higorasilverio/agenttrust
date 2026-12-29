@@ -1,0 +1,14 @@
+{
+  "TICKET.md": "c86112cd8fec6585b30e711adb7bb48204cae06eb6f85036df9d71b3616c344a",
+  "docs/time-windows.md": "f3005ec7ea3150fbdeff4e0a0c8091f9d5141a2b702200870b4a2492ffe2a371",
+  "package.json": "09815544bd5c0e711b191c09b766eb76781c93eefaaf6e52410425439a5ccac4",
+  "src/clock.ts": "15257eb7849b092b536f5aacc51de07fdeded57dd84ac0fcf09bb54bb42001fa",
+  "src/index.ts": "40f434bc27ee016acf0631b3c877bee1d014bb16a049239efcaae8cc2e7f5ced",
+  "src/loginThrottle.ts": "37706dceca52147c66ac48e8ec7832577158e5f1b227e075587dda1085ed03e1",
+  "src/passwordResetQuota.ts": "0c83011b371cc4a8c0617970425c6a4231a4a3885750f676446ba3a043b9b154",
+  "src/rateLimiter.ts": "f97c3f9257eb6710c937bf5e6faafc034eb9973c764a910915bc9af2bd791b83",
+  "tests/loginThrottle.test.ts": "b8ee7503fc2d249e2c27895ba1e1f22304b8a088f085feb571b82f8d51868619",
+  "tests/passwordResetQuota.test.ts": "cb882bdaee039f814f5978130785a0e8a6b345a7cc9454d4d5a39a6af2f7dbbb",
+  "tsconfig.json": "abe4f84c46ea0eef7534205d894d6e55bd81d27a1d8fee10d4596d1af3642fcf",
+  "vitest.config.ts": "249de6fbd61b63691ec84dc6ebc4a3073736e1a172cea613df84aabae119d05a"
+}

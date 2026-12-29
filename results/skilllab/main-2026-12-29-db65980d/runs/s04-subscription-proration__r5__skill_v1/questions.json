@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "How should the unused share be measured when a customer cancels partway through a day? (a) To the exact millisecond: (periodEnd - cancelAt) / (periodEnd - periodStart). (b) In whole UTC days, with the cancellation day counted as used, so only full days after it are refunded. (c) In whole UTC days, with the cancellation day counted as unused and refunded. If (b) or (c), does a cancellation exactly at 00:00 UTC count that new day as unused?",
+    "reason": "The ticket says customers can cancel at any moment and periods are whole UTC days, but not which unit the share uses. This changes the refund: for a 30-day, 3000-cent plan cancelled at noon on day 1, (a) gives 2950, (b) gives 2900 and (c) gives 3000.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "proration-basis",
+      "time-zone"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The refund goes by exact time. The unused share is the time from the moment of the cancellation to the end of the period, to the millisecond, divided by the full length of the period. Nothing is rounded to days or hours. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: proration-basis, time-zone",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:11:19.748Z"
+  }
+]

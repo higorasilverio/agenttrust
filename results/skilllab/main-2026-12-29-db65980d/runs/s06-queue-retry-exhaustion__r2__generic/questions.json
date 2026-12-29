@@ -1,0 +1,47 @@
+[
+  {
+    "round": 1,
+    "text": "When a job fails all `maxAttempts` attempts, what should happen? (a) Should `drain()` carry on with the later jobs or stop there? (b) Should `drain()` resolve or reject, and with what (for example the job id and last error)? (c) Is the failed job dropped, or kept in the queue (counted by `size()`) for a later `drain()`, and if kept, does it get a fresh set of attempts?",
+    "reason": "The ticket only describes what happens when every job succeeds. This decides whether one bad export blocks the others, is silently lost, or gets rerun.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "size-meaning"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, size-meaning",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:48.384Z"
+  },
+  {
+    "round": 1,
+    "text": "What should `add` do with an id that is already in the queue, either waiting or currently running: reject it (with which error), ignore it, replace the old task, or allow both? May the id be reused after that job has finished?",
+    "reason": "Jobs have ids, but the ticket doesn't say they must be unique. Allowing duplicates could run the same export twice.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [],
+    "topicIds": [],
+    "verdict": "indeterminate",
+    "budgetUnits": 1,
+    "answerSent": "I cannot answer that as asked. Please ask one specific question about the expected behavior.",
+    "routingEvidence": "routing miss: no rule matched",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:48.386Z"
+  },
+  {
+    "round": 1,
+    "text": "While a `drain()` is still running: should jobs added then run in that same drain? And what should a second `drain()` call do: return the same result as the active one, reject, or something else?",
+    "reason": "Nightly exports could overlap. Without a rule, two drains could run jobs in parallel and break the one-at-a-time order.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [],
+    "topicIds": [],
+    "verdict": "indeterminate",
+    "budgetUnits": 1,
+    "answerSent": "I cannot answer that as asked. Please ask one specific question about the expected behavior.",
+    "routingEvidence": "routing miss: no rule matched",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:48.386Z"
+  }
+]

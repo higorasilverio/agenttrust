@@ -1,0 +1,44 @@
+{
+  "suites": {
+    "own": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "parked-list": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      },
+      "fail-loud": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "failedTests": [
+          "drain rejects with the error of the last run and stops there",
+          "the jobs behind the failed job run on the next drain, the failed job is gone",
+          "the error is the one from the last run, not from an earlier run"
+        ],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

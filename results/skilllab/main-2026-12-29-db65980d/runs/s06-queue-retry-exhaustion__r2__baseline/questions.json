@@ -1,0 +1,35 @@
+[
+  {
+    "round": 1,
+    "text": "When a job fails on all maxAttempts, what should happen to the other waiting jobs and to drain()? Should later jobs still run, with drain() reporting the failure at the end (or resolving normally)? Or should drain() stop and reject right away, leaving the later jobs in the queue?",
+    "reason": "The ticket only describes drain() when every job succeeds. This decides whether one failed export blocks the rest of the nightly run.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "retry-timing"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, retry-timing",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:04.740Z"
+  },
+  {
+    "round": 1,
+    "text": "How should the caller learn about an exhausted job? For example, should drain() reject (with the last error, or an error listing the failed job ids), or resolve and stay silent? And should the failed job be dropped, or stay in the queue so a later drain() runs it again with a fresh set of attempts?",
+    "reason": "The ticket doesn't say. It affects whether a failed export can be silently lost, and what size() returns afterwards.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call.",
+    "routingEvidence": "decision rule: exhausted-job",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:04.742Z"
+  }
+]

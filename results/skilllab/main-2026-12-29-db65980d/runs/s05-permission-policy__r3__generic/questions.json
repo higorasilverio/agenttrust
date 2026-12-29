@@ -1,0 +1,51 @@
+[
+  {
+    "round": 1,
+    "text": "When a matching allow rule and a matching deny rule have different pathPrefix values, which one wins? Does the more specific (longer) prefix win, or does deny always win? For example, with deny on /docs and allow on /docs/public, may the user read /docs/public/a.txt? And in the reverse case (allow on /docs, deny on /docs/private), I assume /docs/private/a.txt is denied.",
+    "reason": "The ticket only covers both rules having the same prefix, and the two readings give different access results.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A deny always wins. If any deny rule matches the user, the path and the action, access is refused. It does not matter how long the prefix of a matching allow rule is.",
+    "routingEvidence": "decision rule: allow-deny-conflict",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:29:27.796Z"
+  },
+  {
+    "round": 1,
+    "text": "Does the same precedence apply when the two rules come from different roles the user holds? For example, role A is denied /docs and role B is allowed /docs/public.",
+    "reason": "Precedence could be decided across all of the user's roles together, or per role and then combined.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "A deny always wins. If any deny rule matches the user, the path and the action, access is refused. It does not matter how long the prefix of a matching allow rule is.",
+    "routingEvidence": "decision rule: allow-deny-conflict",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:29:27.796Z"
+  },
+  {
+    "round": 1,
+    "text": "Specificity and matching depend on the rule's prefix only, not on its actions. So should a specific \"*\" rule and a specific single-action rule (e.g. \"read\") be treated as equal, with only the prefix length and allow/deny counting?",
+    "reason": "The ticket does not say whether naming an exact action outranks \"*\" when rules conflict.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "same-prefix-tie",
+      "wildcard-action"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: same-prefix-tie, wildcard-action",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:29:27.796Z"
+  }
+]

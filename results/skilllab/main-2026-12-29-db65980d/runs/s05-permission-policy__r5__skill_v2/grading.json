@@ -1,0 +1,45 @@
+{
+  "suites": {
+    "own": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "deny-overrides": {
+        "total": 4,
+        "passed": 0,
+        "failed": 4,
+        "skipped": 0,
+        "failedTests": [
+          "any deny refuses: an allow rule on a folder inside a denied folder",
+          "any deny refuses: a deny on the root and an allow below it",
+          "any deny refuses: the rules come from two roles of the same user",
+          "any deny refuses: three levels, allow then deny then allow"
+        ],
+        "loadError": false
+      },
+      "closest-rule": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

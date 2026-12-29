@@ -1,0 +1,51 @@
+[
+  {
+    "round": 1,
+    "text": "When a job fails all `maxAttempts` attempts, should `drain()` still run the jobs queued after it, or stop there? If it stops, should those jobs stay waiting for the next `drain()`?",
+    "reason": "The ticket only describes retries and the case where every job succeeds. This choice decides whether one broken export blocks the rest of the night's exports.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "retry-timing"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: retry-timing",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:45.052Z"
+  },
+  {
+    "round": 1,
+    "text": "What should the `drain()` promise do if one or more jobs used up all their attempts? Should it resolve normally, or reject? If it rejects, when (right away or after the other jobs have run), and with what error (for example the last error from the task, or an error listing the failed job ids)?",
+    "reason": "This is how the caller learns that an export failed. The current return type is `Promise<void>`, so there is no result value to report failures in.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "retry-timing"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, retry-timing",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:45.052Z"
+  },
+  {
+    "round": 1,
+    "text": "What happens to a job that used up all its attempts: is it removed from the queue for good, or kept so the next `drain()` runs it again? If kept, does it get a fresh set of `maxAttempts`, and where does it sit relative to other jobs?",
+    "reason": "This affects what `size()` returns and whether a failed export can run more than `maxAttempts` times in total.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The job is dropped, nothing keeps it. The queue stops at that point and drain() rejects with the same error that the last attempt failed with. Jobs that were added after the failed job stay in the queue and run on the next drain() call.",
+    "routingEvidence": "decision rule: exhausted-job",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:40:45.052Z"
+  }
+]

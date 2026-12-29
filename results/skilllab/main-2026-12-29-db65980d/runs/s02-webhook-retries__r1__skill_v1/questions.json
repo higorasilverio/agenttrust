@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "When the handler call fails, what should happen to the deliveries with the same id that arrived during that call and are waiting for it? (a) They all reject with the same error, and only a delivery arriving after the failure starts a new call. (b) They don't reject yet; one new handler call starts (still one at a time) and they share its result. If (b), how many retries are allowed before the waiting deliveries reject, for example one per waiting delivery or just one in total?",
+    "reason": "The ticket says what happens to the delivery that started a failed call and to deliveries arriving after the failure, but not to the ones already waiting. The choice changes what those callers receive and how many times the handler runs, which could affect duplicate receipts.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "waiter-on-failure",
+      "later-after-failure"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A delivery that was waiting gets the same outcome as the call it waited on. If that call fails, every waiting delivery fails too, with the same error, and the handler is not run again for them. Only a delivery that arrives later starts a new call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: waiter-on-failure, later-after-failure",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:25:07.868Z"
+  }
+]

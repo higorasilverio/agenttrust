@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "On each line, which value is rounded half-up: the discount amount (then subtracted from the line amount), or the discounted amount the customer pays? For example, for amountCents = 5 with a 10% discount, should the customer pay 4 (discount 0.5 rounds up to 1) or 5 (payable 4.5 rounds up to 5)?",
+    "reason": "The ticket says \"half-up rounding for discounts\" but also defines lineTotalCents as what the customer pays. The two readings differ by 1 cent whenever there is an exact half cent, which is the kind of mismatch Finance reported. Neither TICKET.md nor the types in src/index.ts settle it.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "rounding-target",
+      "rounding-mode"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "Accounting rounds the discount. Work out the discount of the line, round that figure half-up to whole cents, and take it off the line amount. What the customer pays is the line amount minus the rounded discount. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: rounding-target, rounding-mode",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:41:22.780Z"
+  }
+]

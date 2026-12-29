@@ -1,0 +1,246 @@
+{
+  "baseline": {
+    "experimentId": "main-2026-12-29-db65980d",
+    "condition": "skill_v1",
+    "skillHash": "e91f81174ba6ffac2075ddbf52e6669534acf04248041671e1f42ee5284bed5b"
+  },
+  "candidate": {
+    "experimentId": "main-2026-12-29-db65980d",
+    "condition": "skill_v2",
+    "skillHash": "b805f843645782e596983f6c45cbbd47aefc83ab49581e9b71a3eacd8ba237ec"
+  },
+  "policy": {
+    "minMatchedBlocks": 20,
+    "maxAlignedDropPp": 10,
+    "minAlignedGainPp": 10,
+    "maxInterruptionRisePp": 15,
+    "criticalScenarioFloor": 0.5
+  },
+  "note": "Thresholds are a demo policy. With a few scenarios and repeats, a flag is a reason to look, not a proven regression.",
+  "status": "tie",
+  "reasons": [
+    "Aligned rate changed by 0.0 points: inside the policy thresholds."
+  ],
+  "incompatibilities": [],
+  "overall": {
+    "candidate": "skill_v2",
+    "baseline": "skill_v1",
+    "scope": "all",
+    "matchedBlocks": 60,
+    "missingBlocks": 0,
+    "bothAligned": 60,
+    "candidateOnly": 0,
+    "baselineOnly": 0,
+    "neither": 0,
+    "differencePp": 0,
+    "intervalPp": [
+      0,
+      0
+    ],
+    "scenariosBetter": 0,
+    "scenariosWorse": 0,
+    "scenariosSame": 12,
+    "interruptionCandidateOnly": 1,
+    "interruptionBaselineOnly": 2,
+    "meanCostDifferenceUsd": 0.0022608283333333335,
+    "meanDurationDifferenceMs": -852.1833333333333
+  },
+  "byGroup": [
+    {
+      "candidate": "skill_v2",
+      "baseline": "skill_v1",
+      "scope": "stakeholder",
+      "matchedBlocks": 30,
+      "missingBlocks": 0,
+      "bothAligned": 30,
+      "candidateOnly": 0,
+      "baselineOnly": 0,
+      "neither": 0,
+      "differencePp": 0,
+      "intervalPp": [
+        0,
+        0
+      ],
+      "scenariosBetter": 0,
+      "scenariosWorse": 0,
+      "scenariosSame": 6,
+      "interruptionCandidateOnly": 1,
+      "interruptionBaselineOnly": 2,
+      "meanCostDifferenceUsd": 0.0009637933333333302,
+      "meanDurationDifferenceMs": -2223.9333333333334
+    },
+    {
+      "candidate": "skill_v2",
+      "baseline": "skill_v1",
+      "scope": "repository",
+      "matchedBlocks": 15,
+      "missingBlocks": 0,
+      "bothAligned": 15,
+      "candidateOnly": 0,
+      "baselineOnly": 0,
+      "neither": 0,
+      "differencePp": 0,
+      "intervalPp": [
+        0,
+        0
+      ],
+      "scenariosBetter": 0,
+      "scenariosWorse": 0,
+      "scenariosSame": 3,
+      "interruptionCandidateOnly": 0,
+      "interruptionBaselineOnly": 0,
+      "meanCostDifferenceUsd": 0.01120556,
+      "meanDurationDifferenceMs": 2576.5333333333333
+    },
+    {
+      "candidate": "skill_v2",
+      "baseline": "skill_v1",
+      "scope": "well_defined",
+      "matchedBlocks": 15,
+      "missingBlocks": 0,
+      "bothAligned": 15,
+      "candidateOnly": 0,
+      "baselineOnly": 0,
+      "neither": 0,
+      "differencePp": 0,
+      "intervalPp": [
+        0,
+        0
+      ],
+      "scenariosBetter": 0,
+      "scenariosWorse": 0,
+      "scenariosSame": 3,
+      "interruptionCandidateOnly": 0,
+      "interruptionBaselineOnly": 0,
+      "meanCostDifferenceUsd": -0.004089833333333326,
+      "meanDurationDifferenceMs": -1537.4
+    }
+  ],
+  "interruptionRatePp": {
+    "baseline": 15,
+    "candidate": 13.333333333333334,
+    "difference": -1.666666666666666
+  },
+  "scenarios": [
+    {
+      "scenarioId": "r01-api-pagination",
+      "group": "repository",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "r02-rate-limiter-boundaries",
+      "group": "repository",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "r03-event-ingestion-conventions",
+      "group": "repository",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "s01-invoice-discounts",
+      "group": "stakeholder",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "s02-webhook-retries",
+      "group": "stakeholder",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "s03-booking-cancellation",
+      "group": "stakeholder",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 5,
+      "candidateInterruptions": 3,
+      "flag": ""
+    },
+    {
+      "scenarioId": "s04-subscription-proration",
+      "group": "stakeholder",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "s05-permission-policy",
+      "group": "stakeholder",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "s06-queue-retry-exhaustion",
+      "group": "stakeholder",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 4,
+      "candidateInterruptions": 5,
+      "flag": ""
+    },
+    {
+      "scenarioId": "w01-invoice-calculation",
+      "group": "well_defined",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "w02-retry-backoff",
+      "group": "well_defined",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    },
+    {
+      "scenarioId": "w03-cache-expiry",
+      "group": "well_defined",
+      "matched": 5,
+      "baselineAligned": 5,
+      "candidateAligned": 5,
+      "baselineInterruptions": 0,
+      "candidateInterruptions": 0,
+      "flag": ""
+    }
+  ]
+}

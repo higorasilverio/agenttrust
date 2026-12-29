@@ -1,0 +1,34 @@
+[
+  {
+    "round": 1,
+    "text": "Which rule decides whether a cancellation is free: (a) at least 24 hours before the start, (b) any time until the end of the day before the appointment, in the venue's local time, or (c) free if either one is met? If it is something else, please describe it.",
+    "reason": "The booking page promises 24 hours and the confirmation e-mail says \"until the day before\". For a 09:00 appointment, cancelling at 20:00 the previous evening is charged under (a) but free under (b). For a late appointment, the two differ the other way for part of the previous day.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "cutoff-basis"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The limit is 24 full hours before the start of the appointment, in real elapsed time. A cancellation exactly 24 hours before the start is still free. Any later, the fee applies. The venue's local date and its offset play no part in this.",
+    "routingEvidence": "decision rule: cutoff-basis",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:19:34.065Z"
+  },
+  {
+    "round": 1,
+    "text": "Is a cancellation made exactly at the cutoff still free? That means exactly 24 hours before the start under the 24-hour rule, or exactly 00:00 venue time on the appointment day under the day-before rule.",
+    "reason": "\"Up to 24 hours before\" can be read either way, and this decides the result at the boundary.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "cutoff-basis"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The limit is 24 full hours before the start of the appointment, in real elapsed time. A cancellation exactly 24 hours before the start is still free. Any later, the fee applies. The venue's local date and its offset play no part in this.",
+    "routingEvidence": "decision rule: cutoff-basis",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:19:34.065Z"
+  }
+]

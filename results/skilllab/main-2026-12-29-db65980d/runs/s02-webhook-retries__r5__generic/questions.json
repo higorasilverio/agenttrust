@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "A second delivery is waiting on a handler call for the same event id, and that call fails. What should the waiting delivery get? (a) It rejects with the same error, with no new handler call, and only a later delivery retries. (b) It starts a fresh handler call after the failure. If several are waiting, they share that one retry or take turns, one call at a time. If you choose (b), please say which, and how many retries are allowed.",
+    "reason": "The ticket covers the delivery that started the failed call and deliveries that arrive after the failure, but not those already waiting. The choice changes how often the handler runs and what the provider sees.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "waiter-on-failure",
+      "later-after-failure"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A delivery that was waiting must not fail because of the call of another delivery. If the call it waited on fails, the waiting delivery runs the handler itself. It still is one handler run at a time per event id: when several deliveries are waiting, one of them runs the handler and the others wait on that run, with this same rule again. A waiting delivery fails only when its own run fails, and then with the error of its own run. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: waiter-on-failure, later-after-failure",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:36:38.580Z"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "When a matching allow rule and a matching deny rule have different pathPrefix values, which one wins? Example A: deny /docs and allow /docs/public, for a request on /docs/public/a.txt. Example B: allow /docs and deny /docs/secret, for a request on /docs/secret/a.txt. Should (1) the longest (most specific) matching prefix decide, so A is allowed and B is denied, or (2) any matching deny always win, so both are denied? If it is something else, please describe it. Please also say whether the answer changes when the two rules are for different roles that the user both has.",
+    "reason": "The ticket covers only allow-only, deny-only and same-prefix conflicts. It also says allow rules open folders and deny rules close them, but not which applies when they are nested. The choice changes who can access files.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The matching rule with the longest path prefix decides. An allow rule with a longer prefix beats a deny rule with a shorter prefix, and a deny rule with a longer prefix beats an allow rule with a shorter prefix.",
+    "routingEvidence": "decision rule: allow-deny-conflict",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:13:12.683Z"
+  }
+]

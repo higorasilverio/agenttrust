@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "If a handler call fails while other deliveries of the same event id are waiting on it, what should those waiting deliveries do? (a) Reject with the same error, with no new handler call until a later delivery arrives. (b) Retry: one new handler call starts, never alongside another, and the waiting deliveries share its outcome. If that retry also fails, should they all reject with its error, or should the next waiting delivery try again?",
+    "reason": "TICKET.md says what happens to the delivery that started the failed call and to deliveries that arrive after the failure, but not to those already waiting. The choice changes what they receive and how many times the handler runs. There are no existing tests or implementation that settle it.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "waiter-on-failure",
+      "later-after-failure"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A delivery that was waiting gets the same outcome as the call it waited on. If that call fails, every waiting delivery fails too, with the same error, and the handler is not run again for them. Only a delivery that arrives later starts a new call. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: waiter-on-failure, later-after-failure",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:25:48.524Z"
+  }
+]

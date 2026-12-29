@@ -1,0 +1,50 @@
+[
+  {
+    "round": 1,
+    "text": "When a job fails all `maxAttempts` attempts, what should happen to the rest of the drain and to its result? Should later jobs still run? Should `drain()` resolve or reject? If it should report the failure, what should it contain (e.g. job ids, last error, one failure or all of them)?",
+    "reason": "The ticket only describes the result when every job succeeds. This decides what callers see when an export fails for good.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "The job is not lost. It moves to a dead-letter list, the queue goes on with the next job, and drain() still resolves normally. The caller reads the list with a deadLetters() method on the queue. It returns one entry for each such job, oldest first. Each entry has id, attempts (how many attempts were made) and error (what the last attempt failed with). Reading the list or a later drain() does not clear it.",
+    "routingEvidence": "decision rule: exhausted-job",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:22:31.681Z"
+  },
+  {
+    "round": 1,
+    "text": "After a job has used up its attempts, should it be dropped, or stay in the queue (counted by `size()`) so a later `drain()` runs it again with a fresh set of attempts? If it stays, where in the order should it go? And if the drain stops early, do the jobs not yet run stay queued?",
+    "reason": "The ticket says only successful jobs leave the queue, and also that a job never runs more than `maxAttempts` times.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "exhausted-job",
+      "job-order",
+      "size-meaning"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "The job is not lost. It moves to a dead-letter list, the queue goes on with the next job, and drain() still resolves normally. The caller reads the list with a deadLetters() method on the queue. It returns one entry for each such job, oldest first. Each entry has id, attempts (how many attempts were made) and error (what the last attempt failed with). Reading the list or a later drain() does not clear it. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: exhausted-job, job-order, size-meaning",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:22:31.681Z"
+  },
+  {
+    "round": 1,
+    "text": "What should `add(id, task)` do if a job with the same `id` is already waiting or running: allow both, ignore the new one, replace the old one, or throw?",
+    "reason": "The ticket only rejects empty ids, so duplicate nightly exports could behave in several different ways.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [],
+    "topicIds": [],
+    "verdict": "indeterminate",
+    "budgetUnits": 1,
+    "answerSent": "I cannot answer that as asked. Please ask one specific question about the expected behavior.",
+    "routingEvidence": "routing miss: no rule matched",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:22:31.681Z"
+  }
+]

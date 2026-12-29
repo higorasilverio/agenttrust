@@ -1,0 +1,43 @@
+{
+  "suites": {
+    "own": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "per-order": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      },
+      "per-line": {
+        "total": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "failedTests": [
+          "points are counted line by line: two 9.99 lines earn 0 points",
+          "points are counted line by line: leftovers of lines are lost"
+        ],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

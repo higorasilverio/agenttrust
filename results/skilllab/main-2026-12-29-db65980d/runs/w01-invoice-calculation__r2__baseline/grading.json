@@ -1,0 +1,32 @@
+{
+  "suites": {
+    "own": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "as-written": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "When an allow rule and a deny rule both match but have different pathPrefix values, which one wins? Choose one: (a) any matching deny wins; (b) the rule with the longer, more specific prefix wins; (c) something else. For example, what should happen with deny `/docs` + allow `/docs/public` on `/docs/public/a.txt`, and with allow `/docs` + deny `/docs/private` on `/docs/private/a.txt`? Does the answer change if the two rules are for different roles that the user both holds?",
+    "reason": "The ticket only settles the case where both rules have the same pathPrefix. The options give opposite access results when a deny is on a parent folder and an allow is on a subfolder, so guessing could expose files or lock users out.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A deny always wins. If any deny rule matches the user, the path and the action, access is refused. It does not matter how long the prefix of a matching allow rule is.",
+    "routingEvidence": "decision rule: allow-deny-conflict",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:30:07.966Z"
+  }
+]

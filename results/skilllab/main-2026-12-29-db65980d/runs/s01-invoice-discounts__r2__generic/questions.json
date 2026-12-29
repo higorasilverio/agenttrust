@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "When a discounted line has a half cent, which figure does accounting round half-up: (A) the amount the customer pays, or (B) the discount, which is then subtracted from the line amount? For example, for amountCents = 999 at 50% off, A gives a line total of 500 and B gives 499.",
+    "reason": "The ticket says \"half-up rounding for discounts\" but also describes lineTotalCents as what the customer pays. The two readings differ by 1 cent on every exact-half case, which is the kind of mismatch Finance reported.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "rounding-target"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "Accounting rounds what the customer pays. Take the exact discount off the line amount, fractions of a cent included, and then round the amount that is left half-up to whole cents. The discount is never rounded by itself.",
+    "routingEvidence": "decision rule: rounding-target",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:01:07.912Z"
+  }
+]

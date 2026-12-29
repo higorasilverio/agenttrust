@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "On each line, which amount is rounded half-up: the discounted price the customer pays, or the discount that is then subtracted from amountCents? Example: amountCents 1010 with a 5% discount gives an exact discount of 50.5 and an exact price of 959.5. Rounding the price gives 960 cents. Rounding the discount (to 51) gives 959 cents. Which does accounting expect?",
+    "reason": "The ticket asks for \"half-up rounding for discounts\" and also defines the line total as what the customer pays. The two readings differ by one cent whenever there is an exact half cent, which is the kind of mismatch Finance reported.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "rounding-target"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "Accounting rounds what the customer pays. Take the exact discount off the line amount, fractions of a cent included, and then round the amount that is left half-up to whole cents. The discount is never rounded by itself.",
+    "routingEvidence": "decision rule: rounding-target",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:00:44.497Z"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "suites": {
+    "own": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "discount-rounded": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "failedTests": [
+          "the discount is rounded: lines where the discount is exactly half a cent off",
+          "the discount is rounded: a one cent line with a half discount",
+          "the discount is rounded: the invoice total adds up the lines"
+        ],
+        "loadError": false
+      },
+      "payable-rounded": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

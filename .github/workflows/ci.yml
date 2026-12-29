@@ -20,3 +20,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run selfcheck
+      # SkillLab: offline only. No model call, no secret.
+      - run: npm test
+      - run: npm run skilllab:selfcheck

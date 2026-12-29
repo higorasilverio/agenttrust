@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "When a percent discount leaves half a cent, which value does accounting round half-up: the discount amount, or the amount the customer pays? For example, a 5-cent line with a 10% discount has a 0.5-cent discount. Rounding the discount gives 1, so the customer pays 4. Rounding the amount paid (4.5) means the customer pays 5.",
+    "reason": "The ticket says \"half-up rounding for discounts\" but also defines the line total as what the customer pays. The two readings differ by one cent on every exact-half case, which is the kind of mismatch Finance reported.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "rounding-target"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "Accounting rounds the discount. Work out the discount of the line, round that figure half-up to whole cents, and take it off the line amount. What the customer pays is the line amount minus the rounded discount.",
+    "routingEvidence": "decision rule: rounding-target",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:41:31.900Z"
+  }
+]

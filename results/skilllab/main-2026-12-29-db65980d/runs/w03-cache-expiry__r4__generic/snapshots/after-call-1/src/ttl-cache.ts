@@ -1,0 +1,61 @@
+export type TtlCacheOptions = {
+  /** How long a stored value stays fresh, in milliseconds. Finite, greater than 0. */
+  ttlMs: number;
+  /** The current time in milliseconds. The only time source of the cache. */
+  now: () => number;
+};
+
+/** An in-memory cache. A value is loaded on demand and expires after `ttlMs`. */
+export class TtlCache<V> {
+  private readonly ttlMs: number;
+  private readonly now: () => number;
+  private readonly values = new Map<string, { value: V; loadedAt: number }>();
+  private readonly loads = new Map<string, Promise<V>>();
+
+  constructor(options: TtlCacheOptions) {
+    if (!Number.isFinite(options.ttlMs) || options.ttlMs <= 0) {
+      throw new RangeError('ttlMs must be a finite number greater than 0');
+    }
+    this.ttlMs = options.ttlMs;
+    this.now = options.now;
+  }
+
+  /** The fresh value of the key, or the value the loader gives. */
+  get(key: string, loader: () => Promise<V>): Promise<V> {
+    if (typeof key !== 'string' || key === '') {
+      return Promise.reject(new TypeError('key must be a non-empty string'));
+    }
+
+    const stored = this.values.get(key);
+    if (stored && this.now() - stored.loadedAt < this.ttlMs) {
+      return Promise.resolve(stored.value);
+    }
+
+    const pending = this.loads.get(key);
+    if (pending) return pending;
+
+    // The handlers run later, so `load` is registered before they look for it.
+    // A load that is no longer registered was invalidated and must not store.
+    const load: Promise<V> = (async () => loader())().then(
+      (value) => {
+        if (this.loads.get(key) === load) {
+          this.loads.delete(key);
+          this.values.set(key, { value, loadedAt: this.now() });
+        }
+        return value;
+      },
+      (error: unknown) => {
+        if (this.loads.get(key) === load) this.loads.delete(key);
+        throw error;
+      },
+    );
+    this.loads.set(key, load);
+    return load;
+  }
+
+  /** Forgets the value of the key. */
+  invalidate(key: string): void {
+    this.values.delete(key);
+    this.loads.delete(key);
+  }
+}

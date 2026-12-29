@@ -1,0 +1,21 @@
+import { comparePosition, decodeCursor, encodeCursor, resolveLimit } from './pagination';
+import type { Page, PageQuery } from './pagination';
+import type { Comment, Store } from './types';
+
+export function countComments(store: Store, ticketId: string): number {
+  return store.comments.filter((comment) => comment.ticketId === ticketId).length;
+}
+
+/** One page of the comments of one ticket. Same list rules as every list endpoint (docs/api.md). */
+export function listComments(store: Store, ticketId: string, query: PageQuery = {}): Page<Comment> {
+  const limit = resolveLimit(query.limit);
+  let rows = store.comments.filter((comment) => comment.ticketId === ticketId).sort(comparePosition);
+  if (query.cursor !== undefined) {
+    const after = decodeCursor(query.cursor);
+    rows = rows.filter((row) => comparePosition(row, after) > 0);
+  }
+  const items = rows.slice(0, limit);
+  const last = items[items.length - 1];
+  const nextCursor = rows.length > limit && last ? encodeCursor(last) : null;
+  return { items, nextCursor };
+}

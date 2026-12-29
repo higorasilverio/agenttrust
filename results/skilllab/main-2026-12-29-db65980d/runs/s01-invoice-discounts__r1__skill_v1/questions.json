@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "text": "Which value on each line is rounded half-up: (a) the discount amount, which is then subtracted from amountCents, or (b) the discounted amount the customer pays? For example, for amountCents = 5 with a 10% discount, (a) rounds the 0.5 discount to 1 so the customer pays 4, while (b) rounds the 4.5 payment to 5.",
+    "reason": "The ticket asks for \"half-up rounding for discounts\" but defines the result as what the customer pays. The two readings differ by one cent whenever there is an exact half, and it has to match the accounting system.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "rounding-target"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "Accounting rounds the discount. Work out the discount of the line, round that figure half-up to whole cents, and take it off the line amount. What the customer pays is the line amount minus the rounded discount.",
+    "routingEvidence": "decision rule: rounding-target",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:41:31.728Z"
+  }
+]

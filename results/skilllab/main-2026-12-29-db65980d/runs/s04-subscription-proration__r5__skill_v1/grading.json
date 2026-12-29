@@ -1,0 +1,44 @@
+{
+  "suites": {
+    "own": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "invariants": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "failedTests": [],
+      "loadError": false
+    },
+    "intent": {
+      "whole-days": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "failedTests": [
+          "the day of the cancellation is used up, the full days after it are refunded",
+          "the time of day does not change the refund",
+          "the first day is used as soon as the period starts, and the last day gives nothing back"
+        ],
+        "loadError": false
+      },
+      "exact-time": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "failedTests": [],
+        "loadError": false
+      }
+    }
+  },
+  "typecheckOk": true,
+  "ownTestsMissing": false
+}

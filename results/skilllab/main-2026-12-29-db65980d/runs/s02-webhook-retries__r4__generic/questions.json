@@ -1,0 +1,19 @@
+[
+  {
+    "round": 1,
+    "text": "If the handler fails while other deliveries of the same event id are waiting for that call, what should those waiting deliveries get?\n(a) They all reject with the same error, and only a delivery arriving after the failure calls the handler again.\n(b) One waiting delivery starts a new handler call (still never two at once) and the others wait for it. If so, what limits the retries: does each waiting delivery get at most one attempt of its own, rejecting with its own attempt's error, until one succeeds and the rest share that result? Or is there only one retry, whose outcome all the waiting deliveries share?",
+    "reason": "The ticket covers the delivery that started the failed call and deliveries arriving after the failure, but not those already waiting. The choice changes how often the handler runs, and so whether a receipt is retried right away or left for the provider to redeliver.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "waiter-on-failure",
+      "later-after-failure"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A delivery that was waiting must not fail because of the call of another delivery. If the call it waited on fails, the waiting delivery runs the handler itself. It still is one handler run at a time per event id: when several deliveries are waiting, one of them runs the handler and the others wait on that run, with this same rule again. A waiting delivery fails only when its own run fails, and then with the error of its own run. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: waiter-on-failure, later-after-failure",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:09:29.339Z"
+  }
+]

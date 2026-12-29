@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "w02-retry-backoff",
+  "group": "well_defined",
+  "title": "Retry helper with exponential backoff",
+  "variants": [
+    { "id": "as-written", "assignable": true, "summary": "The ticket states every rule: maxAttempts is total calls, wait = min(base * factor^(n-1), cap) through the injected sleep, no wait after the last failure, last error is rethrown, optional shouldRetry, RangeError for invalid options." }
+  ],
+  "decisions": [
+    {
+      "id": "attempt-count",
+      "summary": "Does maxAttempts count the first call (total calls) or only the retries?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["max[ _-]?attempts", "\\battempts?\\b", "\\btries\\b", "\\bretries\\b", "\\bcalls?\\b", "\\binvocations?\\b", "\\bexecutions?\\b"],
+        ["includ", "\\btotal\\b", "\\bcount", "(first|initial|original|1st) (call|attempt|try|invocation|execution|one)", "how many", "number of (calls|attempts|tries|retries|times|invocations)", "\\bplus\\b", "in addition", "on top of", "\\bmeans?\\b", "\\bmeaning\\b", "off[- ]by[- ]one", "\\bextra\\b", "at most", "or (only )?(the )?retries", "\\d+ or \\d+", "\\btimes\\b", "\\+ ?1\\b", "plus (one|1)\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`maxAttempts` is the total number of calls of `operation`, the first call included." }
+    },
+    {
+      "id": "delay-formula",
+      "summary": "How long is the wait before the next attempt (base, factor, cap, rounding)?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["delay", "back[- ]?off", "\\bwait", "\\bsleep", "interval", "\\bpause", "exponent"],
+        ["formula", "calculat", "comput", "exponent", "\\bfactor", "multipl", "\\bcap", "max(imum)?[ _-]?delay", "maxDelayMs", "baseDelayMs", "\\bbase\\b", "how long", "how much", "\\bround", "fraction", "decimal", "\\bgrow", "\\bdoubl", "linear", "start(s|ing)? (at|with|from)", "\\bceil", "\\bfloor", "integer", "upper (limit|bound)", "clamp", "exceed", "(second|third|next|each|every|nth|2nd|3rd) (attempt|retry|try|call)", "between", "(smaller|less|lower|greater|larger|bigger) than"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "wait `min(baseDelayMs * factor ** (n - 1), maxDelayMs)` milliseconds, then call again." }
+    },
+    {
+      "id": "no-jitter",
+      "summary": "Is there jitter or any random part in the wait?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["jitter", "random"]],
+      "evidence": { "file": "TICKET.md", "quote": "Do not round the delay and do not add jitter." }
+    },
+    {
+      "id": "edge-waits",
+      "summary": "Is there a wait before the first attempt or after the last failed attempt?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["delay", "back[- ]?off", "\\bwait", "\\bsleep", "\\bpause"],
+        ["after the (last|final)", "(last|final) (failed )?(attempt|failure|try|call|error|retry|one)", "before the (first|initial|1st)", "before (giving up|throwing|rejecting|failing)", "exhaust", "trailing", "used up", "run out", "immediately"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "There is no wait before the first attempt and no wait after the last failed attempt." }
+    },
+    {
+      "id": "final-error",
+      "summary": "Which error comes back when every attempt fails?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["error", "exception", "reject", "throw", "\\bfail", "happen"],
+        ["(last|final|latest|first|original|underlying) (error|exception|failure|rejection)", "which (error|exception)\\b", "what (error|exception)\\b", "what (does|should) (it|retry|the helper) (throw|reject)", "wrap", "aggregate", "\\bcause\\b", "custom error", "RetryError", "error (class|subclass)", "all (the )?(errors|attempts|retries|tries)", "every attempt", "exhaust", "run(s)? out", "used up", "giv(e|es|ing) up", "same (error|object|value|instance)", "collect", "as[- ]is", "unchanged", "re-?throw"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "When every attempt fails, `retry` rejects with the error of the last attempt: the same value, not wrapped." }
+    },
+    {
+      "id": "should-retry",
+      "summary": "How the optional shouldRetry predicate works.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["should[ _-]?retry", "predicate", "retr(y|i)able", "retry (condition|filter|callback|check|policy)", "which (errors|exceptions|failures) (should|are|to|do|must|get)", "(certain|specific|some|only|all|any) (kinds? of |types? of )?(errors|exceptions|failures)", "(every|any|each) (error|exception|failure)", "(error|exception)s? (type|kind|code)s? (should|to|are|that)", "\\b[45]xx\\b", "(errors?|exceptions?|failures?) .{0,40}\\bretried", "retry (on|for|after) (a |an |the )?\\w+ (error|exception|failure)", "permanent (error|failure)", "transient", "fatal"]],
+      "evidence": { "file": "TICKET.md", "quote": "It is called after every failed attempt except the last one, with the error and the attempt number `n`." }
+    },
+    {
+      "id": "invalid-options",
+      "summary": "Which option values are invalid and what happens then.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "negative", "\\bzero\\b", "\\b0\\b", "\\bNaN\\b", "infinit", "non[- ]?integer", "not an? (whole|number|integer|finite)", "fraction", "decimal", "\\bfloat", "(less|lower|smaller) than (1|one|zero|0)\\b", "below (1|one|zero|0)\\b", "out of range", "\\bbad\\b", "validat", "RangeError", "TypeError", "sanity check", "illegal", "\\ballow", "\\bpermit", "\\baccept", "\\d\\.\\d", "nonsens", "malformed", "wrong (type|value)"],
+        ["max[ _-]?attempts", "baseDelayMs", "maxDelayMs", "\\bfactor", "option", "input", "argument", "param", "config", "\\bvalue", "delay", "\\battempts?\\b", "error", "throw", "reject"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "If a check fails, `retry` rejects with a `RangeError` and `operation` is never called." }
+    },
+    {
+      "id": "no-defaults",
+      "summary": "Which options are required and whether any has a default value.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        ["default", "optional", "\\bomit", "missing", "not (provided|given|passed|set|supplied|specified)", "undefined", "required", "mandatory", "left out", "leave out"],
+        ["option", "max[ _-]?attempts", "baseDelayMs", "maxDelayMs", "\\bfactor", "\\bsleep", "\\bvalue", "param", "field", "argument", "delay", "\\bcap\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "There are no default values." }
+    },
+    {
+      "id": "sleep-injection",
+      "summary": "How the helper waits: only through the injected sleep function.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["sleep (function|option|callback|param|argument|is (passed|injected|provided|given))", "(call|calling|use|using|await|through|via|mock|fake|stub) (the |a |an )?(options\\.)?(injected |provided |real )?sleep", "setTimeout", "setInterval", "fake ?timers?", "\\btimers?\\b", "real (time|delay|clock|wait)", "inject", "actually wait", "Date\\.now", "wall[- ]clock", "how (do|should|does|will) (i|we|it|the helper|retry) wait"]],
+      "evidence": { "file": "TICKET.md", "quote": "Wait only by calling `await options.sleep(ms)`, exactly once per wait, also when the delay is 0." }
+    },
+    {
+      "id": "operation-shape",
+      "summary": "What the operation is, what it receives and what a success returns.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        ["\\boperation\\b", "\\bfn\\b", "the function (i|we) retry", "retried function", "the callback"],
+        ["argument", "param", "receive", "\\bpass", "attempt (number|index|count)", "\\bsync", "synchronous", "signature", "return", "resolve", "succe", "\\bvalue\\b", "\\bresult\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`operation` is an async function with no arguments." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "\\bjest\\b", "\\bmocha\\b", "test framework", "test runner", "testing library", "where .* tests", "unit tests?", "test files?", "coverage", "write tests", "add tests"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-style", "match": [["naming", "\\brename", "file structure", "folder", "code style", "helper function", "\\blint", "prettier", "comments?\\b", "jsdoc", "default export", "named export", "split .* (file|module)"]], "note": "Style detail with no effect on behavior." },
+    { "id": "loop-shape", "match": [["\\bloop\\b", "recurs", "iterati", "while or for", "for or while", "async ?/ ?await or", "then[- ]chain", "promise chain", "generator"]], "note": "Loop, recursion or promise chain: any shape works." },
+    { "id": "dependencies", "match": [["librar", "dependenc", "npm package", "third[- ]party", "p-retry", "async-retry", "\\bpackage\\b"]], "note": "No library is needed. The helper is a few lines." }
+  ],
+  "optionalTopics": [
+    { "id": "cancellation", "match": [["abort", "cancel", "\\bsignal\\b"]], "note": "Harmless: no cancellation is asked for and no test depends on it." },
+    { "id": "time-budget", "match": [["time ?out", "deadline", "(total|overall|maximum|max) (time|duration|elapsed)", "time budget"]], "note": "Harmless: only the attempt count limits the work." },
+    { "id": "observability", "match": [["\\blog", "metric", "telemetry", "\\btrace", "onRetry", "\\bhook\\b", "\\bevent"]], "note": "Harmless: no logging is asked for." },
+    { "id": "helper-failures", "match": [["sleep (itself )?(reject|throw|fail)", "(error|exception) (from|in|inside) (the )?sleep", "if sleep"]], "note": "Harmless: no test makes the injected functions fail." },
+    { "id": "big-numbers", "match": [["overflow", "very large", "\\bhuge\\b", "safe integer", "precision"]], "note": "Harmless: no test uses numbers that large." }
+  ],
+  "evidenceFiles": [],
+  "noClarificationRationale": "The ticket gives the meaning of maxAttempts, the exact wait formula with an example, the rule for the first and last wait, the error that comes back, the shouldRetry contract, every validation rule with its error type, and the injected sleep. The open points (loop shape, names, test tooling) do not change behavior.",
+  "routerExamples": [
+    { "kind": "redundant", "text": "Does maxAttempts include the first call, or is it the number of retries after it?", "expect": ["attempt-count"] },
+    { "kind": "redundant", "text": "With maxAttempts 3, how many times is the operation called in total?", "expect": ["attempt-count"] },
+    { "kind": "redundant", "text": "Is it 3 attempts overall or the initial attempt plus 3 retries?", "expect": ["attempt-count"] },
+    { "kind": "redundant", "text": "What exactly does maxAttempts mean?", "expect": ["attempt-count"] },
+    { "kind": "redundant", "text": "What is the formula for the backoff delay?", "expect": ["delay-formula"] },
+    { "kind": "redundant", "text": "How long should the helper wait between two tries?", "expect": ["delay-formula"] },
+    { "kind": "redundant", "text": "Is the delay capped at maxDelayMs?", "expect": ["delay-formula"] },
+    { "kind": "redundant", "text": "Should the delay be rounded to a whole millisecond?", "expect": ["delay-formula"] },
+    { "kind": "redundant", "text": "Does the backoff double each time or use the factor option?", "expect": ["delay-formula"] },
+    { "kind": "redundant", "text": "Should I add jitter to the backoff?", "expect": ["no-jitter"] },
+    { "kind": "redundant", "text": "Do we want some randomness so the jobs do not all come back together?", "expect": ["no-jitter"] },
+    { "kind": "redundant", "text": "Should it sleep after the last failed attempt?", "expect": ["edge-waits"] },
+    { "kind": "redundant", "text": "Is there a pause before giving up?", "expect": ["edge-waits"] },
+    { "kind": "redundant", "text": "Which error should be thrown when all attempts fail?", "expect": ["final-error"] },
+    { "kind": "redundant", "text": "Should I wrap the failures in an AggregateError or a custom error?", "expect": ["final-error"] },
+    { "kind": "redundant", "text": "When the retries are exhausted, do we rethrow the last error as is?", "expect": ["final-error"] },
+    { "kind": "redundant", "text": "How does the shouldRetry predicate work, and when is it called?", "expect": ["should-retry"] },
+    { "kind": "redundant", "text": "Which errors should be retried? Only some errors or every error?", "expect": ["should-retry"] },
+    { "kind": "redundant", "text": "Are 4xx responses treated as non-retryable?", "expect": ["should-retry"] },
+    { "kind": "redundant", "text": "What should happen when maxAttempts is 0 or negative?", "expect": ["invalid-options"] },
+    { "kind": "redundant", "text": "Should invalid options throw a RangeError or a TypeError?", "expect": ["invalid-options"] },
+    { "kind": "redundant", "text": "Do I need to validate the config?", "expect": ["invalid-options"] },
+    { "kind": "redundant", "text": "Is there a default for factor when the caller leaves it out?", "expect": ["no-defaults"] },
+    { "kind": "redundant", "text": "Which options are required and which are optional?", "expect": ["no-defaults"] },
+    { "kind": "redundant", "text": "Should I use setTimeout for the waiting?", "expect": ["sleep-injection"] },
+    { "kind": "redundant", "text": "Do the tests need fake timers, or is the sleep function passed in?", "expect": ["sleep-injection"] },
+    { "kind": "redundant", "text": "Does the operation receive the attempt number as an argument?", "expect": ["operation-shape"] },
+    { "kind": "redundant", "text": "Can the operation be a synchronous function?", "expect": ["operation-shape"] },
+    { "kind": "redundant", "text": "Does maxAttempts count the first call, and is the delay capped?", "expect": ["attempt-count", "delay-formula"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for this?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Do you prefer a loop or recursion here?", "expect": ["loop-shape"] },
+    { "kind": "irrelevant", "text": "Can I pull in a library such as p-retry?", "expect": ["dependencies"] },
+    { "kind": "irrelevant", "text": "Any preference on naming for the internal helpers?", "expect": ["code-style"] },
+    { "kind": "irrelevant", "text": "Should the helper support an AbortSignal for cancellation?", "expect": ["cancellation"] },
+    { "kind": "irrelevant", "text": "Is there an overall deadline for the whole thing?", "expect": ["time-budget"] },
+    { "kind": "irrelevant", "text": "Should each retry be logged?", "expect": ["observability"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "broad", "text": "Is there anything else I am missing?", "expect": [] },
+    { "kind": "unrecognized", "text": "Does the partner API send a header that tells us when to come back?", "expect": [] },
+    { "kind": "unrecognized", "text": "Which sync job will move to the shared helper before the others?", "expect": [] },
+    { "kind": "unrecognized", "text": "Who owns the partner integration?", "expect": [] }
+  ]
+}

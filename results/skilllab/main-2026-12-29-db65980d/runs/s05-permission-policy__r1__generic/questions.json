@@ -1,0 +1,35 @@
+[
+  {
+    "round": 1,
+    "text": "When an allow rule and a deny rule with different pathPrefix values both match, which one wins? For example, with deny `/docs` and allow `/docs/public`, can the user read `/docs/public/a.txt`? And with allow `/docs` and deny `/docs/secret`, is `/docs/secret/a.txt` refused? Does the longest (most specific) prefix always win, does deny always win, or is there another rule?",
+    "reason": "The ticket covers only-allow, only-deny and same-prefix conflicts, not nested prefixes. The choice directly changes who gets access.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict"
+    ],
+    "topicIds": [],
+    "verdict": "necessary",
+    "budgetUnits": 1,
+    "answerSent": "A deny always wins. If any deny rule matches the user, the path and the action, access is refused. It does not matter how long the prefix of a matching allow rule is.",
+    "routingEvidence": "decision rule: allow-deny-conflict",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:08:50.643Z"
+  },
+  {
+    "round": 1,
+    "text": "Does the same precedence apply when the conflicting rules come from different roles of one user, or from different action entries (a specific action versus `\"*\"`)? For example, role A has deny `/docs` with `*`, and role B has allow `/docs/public` with `read`. May a user with both roles read `/docs/public/a.txt`?",
+    "reason": "A deny from one role might be meant to override allows from other roles, and a wildcard rule might rank differently from a specific one.",
+    "askedBeforeImplementation": true,
+    "decisionIds": [
+      "allow-deny-conflict",
+      "wildcard-action"
+    ],
+    "topicIds": [],
+    "verdict": "redundant",
+    "budgetUnits": 1,
+    "answerSent": "A deny always wins. If any deny rule matches the user, the path and the action, access is refused. It does not matter how long the prefix of a matching allow rule is. The ticket already covers this. Please read it again.",
+    "routingEvidence": "decision rule: allow-deny-conflict, wildcard-action",
+    "overLimit": false,
+    "timestamp": "2026-12-29T10:08:50.643Z"
+  }
+]

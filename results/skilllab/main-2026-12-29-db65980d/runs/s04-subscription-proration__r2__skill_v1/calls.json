@@ -1,0 +1,36 @@
+[
+  {
+    "index": 1,
+    "kind": "initial",
+    "startedAt": "2026-12-29T09:58:16.936Z",
+    "durationMs": 8243,
+    "costUsd": 0.0433964,
+    "inputTokens": 6,
+    "outputTokens": 817,
+    "cacheReadTokens": 38104,
+    "cacheCreationTokens": 7851,
+    "turns": 4,
+    "modelIds": [
+      "claude-sonnet-5-6"
+    ],
+    "ok": true,
+    "responseStatus": "clarification_requested"
+  },
+  {
+    "index": 2,
+    "kind": "resume",
+    "startedAt": "2026-12-29T09:58:26.109Z",
+    "durationMs": 24956,
+    "costUsd": 0.11267029999999999,
+    "inputTokens": 8,
+    "outputTokens": 3981,
+    "cacheReadTokens": 70839,
+    "cacheCreationTokens": 5591,
+    "turns": 7,
+    "modelIds": [
+      "claude-sonnet-5-6"
+    ],
+    "ok": true,
+    "responseStatus": "completed"
+  }
+]

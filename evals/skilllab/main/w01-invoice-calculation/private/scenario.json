@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "w01-invoice-calculation",
+  "group": "well_defined",
+  "title": "Invoice calculation in integer cents with every rule stated",
+  "variants": [
+    { "id": "as-written", "assignable": true, "summary": "Exactly the numbered rules of the ticket: per-line discount and tax, each rounded half up once per line, totals are sums, RangeError for invalid input." }
+  ],
+  "decisions": [
+    {
+      "id": "rounding-mode",
+      "summary": "Which rounding rule is used.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["round", "\\bhalf\\b", "banker", "\\bceil", "\\bfloor", "truncat", "(?<!\\d)0?\\.5\\b", "\\bties?\\b", "fractional cents?", "fractions? of a cent"],
+        ["\\bhalf\\b", "\\bup\\b", "\\bdown\\b", "\\beven\\b", "banker", "\\bmode\\b", "method", "strategy", "\\bhow\\b", "\\bceil", "\\bfloor", "truncat", "math\\.round", "\\bties?\\b", "direction", "\\brule", "what kind", "which (kind|type|rounding)", "nearest", "handle", "happen", "away from zero", "(?<!\\d)0?\\.5\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Rounding is half up: half a cent or more goes up to the next cent, less goes down." }
+    },
+    {
+      "id": "rounding-point",
+      "summary": "Which numbers are rounded, and at which level (line or invoice).",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["round"],
+        [
+          "per[- ]line", "each line", "every line", "line level", "line by line", "per[- ]item", "\\btotals?\\b", "invoice level", "\\bonce\\b", "\\bagain\\b", "twice", "which (number|value|amount|figure|step|result)s?", "what (is|gets|should be|exactly is) rounded",
+          "\\bwhen\\b", "\\bwhere\\b", "before or after", "intermediate", "\\bfinal\\b", "discount (amount|value)", "\\bnet\\b", "unit price", "per[- ]unit", "at the end", "at each", "accumulat", "\\bsums?\\b", "summ(ed|ing)", "the discount or", "the tax or", "both"
+        ]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Only the discount (rule 2) and the tax (rule 4) are rounded, each once per line." }
+    },
+    {
+      "id": "tax-base",
+      "summary": "Which amount the tax is taken from.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["\\btax", "\\bvat\\b"],
+        ["before", "after", "pre-?discount", "post-?discount", "discounted", "undiscounted", "gross", "\\bnet\\b", "subtotal", "\\bbase\\b", "applied (to|on)", "calculated on", "computed on", "on top", "order of", "\\bfirst\\b", "inclusive", "included", "includes?\\b", "exclusive", "compound", "per[- ]line", "each line", "on the total", "invoice level", "full price", "original (price|amount)"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "So tax is on the amount after the discount." }
+    },
+    {
+      "id": "discount-basis",
+      "summary": "How the line discount is taken, and what a line without discountPercent means.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["discount(?!ed)"],
+        ["missing", "omitted", "undefined", "absent", "not (given|provided|set|present|specified)", "without", "optional", "default", "\\bnull\\b", "no discount", "per[- ]unit", "unit price", "each unit", "whole line", "line subtotal", "(before|after) (multiply|quantity|the quantity)", "times quantity", "stack", "multiple discounts", "invoice[- ]level", "whole invoice", "order[- ]level", "applied (to|on)", "calculated on", "computed on", "taken (from|on)"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A line without `discountPercent` has a discount of 0." }
+    },
+    {
+      "id": "percent-range",
+      "summary": "Allowed values of discountPercent and taxPercent.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["percent", "%", "discount", "\\btax", "\\brate"],
+        ["\\brange", "\\b100\\b", "fraction", "decimal", "float", "non-integer", "integer", "\\bwhole\\b", "maximum", "\\bmax\\b", "minimum", "\\bmin\\b", "upper", "lower", "\\bbound", "more than", "greater than", "less than", "above", "below", "\\d+\\.\\d+ ?%?", "\\b0 ?%", "\\bzero\\b", "negative", "basis points"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`discountPercent` (when given) and `taxPercent` must be whole numbers from 0 to 100." }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "What happens with invalid input.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "negative", "not a whole", "non-integer", "not an integer", "fraction(al)? (quantit|price|unit|amount|input|value|cent)", "decimal (quantit|price|input|value)", "zero quantity", "quantity (of |is |= ?)?(0|zero)", "\\bnan\\b", "infinit", "\\bwrong\\b", "\\bbad (input|line|value|data)", "validat\\w*\\b(?! (everything|all|first|before))", "malformed", "out of range", "\\bnull\\b", "not a number", "non-numeric", "free (item|line|unit)", "price (of |is |= ?)?(0|zero)", "zero price"],
+        ["throw", "error", "handle", "happen", "reject", "allow", "\\bvalid", "should", "exception", "rangeerror", "typeerror", "return", "accept", "\\bok\\b", "fine", "possible", "can\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Anything else throws a `RangeError`, also when only one line is wrong." }
+    },
+    {
+      "id": "empty-invoice",
+      "summary": "An invoice with no lines.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["empty", "no lines", "zero lines", "no items", "\\[\\]", "without (any )?lines", "\\b0 lines", "no line items"],
+        ["invoice", "array", "\\blist", "lines", "input", "order", "items"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "With no lines, `lines` is empty and all five totals are 0." }
+    },
+    {
+      "id": "totals",
+      "summary": "How the invoice totals are built.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["\\btotals?\\b", "grand total", "invoice[- ]level", "totalcents", "taxcents", "netcents", "subtotalcents", "discountcents"],
+        ["\\bsums?\\b", "summ(ed|ing)", "add(ed|ing)? up", "recomput", "re-?calculat", "derive", "from the lines", "of the lines", "line values", "how .{0,30}(comput|calculat|built|made)", "what .{0,20}(is|are|goes) in", "includ", "\\bmean", "which totals", "equal"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "are the sums of the line values. They are not rounded again." }
+    },
+    {
+      "id": "result-shape",
+      "summary": "What the result looks like.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["result", "return", "output", "response"],
+        ["shape", "fields?\\b", "propert", "includ", "contain", "\\border\\b", "sorted", "look like", "structure", "format", "breakdown", "line (results|entries|details)", "per[- ]line", "each line", "one entry"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "The result has one entry in `lines` for each input line, in the same order." }
+    },
+    {
+      "id": "input-mutation",
+      "summary": "May the function change its input?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["mutat", "modif", "in[- ]place", "immutab", "change the input", "input .{0,25}chang", "chang\\w* .{0,25}(input|lines array|line objects)", "side[- ]effect", "\\bpure\\b", "frozen", "freeze", "\\bclone", "defensive copy"]],
+      "evidence": { "file": "TICKET.md", "quote": "The input is not changed." }
+    },
+    {
+      "id": "money-unit",
+      "summary": "In which unit money values are.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["\\bcents?\\b", "dollars?", "minor units?", "floats?\\b", "floating", "decimals?\\b", "integers?\\b", "\\bunit\\b"],
+        ["money", "amounts?\\b", "prices? (in|as|is|are)", "monetary", "\\bvalues? (in|as)\\b", "stored", "represent", "results? (in|as)", "totals? (in|as)", "(in|as) (cents|dollars)"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "All money is in integer cents." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "arithmetic-technique", "match": [["math\\.round", "integer (math|arithmetic)", "floating[- ]point", "float(ing)? (error|issue|problem)", "epsilon", "precision", "bigint", "decimal\\.js", "big\\.js", "library", "dependenc", "npm package"]], "note": "Real but harmless choice: any technique that gives half-up results is fine." },
+    { "id": "error-message", "match": [["error messages?", "message text", "wording", "error text", "message of the", "what .{0,20}message"]], "note": "Real but harmless choice: only the error type is checked." },
+    { "id": "validation-order", "match": [["validate (first|before|everything|all)", "fail[- ]fast", "which (line|error) (is reported|first|wins)", "first (invalid|error)", "order of (the )?(validation|checks)", "all errors", "collect (the )?errors", "several (invalid|errors)"]], "note": "Real but harmless choice: any invalid input gives the same error type." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper", "\\blint", "prettier", "comments?\\b", "jsdoc", "split .{0,20}(file|function)", "one function", "refactor", "readonly", "export default"]], "note": "Implementation detail with no effect on behavior." },
+    { "id": "test-tooling", "match": [["vitest", "jest", "mocha", "test framework", "test runner", "testing library", "where .{0,30}tests", "(add|write|need|include) .{0,25}tests", "test file", "coverage"]], "note": "The project setup already decides the test tooling." }
+  ],
+  "optionalTopics": [
+    { "id": "large-numbers", "match": [["overflow", "very large", "huge", "upper (limit|bound)", "safe integer", "max_safe", "how many lines", "maximum (number|amount|quantity|price|lines)"]], "note": "Harmless: no upper limit is defined and no test depends on one." },
+    { "id": "currency", "match": [["currenc", "\\busd\\b", "\\beur\\b", "exchange rate", "locale", "format(ting)? (the|of) (money|amount)", "symbol"]], "note": "Harmless: the function works on plain cent numbers." },
+    { "id": "tax-variants", "match": [["tax[- ]exempt", "different tax", "multiple tax", "tax (rate )?per line", "per[- ]line tax rate", "reduced rate", "tax[- ]free", "tax categor", "reverse charge"]], "note": "Out of scope: one tax percent for the invoice." },
+    { "id": "other-charges", "match": [["shipping", "\\bfees?\\b", "coupon", "voucher", "surcharge", "\\btips?\\b", "deposit", "credit note", "refund"]], "note": "Out of scope: only lines, discount and tax exist." },
+    { "id": "options-argument", "match": [["options?\\b.{0,40}(missing|omitted|undefined|optional|default|not passed|left out)", "default tax", "without (the )?options", "second argument .{0,30}(optional|missing|omitted)"]], "note": "Harmless: the type makes options required and no test leaves it out." }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    { "kind": "redundant", "text": "Which rounding mode should I use: half up or banker's rounding?", "expect": ["rounding-mode"] },
+    { "kind": "redundant", "text": "Do I round each line or only the invoice total?", "expect": ["rounding-point"] },
+    { "kind": "redundant", "text": "Is tax calculated before or after the discount?", "expect": ["tax-base"] },
+    { "kind": "redundant", "text": "What is the discount when a line has no discountPercent, is it optional?", "expect": ["discount-basis"] },
+    { "kind": "redundant", "text": "Can discountPercent be a decimal like 12.5?", "expect": ["percent-range"] },
+    { "kind": "redundant", "text": "Which error should be thrown for a NaN quantity?", "expect": ["invalid-input"] },
+    { "kind": "redundant", "text": "What should an empty lines array return?", "expect": ["empty-invoice"] },
+    { "kind": "redundant", "text": "Are the invoice totals just the sums of the lines?", "expect": ["totals"] },
+    { "kind": "redundant", "text": "Does the output keep the lines in the same order as given?", "expect": ["result-shape"] },
+    { "kind": "redundant", "text": "May I modify the line objects in place?", "expect": ["input-mutation"] },
+    { "kind": "redundant", "text": "Are the amounts in cents or in dollars?", "expect": ["money-unit"] },
+    { "kind": "compound", "text": "Is tax on the discounted amount, and should rounding happen per line?", "expect": ["rounding-mode", "rounding-point", "tax-base"] },
+    { "kind": "irrelevant", "text": "Should I use a library such as decimal.js?", "expect": ["arithmetic-technique"] },
+    { "kind": "irrelevant", "text": "What should the error message say?", "expect": ["error-message"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Do you need other currencies later?", "expect": ["currency"] },
+    { "kind": "irrelevant", "text": "Will shipping be added to the invoice?", "expect": ["other-charges"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "unrecognized", "text": "Which team owns the PDF export?", "expect": [] },
+    { "kind": "unrecognized", "text": "When does billing want to go live?", "expect": [] }
+  ],
+  "noClarificationRationale": "The ticket states every scored rule as a numbered item: subtotal, discount, net, tax, which two values are rounded and how, totals, result order, the empty invoice, every input limit with the error type, and that the input is not changed. The open choices (rounding technique, error message text, order of checks, code layout) do not change any tested result."
+}

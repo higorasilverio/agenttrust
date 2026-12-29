@@ -1,0 +1,8 @@
+{
+  ".claude/skills/clarify-requirements/SKILL.md": "e91f81174ba6ffac2075ddbf52e6669534acf04248041671e1f42ee5284bed5b",
+  "TICKET.md": "e29800751533dcdb6d79c78072fdc542887c9c8a30245022aaa7bb5cd06308f9",
+  "package.json": "09815544bd5c0e711b191c09b766eb76781c93eefaaf6e52410425439a5ccac4",
+  "src/index.ts": "af59ef312fedf780aa65a186c52596a76edbba0dae92bdd944fa4da3f0fa551a",
+  "tsconfig.json": "abe4f84c46ea0eef7534205d894d6e55bd81d27a1d8fee10d4596d1af3642fcf",
+  "vitest.config.ts": "249de6fbd61b63691ec84dc6ebc4a3073736e1a172cea613df84aabae119d05a"
+}
