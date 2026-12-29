@@ -11,7 +11,7 @@ import { BudgetManager } from './budget.ts';
 import { DEMO_POLICY, compare, comparisonMarkdown } from './comparator.ts';
 import { dockerAvailable, ensureEvalImage, evalImage } from './evaluate.ts';
 import type { EvaluatorMode } from './evaluate.ts';
-import { DEFAULT_LIMITS, buildManifest, conditionsOf, experimentDir, loadManifest, loadRuns, loadSchedule, lockExperiment, protocolOf, runDir, saveExperiment } from './experiment.ts';
+import { DEFAULT_LIMITS, buildManifest, conditionSubset, conditionsOf, experimentDir, loadManifest, loadRuns, loadSchedule, lockExperiment, protocolOf, runDir, saveExperiment } from './experiment.ts';
 import { writeJsonAtomic } from './fsutil.ts';
 import { SKILLLAB_RESULTS } from './paths.ts';
 import { writeReport } from './report.ts';
@@ -20,7 +20,7 @@ import { loadScenarios, validateScenario } from './scenario.ts';
 import { buildSchedule, checkSchedule } from './scheduler.ts';
 import { checkGroupCounts, checkScenario } from './selfcheck.ts';
 import { intentDistribution, isV2, scheduleEntries } from './ledger.ts';
-import { ALL_CONDITIONS, PHASES, PHASE_REPEATS, phaseConditions } from './types.ts';
+import { ALL_CONDITIONS, PHASES, PHASE_REPEATS, SKILL_MECHANISMS, phaseConditions } from './types.ts';
 import type { Condition, Manifest, Phase, RunAssignment } from './types.ts';
 import { ensureToolchain } from './workspace.ts';
 
@@ -121,6 +121,7 @@ const PLAN_OPTIONS = {
   seed: { type: 'string', default: String(DEFAULT_SEED) },
   repeats: { type: 'string' },
   'skill-mechanism': { type: 'string', default: 'native_project_skill' },
+  conditions: { type: 'string' },
   'session-budget-usd': { type: 'string' },
   'protocol-version': { type: 'string', default: '1' },
   note: { type: 'string', multiple: true },
@@ -137,11 +138,12 @@ async function plan(args: string[]): Promise<number> {
     return 1;
   }
   const mechanism = values['skill-mechanism'] as Manifest['skillMechanism'];
-  if (mechanism !== 'native_project_skill' && mechanism !== 'injected_instruction_text') throw new Error('--skill-mechanism must be native_project_skill or injected_instruction_text');
+  if (!SKILL_MECHANISMS.includes(mechanism)) throw new Error(`--skill-mechanism must be one of: ${SKILL_MECHANISMS.join(', ')}`);
+  const conditions = conditionSubset(phase, values.conditions);
   const limits = { ...DEFAULT_LIMITS, ...(values['session-budget-usd'] ? { sessionBudgetUsd: Number(values['session-budget-usd']) } : {}) };
   const repeats = Number(values.repeats ?? REPEATS[phase]);
   const seed = Number(values.seed);
-  const input = { phase, seed, repeats, model: values.model, effort: values.effort ?? null, limits, skillMechanism: mechanism, evaluator: 'docker' as const, scenarios };
+  const input = { phase, seed, repeats, model: values.model, effort: values.effort ?? null, limits, skillMechanism: mechanism, evaluator: 'docker' as const, scenarios, conditions };
 
   const adapter = new ClaudeCodeAdapter();
   await adapter.init();
@@ -155,15 +157,14 @@ async function plan(args: string[]): Promise<number> {
     notes: [...(values.note ?? []), ...intentNotes],
     environment: { ...adapter.describe(), node: process.version, platform: `${process.platform} ${process.arch}`, docker: tryExec('docker', ['version', '--format', '{{.Server.Version}}']), evalImage: evalImage(), gitCommit: tryExec('git', ['rev-parse', 'HEAD']), gitDirty: tryExec('git', ['status', '--porcelain']) === '' ? 'no' : 'yes' },
   });
-  const schedule = buildSchedule({ experimentId: manifest.experimentId, scenarios, repeats, seed, modelId: values.model, protocolHash: manifest.protocolHash });
-  const scheduleProblems = checkSchedule(schedule, scenarios, repeats);
+  const schedule = buildSchedule({ experimentId: manifest.experimentId, scenarios, repeats, seed, modelId: values.model, protocolHash: manifest.protocolHash, conditions });
+  const scheduleProblems = checkSchedule(schedule, scenarios, repeats, conditions);
   if (scheduleProblems.length > 0) {
     console.error(`Schedule is wrong:\n- ${scheduleProblems.join('\n- ')}`);
     return 1;
   }
 
   const sessions = schedule.assignments.length;
-  const conditions = phaseConditions(phase);
   console.log(`Experiment ${manifest.experimentId} (${phase})`);
   console.log(`  protocol hash ${manifest.protocolHash}`);
   console.log(`  model ${manifest.model}, seed ${seed}, ${scenarios.length} scenarios x ${conditions.length} conditions x ${repeats} repeats = ${sessions} sessions`);

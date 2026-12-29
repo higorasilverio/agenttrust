@@ -31,6 +31,19 @@ export type ProtocolInput = {
 /** The condition set of an experiment = the keys of its manifest, in display order. */
 export const conditionsOf = (manifest: Pick<Manifest, 'conditions'>): Condition[] => ALL_CONDITIONS.filter((condition) => manifest.conditions[condition] !== undefined);
 
+/** --conditions <a,b>: a subset of the conditions of the phase, in the order of the phase. Default: all of them. */
+export function conditionSubset(phase: Phase, value: string | undefined): readonly Condition[] {
+  const all = phaseConditions(phase);
+  if (value === undefined) return all;
+  const names = value.split(',').map((name) => name.trim()).filter(Boolean);
+  if (names.length === 0) throw new Error('--conditions needs at least one condition');
+  for (const name of names) {
+    if (!ALL_CONDITIONS.includes(name as Condition)) throw new Error(`Unknown condition ${name}. Options: ${all.join(', ')}`);
+    if (!all.includes(name as Condition)) throw new Error(`Condition ${name} is not in phase ${phase}. Options: ${all.join(', ')}`);
+  }
+  return all.filter((condition) => names.includes(condition));
+}
+
 /** Everything that must stay the same during an experiment, and one hash over it. */
 export function protocolOf(input: ProtocolInput): Pick<Manifest, 'conditions' | 'scenarios' | 'toolchainHash' | 'harnessHash' | 'protocolHash'> {
   const conditions = Object.fromEntries((input.conditions ?? phaseConditions(input.phase)).map((condition) => [condition, { promptHash: promptHash(condition, input.limits, input.skillMechanism), skillHash: skillHash(condition) }])) as Manifest['conditions'];

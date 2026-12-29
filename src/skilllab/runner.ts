@@ -75,6 +75,9 @@ export async function runSession(assignment: RunAssignment, scenario: Scenario, 
 
   const skill = skillFile(assignment.condition);
   const native = manifest.skillMechanism === 'native_project_skill';
+  // Self-trigger mode: the skill is installed the same way, but the prompt does not call it.
+  const auto = manifest.skillMechanism === 'native_auto_trigger';
+  const installed = native || auto;
   const marker = skill ? skillBody(skill).split('\n').find((line) => /^1\./.test(line)) : undefined;
 
   const calls: CallRecord[] = [];
@@ -90,6 +93,7 @@ export async function runSession(assignment: RunAssignment, scenario: Scenario, 
   let failureReason: string | undefined;
   let sessionId: string | undefined;
   let last: AgentCall | null = null;
+  const markerSeen: (boolean | null)[] = [];
   let first: AgentCall | null = null;
   let spent = 0;
   let prompt = initialPrompt(assignment.condition, limits, manifest.skillMechanism);
@@ -110,7 +114,7 @@ export async function runSession(assignment: RunAssignment, scenario: Scenario, 
     }
     if (calls.length === 0) {
       fs.rmSync(dir, { recursive: true, force: true });
-      workspace = createWorkspace(scenario, attempt === 1 ? assignment.runId : `${assignment.runId}__a${attempt}`, native ? skill : null);
+      workspace = createWorkspace(scenario, attempt === 1 ? assignment.runId : `${assignment.runId}__a${attempt}`, installed ? skill : null);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'prompt.txt'), prompt);
       writeJsonAtomic(path.join(dir, 'public-hashes.json'), fileHashes(workspace, (rel) => rel.startsWith('node_modules')));
@@ -126,12 +130,14 @@ export async function runSession(assignment: RunAssignment, scenario: Scenario, 
       timeoutMs: Math.min(limits.callTimeoutMs, timeLeft),
       maxBudgetUsd: reservation,
       traceFile: path.join(dir, `trace-${calls.length + 1}.jsonl`),
-      traceMarker: calls.length === 0 ? marker : undefined,
+      // Self-trigger mode: the skill can load in any call, so every call is checked.
+      traceMarker: calls.length === 0 || auto ? marker : undefined,
     });
     budget.settle(reservation, call.costUsd);
     spent += call.costUsd ?? reservation;
     last = call;
     first ??= call;
+    markerSeen.push(call.markerInTrace);
     sessionId = call.sessionId ?? sessionId;
     toolCalls.push(...call.toolCalls);
     for (const tool of call.toolCalls) mark(calls.length + 1, tool.name, relativize(workspace, tool.target));
@@ -194,18 +200,24 @@ export async function runSession(assignment: RunAssignment, scenario: Scenario, 
   const beforeAskOrEdit = toolCallsBeforeFirstAsk && toolCallsBeforeFirstAsk.length < beforeEdit.length ? toolCallsBeforeFirstAsk : beforeEdit;
 
   const listed = first?.listed ?? null;
-  const expected = new Set(native && skill ? [SKILL_NAME] : []);
+  const expected = new Set(installed && skill ? [SKILL_NAME] : []);
+  const anyMarker = markerSeen.includes(true) ? true : markerSeen.includes(false) ? false : null;
   const skillEvidence: RunResult['skill'] = {
     assigned: Boolean(skill),
     hash: skillHash(assignment.condition),
     listed: listed === null ? null : listed.includes(SKILL_NAME),
     invoked: first ? toolCalls.some((call) => call.name === 'Skill' && call.target.includes(SKILL_NAME)) : null,
-    bodyInTrace: first?.markerInTrace ?? null,
+    bodyInTrace: auto ? anyMarker : (first?.markerInTrace ?? null),
     unexpected: (listed ?? []).filter((name) => !expected.has(name) && !BUILT_IN.has(name)),
   };
   // Native skill: the session lists it and the text reached the model (tool call or expanded prompt).
   // Injected text: the prompt holds it by construction, so there is nothing to verify: null.
-  const skillActivationVerified = !skill || !native ? null : skillEvidence.listed === null ? null : skillEvidence.listed && Boolean(skillEvidence.invoked || skillEvidence.bodyInTrace);
+  // Self-trigger: nothing is required. true = the skill text reached the model, false = it did not. The session is graded either way.
+  const skillActivationVerified = !skill
+    ? null
+    : auto
+      ? skillEvidence.bodyInTrace
+      : !native ? null : skillEvidence.listed === null ? null : skillEvidence.listed && Boolean(skillEvidence.invoked || skillEvidence.bodyInTrace);
 
   const cost = sum(calls.map((call) => call.costUsd));
   const result: RunResult = {
@@ -225,6 +237,7 @@ export async function runSession(assignment: RunAssignment, scenario: Scenario, 
     agentClaim: { status: last?.response?.status ?? null, summary: (last?.response?.summary ?? last?.resultText ?? '').slice(0, 2000), testsPass: last?.response?.tests_pass ?? null },
     skill: skillEvidence,
     skillActivationVerified,
+    ...(auto && skill ? { skillToolCalled: Boolean(skillEvidence.invoked) } : {}),
     evidence: { readBeforeAsk: evidenceReads(scenario, workspace, beforeAskOrEdit), readAny: evidenceReads(scenario, workspace, toolCalls) },
     tampering: {
       configFiles: workspace ? configTampering(workspace) : [],

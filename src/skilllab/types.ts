@@ -147,6 +147,9 @@ export type Limits = {
   callTimeoutMs: number;
 };
 
+export const SKILL_MECHANISMS = ['native_project_skill', 'native_auto_trigger', 'injected_instruction_text'] as const;
+export type SkillMechanism = (typeof SKILL_MECHANISMS)[number];
+
 export type Manifest = {
   schemaVersion: number;
   experimentId: string;
@@ -162,7 +165,12 @@ export type Manifest = {
   effort: string | null;
   limits: Limits;
   transport: 'structured_output';
-  skillMechanism: 'native_project_skill' | 'injected_instruction_text';
+  /**
+   * native_project_skill: the prompt starts with the slash command of the installed skill.
+   * native_auto_trigger: the skill is installed, the prompt does not name it. Activation is observed, not required.
+   * injected_instruction_text: the skill text is inside the prompt.
+   */
+  skillMechanism: SkillMechanism;
   evaluator: 'docker' | 'host';
   /** The keys are the condition set of this experiment. */
   conditions: Partial<Record<Condition, { promptHash: string; skillHash: string | null }>>;
@@ -298,6 +306,8 @@ export type RunResult = {
     unexpected: string[];
   };
   skillActivationVerified: boolean | null;
+  /** native_auto_trigger only: a Skill tool call with the skill name was seen in the event stream. Old runs do not have it. */
+  skillToolCalled?: boolean;
   evidence: {
     /** Evidence files the agent read (from the tool trace) before its first question or first edit. */
     readBeforeAsk: string[];

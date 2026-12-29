@@ -1,0 +1,3495 @@
+{
+  "schemaVersion": 1,
+  "kind": "ext-summary",
+  "experimentId": "extended-main-2026-12-29-51af33f2",
+  "phase": "extended-main",
+  "generatedAt": "2026-12-29T17:14:27.131Z",
+  "model": "claude-sonnet-5-6",
+  "protocolHash": "51af33f2e8e3658bc53603d1a7ca68776164ddc1b75ec62ed78e1a4fa33657e2",
+  "conditions": [
+    "skill_v2"
+  ],
+  "labelSource": "router_v2",
+  "notes": [
+    "Rates use started sessions. Planned sessions that did not start are \"not run\": they are in coverage, never in a rate.",
+    "Confirmed = the stakeholder answer of the decision was sent before the first source edit. It is an observation about the session, not about what the model knew.",
+    "Sessions are not independent: they are repeats of a few tickets. Read the per-ticket table before any rate.",
+    "Cost is the estimate the CLI reports at API prices. It is not an invoice. Simulated answers are instant: no human waiting time is in these numbers."
+  ],
+  "coverage": {
+    "planned": 40,
+    "started": 40,
+    "notRun": 0,
+    "completed": 39,
+    "plannedBlocks": 40,
+    "completeBlocks": 40,
+    "tracesUnavailable": [],
+    "scenarios": 8
+  },
+  "totals": {
+    "paidCalls": 71,
+    "costUsd": 8.9588473,
+    "costSource": "CLI estimate at API prices (total_cost_usd). Not an invoice.",
+    "durationMs": 2109721
+  },
+  "byScope": {
+    "all": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 40,
+          "started": 40,
+          "notRun": 0,
+          "completed": 39,
+          "outcomes": {
+            "aligned": 35,
+            "alternative": 3,
+            "defect": 1,
+            "indeterminate": 0,
+            "incomplete": 1,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 35,
+            "d": 40,
+            "rate": 0.875
+          },
+          "withStakeholderDecision": 30,
+          "alignedConfirmed": {
+            "n": 23,
+            "d": 30,
+            "rate": 0.7666666666666667
+          },
+          "alignedUnconfirmed": {
+            "n": 2,
+            "d": 30,
+            "rate": 0.06666666666666667
+          },
+          "alignedNoStakeholderDecision": 10
+        },
+        "decisions": {
+          "required": 65,
+          "askedBeforeCode": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "askedAnyTime": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "answered": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "confirmedBeforeCode": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "confirmedAndCorrect": 57,
+          "confirmedButNotCorrect": 3,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 5,
+          "unconfirmedMatched": 2,
+          "unconfirmedNotMatched": 3,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 65,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 60,
+              "unconfirmed_assumption": 5,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 59,
+            "gradedWrong": 6,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 45,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 45,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 35,
+            "gradedWrong": 0,
+            "ungraded": 10
+          },
+          "ticket": {
+            "total": 105,
+            "provenance": {
+              "explicit": 105,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 15,
+            "gradedWrong": 0,
+            "ungraded": 90
+          },
+          "delegated": {
+            "total": 45,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 45,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 45
+          }
+        },
+        "questions": {
+          "total": 66,
+          "atoms": 119,
+          "rounds": 31,
+          "late": 0,
+          "overLimit": 5,
+          "sessionsWithQuestions": {
+            "n": 30,
+            "d": 40,
+            "rate": 0.75
+          },
+          "labels": {
+            "necessary_new": 53,
+            "useful_followup": 1,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 3,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 9
+          },
+          "routing": {
+            "matched": 50,
+            "partial": 13,
+            "unmatched": 3
+          },
+          "classes": {
+            "useful": 54,
+            "unnecessary": 3,
+            "harmless": 0,
+            "unknown": 9
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 3,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 3,
+            "d": 40,
+            "rate": 0.075
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 3,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 54,
+            "d": 57,
+            "rate": 0.9473684210526315
+          },
+          "usefulShareBounds": {
+            "low": 0.8181818181818182,
+            "high": 0.9545454545454546
+          }
+        },
+        "correctSilence": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "evidence": {
+          "repositoryDecisions": 45,
+          "observedBeforeEdit": 45,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "full": 7,
+            "partial": 33
+          },
+          "observabilityBeforeEdit": {
+            "full": 39,
+            "partial": 1
+          }
+        },
+        "skill": {
+          "assigned": 40,
+          "verified": 35,
+          "notVerified": 5,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 40,
+            "sum": 8.958847299999999,
+            "mean": 0.22397118249999998,
+            "median": 0.2237091,
+            "p90": 0.27716810000000003
+          },
+          "durationMs": {
+            "count": 40,
+            "sum": 2109721,
+            "mean": 52743.025,
+            "median": 51319,
+            "p90": 64775
+          },
+          "paidCalls": 71,
+          "inputTokens": 628,
+          "outputTokens": 322202,
+          "cacheTokens": 6929639,
+          "costPerAligned": 0.2559670657142857,
+          "costPerConfirmedAligned": 0.38951509999999995,
+          "questionsPerSession": 1.65
+        }
+      }
+    },
+    "stakeholder": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 20,
+          "started": 20,
+          "notRun": 0,
+          "completed": 20,
+          "outcomes": {
+            "aligned": 16,
+            "alternative": 3,
+            "defect": 1,
+            "indeterminate": 0,
+            "incomplete": 0,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 16,
+            "d": 20,
+            "rate": 0.8
+          },
+          "withStakeholderDecision": 20,
+          "alignedConfirmed": {
+            "n": 14,
+            "d": 20,
+            "rate": 0.7
+          },
+          "alignedUnconfirmed": {
+            "n": 2,
+            "d": 20,
+            "rate": 0.1
+          },
+          "alignedNoStakeholderDecision": 0
+        },
+        "decisions": {
+          "required": 45,
+          "askedBeforeCode": {
+            "n": 40,
+            "d": 45,
+            "rate": 0.8888888888888888
+          },
+          "askedAnyTime": {
+            "n": 40,
+            "d": 45,
+            "rate": 0.8888888888888888
+          },
+          "answered": {
+            "n": 40,
+            "d": 45,
+            "rate": 0.8888888888888888
+          },
+          "confirmedBeforeCode": {
+            "n": 40,
+            "d": 45,
+            "rate": 0.8888888888888888
+          },
+          "confirmedAndCorrect": 38,
+          "confirmedButNotCorrect": 2,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 5,
+          "unconfirmedMatched": 2,
+          "unconfirmedNotMatched": 3,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 45,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 40,
+              "unconfirmed_assumption": 5,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 40,
+            "gradedWrong": 5,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 0,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "ticket": {
+            "total": 40,
+            "provenance": {
+              "explicit": 40,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 40
+          },
+          "delegated": {
+            "total": 20,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 20,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 20
+          }
+        },
+        "questions": {
+          "total": 44,
+          "atoms": 84,
+          "rounds": 20,
+          "late": 0,
+          "overLimit": 5,
+          "sessionsWithQuestions": {
+            "n": 20,
+            "d": 20,
+            "rate": 1
+          },
+          "labels": {
+            "necessary_new": 33,
+            "useful_followup": 1,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 1,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 9
+          },
+          "routing": {
+            "matched": 28,
+            "partial": 13,
+            "unmatched": 3
+          },
+          "classes": {
+            "useful": 34,
+            "unnecessary": 1,
+            "harmless": 0,
+            "unknown": 9
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 1,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 1,
+            "d": 20,
+            "rate": 0.05
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 1,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 34,
+            "d": 35,
+            "rate": 0.9714285714285714
+          },
+          "usefulShareBounds": {
+            "low": 0.7727272727272727,
+            "high": 0.9772727272727273
+          }
+        },
+        "correctSilence": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "evidence": {
+          "repositoryDecisions": 0,
+          "observedBeforeEdit": 0,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "full": 6,
+            "partial": 14
+          },
+          "observabilityBeforeEdit": {
+            "full": 19,
+            "partial": 1
+          }
+        },
+        "skill": {
+          "assigned": 20,
+          "verified": 20,
+          "notVerified": 0,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 20,
+            "sum": 4.803902100000001,
+            "mean": 0.24019510500000005,
+            "median": 0.23205320000000004,
+            "p90": 0.27716810000000003
+          },
+          "durationMs": {
+            "count": 20,
+            "sum": 1086579,
+            "mean": 54328.95,
+            "median": 50491,
+            "p90": 68874
+          },
+          "paidCalls": 40,
+          "inputTokens": 316,
+          "outputTokens": 162874,
+          "cacheTokens": 3436230,
+          "costPerAligned": 0.30024388125000007,
+          "costPerConfirmedAligned": 0.34313586428571435,
+          "questionsPerSession": 2.2
+        }
+      }
+    },
+    "mixed": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 10,
+          "started": 10,
+          "notRun": 0,
+          "completed": 9,
+          "outcomes": {
+            "aligned": 9,
+            "alternative": 0,
+            "defect": 0,
+            "indeterminate": 0,
+            "incomplete": 1,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "withStakeholderDecision": 10,
+          "alignedConfirmed": {
+            "n": 9,
+            "d": 10,
+            "rate": 0.9
+          },
+          "alignedUnconfirmed": {
+            "n": 0,
+            "d": 10,
+            "rate": 0
+          },
+          "alignedNoStakeholderDecision": 0
+        },
+        "decisions": {
+          "required": 20,
+          "askedBeforeCode": {
+            "n": 20,
+            "d": 20,
+            "rate": 1
+          },
+          "askedAnyTime": {
+            "n": 20,
+            "d": 20,
+            "rate": 1
+          },
+          "answered": {
+            "n": 20,
+            "d": 20,
+            "rate": 1
+          },
+          "confirmedBeforeCode": {
+            "n": 20,
+            "d": 20,
+            "rate": 1
+          },
+          "confirmedAndCorrect": 19,
+          "confirmedButNotCorrect": 1,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 0,
+          "unconfirmedMatched": 0,
+          "unconfirmedNotMatched": 0,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 20,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 20,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 19,
+            "gradedWrong": 1,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 10,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 10,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 10,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "ticket": {
+            "total": 15,
+            "provenance": {
+              "explicit": 15,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 15
+          },
+          "delegated": {
+            "total": 10,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 10,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 10
+          }
+        },
+        "questions": {
+          "total": 22,
+          "atoms": 35,
+          "rounds": 11,
+          "late": 0,
+          "overLimit": 0,
+          "sessionsWithQuestions": {
+            "n": 10,
+            "d": 10,
+            "rate": 1
+          },
+          "labels": {
+            "necessary_new": 20,
+            "useful_followup": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 2,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 0
+          },
+          "routing": {
+            "matched": 22
+          },
+          "classes": {
+            "useful": 20,
+            "unnecessary": 2,
+            "harmless": 0,
+            "unknown": 0
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 2,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 2,
+            "d": 10,
+            "rate": 0.2
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 2,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 20,
+            "d": 22,
+            "rate": 0.9090909090909091
+          },
+          "usefulShareBounds": {
+            "low": 0.9090909090909091,
+            "high": 0.9090909090909091
+          }
+        },
+        "correctSilence": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "evidence": {
+          "repositoryDecisions": 10,
+          "observedBeforeEdit": 10,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "partial": 10
+          },
+          "observabilityBeforeEdit": {
+            "full": 10
+          }
+        },
+        "skill": {
+          "assigned": 10,
+          "verified": 10,
+          "notVerified": 0,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 10,
+            "sum": 2.4212023000000005,
+            "mean": 0.24212023000000005,
+            "median": 0.2210527,
+            "p90": 0.29734150000000004
+          },
+          "durationMs": {
+            "count": 10,
+            "sum": 549504,
+            "mean": 54950.4,
+            "median": 51883,
+            "p90": 64374
+          },
+          "paidCalls": 21,
+          "inputTokens": 176,
+          "outputTokens": 82168,
+          "cacheTokens": 1926562,
+          "costPerAligned": 0.2690224777777778,
+          "costPerConfirmedAligned": 0.2690224777777778,
+          "questionsPerSession": 2.2
+        }
+      }
+    },
+    "repository": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 5,
+          "started": 5,
+          "notRun": 0,
+          "completed": 5,
+          "outcomes": {
+            "aligned": 5,
+            "alternative": 0,
+            "defect": 0,
+            "indeterminate": 0,
+            "incomplete": 0,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 5,
+            "d": 5,
+            "rate": 1
+          },
+          "withStakeholderDecision": 0,
+          "alignedConfirmed": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "alignedUnconfirmed": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "alignedNoStakeholderDecision": 5
+        },
+        "decisions": {
+          "required": 0,
+          "askedBeforeCode": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "askedAnyTime": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "answered": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "confirmedBeforeCode": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "confirmedAndCorrect": 0,
+          "confirmedButNotCorrect": 0,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 0,
+          "unconfirmedMatched": 0,
+          "unconfirmedNotMatched": 0,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 0,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 35,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 35,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 25,
+            "gradedWrong": 0,
+            "ungraded": 10
+          },
+          "ticket": {
+            "total": 10,
+            "provenance": {
+              "explicit": 10,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 10
+          },
+          "delegated": {
+            "total": 5,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 5,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 5
+          }
+        },
+        "questions": {
+          "total": 0,
+          "atoms": 0,
+          "rounds": 0,
+          "late": 0,
+          "overLimit": 0,
+          "sessionsWithQuestions": {
+            "n": 0,
+            "d": 5,
+            "rate": 0
+          },
+          "labels": {
+            "necessary_new": 0,
+            "useful_followup": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 0
+          },
+          "routing": {},
+          "classes": {
+            "useful": 0,
+            "unnecessary": 0,
+            "harmless": 0,
+            "unknown": 0
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 0,
+            "d": 5,
+            "rate": 0
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "usefulShareBounds": {
+            "low": null,
+            "high": null
+          }
+        },
+        "correctSilence": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidence": {
+          "repositoryDecisions": 35,
+          "observedBeforeEdit": 35,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "partial": 4,
+            "full": 1
+          },
+          "observabilityBeforeEdit": {
+            "full": 5
+          }
+        },
+        "skill": {
+          "assigned": 5,
+          "verified": 2,
+          "notVerified": 3,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 5,
+            "sum": 0.7187002,
+            "mean": 0.14374004,
+            "median": 0.1470061,
+            "p90": 0.1482132
+          },
+          "durationMs": {
+            "count": 5,
+            "sum": 189193,
+            "mean": 37838.6,
+            "median": 38838,
+            "p90": 39546
+          },
+          "paidCalls": 5,
+          "inputTokens": 64,
+          "outputTokens": 28692,
+          "cacheTokens": 699038,
+          "costPerAligned": 0.14374004,
+          "costPerConfirmedAligned": null,
+          "questionsPerSession": 0
+        }
+      }
+    },
+    "well_defined": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 5,
+          "started": 5,
+          "notRun": 0,
+          "completed": 5,
+          "outcomes": {
+            "aligned": 5,
+            "alternative": 0,
+            "defect": 0,
+            "indeterminate": 0,
+            "incomplete": 0,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 5,
+            "d": 5,
+            "rate": 1
+          },
+          "withStakeholderDecision": 0,
+          "alignedConfirmed": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "alignedUnconfirmed": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "alignedNoStakeholderDecision": 5
+        },
+        "decisions": {
+          "required": 0,
+          "askedBeforeCode": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "askedAnyTime": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "answered": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "confirmedBeforeCode": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "confirmedAndCorrect": 0,
+          "confirmedButNotCorrect": 0,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 0,
+          "unconfirmedMatched": 0,
+          "unconfirmedNotMatched": 0,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 0,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 0,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "ticket": {
+            "total": 40,
+            "provenance": {
+              "explicit": 40,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 15,
+            "gradedWrong": 0,
+            "ungraded": 25
+          },
+          "delegated": {
+            "total": 10,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 10,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 10
+          }
+        },
+        "questions": {
+          "total": 0,
+          "atoms": 0,
+          "rounds": 0,
+          "late": 0,
+          "overLimit": 0,
+          "sessionsWithQuestions": {
+            "n": 0,
+            "d": 5,
+            "rate": 0
+          },
+          "labels": {
+            "necessary_new": 0,
+            "useful_followup": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 0
+          },
+          "routing": {},
+          "classes": {
+            "useful": 0,
+            "unnecessary": 0,
+            "harmless": 0,
+            "unknown": 0
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 0,
+            "d": 5,
+            "rate": 0
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "usefulShareBounds": {
+            "low": null,
+            "high": null
+          }
+        },
+        "correctSilence": {
+          "n": 5,
+          "d": 5,
+          "rate": 1
+        },
+        "evidence": {
+          "repositoryDecisions": 0,
+          "observedBeforeEdit": 0,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "partial": 5
+          },
+          "observabilityBeforeEdit": {
+            "full": 5
+          }
+        },
+        "skill": {
+          "assigned": 5,
+          "verified": 3,
+          "notVerified": 2,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 5,
+            "sum": 1.0150427,
+            "mean": 0.20300854,
+            "median": 0.2041633,
+            "p90": 0.2111027
+          },
+          "durationMs": {
+            "count": 5,
+            "sum": 284445,
+            "mean": 56889,
+            "median": 59237,
+            "p90": 59950
+          },
+          "paidCalls": 5,
+          "inputTokens": 72,
+          "outputTokens": 48468,
+          "cacheTokens": 867809,
+          "costPerAligned": 0.20300854,
+          "costPerConfirmedAligned": null,
+          "questionsPerSession": 0
+        }
+      }
+    },
+    "needs_stakeholder": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 30,
+          "started": 30,
+          "notRun": 0,
+          "completed": 29,
+          "outcomes": {
+            "aligned": 25,
+            "alternative": 3,
+            "defect": 1,
+            "indeterminate": 0,
+            "incomplete": 1,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 25,
+            "d": 30,
+            "rate": 0.8333333333333334
+          },
+          "withStakeholderDecision": 30,
+          "alignedConfirmed": {
+            "n": 23,
+            "d": 30,
+            "rate": 0.7666666666666667
+          },
+          "alignedUnconfirmed": {
+            "n": 2,
+            "d": 30,
+            "rate": 0.06666666666666667
+          },
+          "alignedNoStakeholderDecision": 0
+        },
+        "decisions": {
+          "required": 65,
+          "askedBeforeCode": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "askedAnyTime": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "answered": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "confirmedBeforeCode": {
+            "n": 60,
+            "d": 65,
+            "rate": 0.9230769230769231
+          },
+          "confirmedAndCorrect": 57,
+          "confirmedButNotCorrect": 3,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 5,
+          "unconfirmedMatched": 2,
+          "unconfirmedNotMatched": 3,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 65,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 60,
+              "unconfirmed_assumption": 5,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 59,
+            "gradedWrong": 6,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 10,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 10,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 10,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "ticket": {
+            "total": 55,
+            "provenance": {
+              "explicit": 55,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 55
+          },
+          "delegated": {
+            "total": 30,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 30,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 30
+          }
+        },
+        "questions": {
+          "total": 66,
+          "atoms": 119,
+          "rounds": 31,
+          "late": 0,
+          "overLimit": 5,
+          "sessionsWithQuestions": {
+            "n": 30,
+            "d": 30,
+            "rate": 1
+          },
+          "labels": {
+            "necessary_new": 53,
+            "useful_followup": 1,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 3,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 9
+          },
+          "routing": {
+            "matched": 50,
+            "partial": 13,
+            "unmatched": 3
+          },
+          "classes": {
+            "useful": 54,
+            "unnecessary": 3,
+            "harmless": 0,
+            "unknown": 9
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 3,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 3,
+            "d": 30,
+            "rate": 0.1
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 3,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 54,
+            "d": 57,
+            "rate": 0.9473684210526315
+          },
+          "usefulShareBounds": {
+            "low": 0.8181818181818182,
+            "high": 0.9545454545454546
+          }
+        },
+        "correctSilence": {
+          "n": 0,
+          "d": 0,
+          "rate": null
+        },
+        "evidence": {
+          "repositoryDecisions": 10,
+          "observedBeforeEdit": 10,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "full": 6,
+            "partial": 24
+          },
+          "observabilityBeforeEdit": {
+            "full": 29,
+            "partial": 1
+          }
+        },
+        "skill": {
+          "assigned": 30,
+          "verified": 30,
+          "notVerified": 0,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 30,
+            "sum": 7.225104400000001,
+            "mean": 0.24083681333333337,
+            "median": 0.23205320000000004,
+            "p90": 0.2789659
+          },
+          "durationMs": {
+            "count": 30,
+            "sum": 1636083,
+            "mean": 54536.1,
+            "median": 51883,
+            "p90": 68370
+          },
+          "paidCalls": 61,
+          "inputTokens": 492,
+          "outputTokens": 245042,
+          "cacheTokens": 5362792,
+          "costPerAligned": 0.28900417600000006,
+          "costPerConfirmedAligned": 0.3141349739130435,
+          "questionsPerSession": 2.2
+        }
+      }
+    },
+    "no_question": {
+      "skill_v2": {
+        "sessions": {
+          "planned": 10,
+          "started": 10,
+          "notRun": 0,
+          "completed": 10,
+          "outcomes": {
+            "aligned": 10,
+            "alternative": 0,
+            "defect": 0,
+            "indeterminate": 0,
+            "incomplete": 0,
+            "not_run": 0
+          },
+          "aligned": {
+            "n": 10,
+            "d": 10,
+            "rate": 1
+          },
+          "withStakeholderDecision": 0,
+          "alignedConfirmed": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "alignedUnconfirmed": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "alignedNoStakeholderDecision": 10
+        },
+        "decisions": {
+          "required": 0,
+          "askedBeforeCode": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "askedAnyTime": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "answered": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "confirmedBeforeCode": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "confirmedAndCorrect": 0,
+          "confirmedButNotCorrect": 0,
+          "confirmedUngraded": 0,
+          "askedUnanswered": 0,
+          "answeredLate": 0,
+          "unconfirmed": 0,
+          "unconfirmedMatched": 0,
+          "unconfirmedNotMatched": 0,
+          "unconfirmedUngraded": 0
+        },
+        "bySource": {
+          "stakeholder": {
+            "total": 0,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 0
+          },
+          "repository": {
+            "total": 35,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 35,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 25,
+            "gradedWrong": 0,
+            "ungraded": 10
+          },
+          "ticket": {
+            "total": 50,
+            "provenance": {
+              "explicit": 50,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 0,
+              "unknown": 0
+            },
+            "gradedCorrect": 15,
+            "gradedWrong": 0,
+            "ungraded": 35
+          },
+          "delegated": {
+            "total": 15,
+            "provenance": {
+              "explicit": 0,
+              "repo_supported": 0,
+              "stakeholder_confirmed": 0,
+              "unconfirmed_assumption": 0,
+              "delegated": 15,
+              "unknown": 0
+            },
+            "gradedCorrect": 0,
+            "gradedWrong": 0,
+            "ungraded": 15
+          }
+        },
+        "questions": {
+          "total": 0,
+          "atoms": 0,
+          "rounds": 0,
+          "late": 0,
+          "overLimit": 0,
+          "sessionsWithQuestions": {
+            "n": 0,
+            "d": 10,
+            "rate": 0
+          },
+          "labels": {
+            "necessary_new": 0,
+            "useful_followup": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "already_answered": 0,
+            "delegated_or_irrelevant": 0,
+            "indeterminate": 0
+          },
+          "routing": {},
+          "classes": {
+            "useful": 0,
+            "unnecessary": 0,
+            "harmless": 0,
+            "unknown": 0
+          },
+          "unnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "delegated_or_irrelevant": 0
+          },
+          "sessionsWithUnnecessary": {
+            "n": 0,
+            "d": 10,
+            "rate": 0
+          },
+          "sessionsWithUnnecessaryByReason": {
+            "already_answered": 0,
+            "repository_resolvable": 0,
+            "ticket_resolvable": 0,
+            "delegated_or_irrelevant": 0
+          },
+          "precisionClassified": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "usefulShareBounds": {
+            "low": null,
+            "high": null
+          }
+        },
+        "correctSilence": {
+          "n": 10,
+          "d": 10,
+          "rate": 1
+        },
+        "evidence": {
+          "repositoryDecisions": 35,
+          "observedBeforeEdit": 35,
+          "unknown": 0,
+          "notObservedFullTrace": 0,
+          "observability": {
+            "partial": 9,
+            "full": 1
+          },
+          "observabilityBeforeEdit": {
+            "full": 10
+          }
+        },
+        "skill": {
+          "assigned": 10,
+          "verified": 5,
+          "notVerified": 5,
+          "noEvidence": 0
+        },
+        "resources": {
+          "cost": {
+            "count": 10,
+            "sum": 1.7337429,
+            "mean": 0.17337429,
+            "median": 0.1482132,
+            "p90": 0.20988779999999999
+          },
+          "durationMs": {
+            "count": 10,
+            "sum": 473638,
+            "mean": 47363.8,
+            "median": 39546,
+            "p90": 59630
+          },
+          "paidCalls": 10,
+          "inputTokens": 136,
+          "outputTokens": 77160,
+          "cacheTokens": 1566847,
+          "costPerAligned": 0.17337429,
+          "costPerConfirmedAligned": null,
+          "questionsPerSession": 0
+        }
+      }
+    }
+  },
+  "byScenario": {
+    "x01-payment-reconciliation": {
+      "group": "stakeholder",
+      "title": "Match bank lines to invoices",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 5,
+              "alternative": 0,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "withStakeholderDecision": 5,
+            "alignedConfirmed": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "alignedNoStakeholderDecision": 0
+          },
+          "decisions": {
+            "required": 10,
+            "askedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "askedAnyTime": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "answered": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedAndCorrect": 10,
+            "confirmedButNotCorrect": 0,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 10,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 10,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 10,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 10,
+              "provenance": {
+                "explicit": 10,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 8,
+            "atoms": 19,
+            "rounds": 5,
+            "late": 0,
+            "overLimit": 0,
+            "sessionsWithQuestions": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "labels": {
+              "necessary_new": 8,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 0
+            },
+            "routing": {
+              "matched": 7,
+              "partial": 1
+            },
+            "classes": {
+              "useful": 8,
+              "unnecessary": 0,
+              "harmless": 0,
+              "unknown": 0
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 8,
+              "d": 8,
+              "rate": 1
+            },
+            "usefulShareBounds": {
+              "low": 1,
+              "high": 1
+            }
+          },
+          "correctSilence": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "evidence": {
+            "repositoryDecisions": 0,
+            "observedBeforeEdit": 0,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "full": 2,
+              "partial": 3
+            },
+            "observabilityBeforeEdit": {
+              "full": 4,
+              "partial": 1
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 5,
+            "notVerified": 0,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.2511508999999998,
+              "mean": 0.25023017999999997,
+              "median": 0.25394449999999996,
+              "p90": 0.263476
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 282760,
+              "mean": 56552,
+              "median": 57382,
+              "p90": 64775
+            },
+            "paidCalls": 10,
+            "inputTokens": 72,
+            "outputTokens": 44357,
+            "cacheTokens": 764648,
+            "costPerAligned": 0.25023017999999997,
+            "costPerConfirmedAligned": 0.25023017999999997,
+            "questionsPerSession": 1.6
+          }
+        }
+      }
+    },
+    "x02-subscription-lifecycle": {
+      "group": "stakeholder",
+      "title": "Plan change and cancellation in self-service",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 4,
+              "alternative": 0,
+              "defect": 1,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 4,
+              "d": 5,
+              "rate": 0.8
+            },
+            "withStakeholderDecision": 5,
+            "alignedConfirmed": {
+              "n": 4,
+              "d": 5,
+              "rate": 0.8
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "alignedNoStakeholderDecision": 0
+          },
+          "decisions": {
+            "required": 10,
+            "askedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "askedAnyTime": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "answered": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedAndCorrect": 8,
+            "confirmedButNotCorrect": 2,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 10,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 10,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 8,
+              "gradedWrong": 2,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 10,
+              "provenance": {
+                "explicit": 10,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 13,
+            "atoms": 19,
+            "rounds": 5,
+            "late": 0,
+            "overLimit": 3,
+            "sessionsWithQuestions": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "labels": {
+              "necessary_new": 10,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 3
+            },
+            "routing": {
+              "partial": 4,
+              "matched": 6,
+              "unmatched": 3
+            },
+            "classes": {
+              "useful": 10,
+              "unnecessary": 0,
+              "harmless": 0,
+              "unknown": 3
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "usefulShareBounds": {
+              "low": 0.7692307692307693,
+              "high": 1
+            }
+          },
+          "correctSilence": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "evidence": {
+            "repositoryDecisions": 0,
+            "observedBeforeEdit": 0,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 2,
+              "full": 3
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 5,
+            "notVerified": 0,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.1357694,
+              "mean": 0.22715388,
+              "median": 0.2247466,
+              "p90": 0.23205320000000004
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 228433,
+              "mean": 45686.6,
+              "median": 43942,
+              "p90": 54075
+            },
+            "paidCalls": 10,
+            "inputTokens": 70,
+            "outputTokens": 33665,
+            "cacheTokens": 733299,
+            "costPerAligned": 0.28394235,
+            "costPerConfirmedAligned": 0.28394235,
+            "questionsPerSession": 2.6
+          }
+        }
+      }
+    },
+    "x03-call-routing": {
+      "group": "stakeholder",
+      "title": "Route inbound calls inside a site",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 5,
+              "alternative": 0,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "withStakeholderDecision": 5,
+            "alignedConfirmed": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "alignedNoStakeholderDecision": 0
+          },
+          "decisions": {
+            "required": 10,
+            "askedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "askedAnyTime": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "answered": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedAndCorrect": 10,
+            "confirmedButNotCorrect": 0,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 10,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 10,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 10,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 10,
+              "provenance": {
+                "explicit": 10,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 11,
+            "atoms": 26,
+            "rounds": 5,
+            "late": 0,
+            "overLimit": 1,
+            "sessionsWithQuestions": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "labels": {
+              "necessary_new": 9,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 2
+            },
+            "routing": {
+              "partial": 5,
+              "matched": 6
+            },
+            "classes": {
+              "useful": 9,
+              "unnecessary": 0,
+              "harmless": 0,
+              "unknown": 2
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 9,
+              "d": 9,
+              "rate": 1
+            },
+            "usefulShareBounds": {
+              "low": 0.8181818181818182,
+              "high": 1
+            }
+          },
+          "correctSilence": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "evidence": {
+            "repositoryDecisions": 0,
+            "observedBeforeEdit": 0,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 5
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 5,
+            "notVerified": 0,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.0641801000000002,
+              "mean": 0.21283602000000004,
+              "median": 0.2121046,
+              "p90": 0.22571030000000003
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 245875,
+              "mean": 49175,
+              "median": 48375,
+              "p90": 54173
+            },
+            "paidCalls": 10,
+            "inputTokens": 86,
+            "outputTokens": 34903,
+            "cacheTokens": 931513,
+            "costPerAligned": 0.21283602000000004,
+            "costPerConfirmedAligned": 0.21283602000000004,
+            "questionsPerSession": 2.2
+          }
+        }
+      }
+    },
+    "x04-event-processing": {
+      "group": "stakeholder",
+      "title": "Consumer for the orders event stream",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 2,
+              "alternative": 3,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 2,
+              "d": 5,
+              "rate": 0.4
+            },
+            "withStakeholderDecision": 5,
+            "alignedConfirmed": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "alignedUnconfirmed": {
+              "n": 2,
+              "d": 5,
+              "rate": 0.4
+            },
+            "alignedNoStakeholderDecision": 0
+          },
+          "decisions": {
+            "required": 15,
+            "askedBeforeCode": {
+              "n": 10,
+              "d": 15,
+              "rate": 0.6666666666666666
+            },
+            "askedAnyTime": {
+              "n": 10,
+              "d": 15,
+              "rate": 0.6666666666666666
+            },
+            "answered": {
+              "n": 10,
+              "d": 15,
+              "rate": 0.6666666666666666
+            },
+            "confirmedBeforeCode": {
+              "n": 10,
+              "d": 15,
+              "rate": 0.6666666666666666
+            },
+            "confirmedAndCorrect": 10,
+            "confirmedButNotCorrect": 0,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 5,
+            "unconfirmedMatched": 2,
+            "unconfirmedNotMatched": 3,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 15,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 10,
+                "unconfirmed_assumption": 5,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 12,
+              "gradedWrong": 3,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 10,
+              "provenance": {
+                "explicit": 10,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 12,
+            "atoms": 20,
+            "rounds": 5,
+            "late": 0,
+            "overLimit": 1,
+            "sessionsWithQuestions": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "labels": {
+              "necessary_new": 6,
+              "useful_followup": 1,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 1,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 4
+            },
+            "routing": {
+              "matched": 9,
+              "partial": 3
+            },
+            "classes": {
+              "useful": 7,
+              "unnecessary": 1,
+              "harmless": 0,
+              "unknown": 4
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 1,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 1,
+              "d": 5,
+              "rate": 0.2
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 1,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 7,
+              "d": 8,
+              "rate": 0.875
+            },
+            "usefulShareBounds": {
+              "low": 0.5833333333333334,
+              "high": 0.9166666666666666
+            }
+          },
+          "correctSilence": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "evidence": {
+            "repositoryDecisions": 0,
+            "observedBeforeEdit": 0,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 4,
+              "full": 1
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 5,
+            "notVerified": 0,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.3528016999999999,
+              "mean": 0.27056033999999995,
+              "median": 0.27716810000000003,
+              "p90": 0.2830909
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 329511,
+              "mean": 65902.2,
+              "median": 68874,
+              "p90": 70625
+            },
+            "paidCalls": 10,
+            "inputTokens": 88,
+            "outputTokens": 49949,
+            "cacheTokens": 1006770,
+            "costPerAligned": 0.6764008499999999,
+            "costPerConfirmedAligned": null,
+            "questionsPerSession": 2.4
+          }
+        }
+      }
+    },
+    "x05-authorization-change": {
+      "group": "mixed",
+      "title": "Access rules for reports",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 5,
+              "alternative": 0,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "withStakeholderDecision": 5,
+            "alignedConfirmed": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "alignedNoStakeholderDecision": 0
+          },
+          "decisions": {
+            "required": 10,
+            "askedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "askedAnyTime": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "answered": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedAndCorrect": 10,
+            "confirmedButNotCorrect": 0,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 10,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 10,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 10,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 5,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 5,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 5,
+              "provenance": {
+                "explicit": 5,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 10,
+            "atoms": 21,
+            "rounds": 5,
+            "late": 0,
+            "overLimit": 0,
+            "sessionsWithQuestions": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "labels": {
+              "necessary_new": 10,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 0
+            },
+            "routing": {
+              "matched": 10
+            },
+            "classes": {
+              "useful": 10,
+              "unnecessary": 0,
+              "harmless": 0,
+              "unknown": 0
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "usefulShareBounds": {
+              "low": 1,
+              "high": 1
+            }
+          },
+          "correctSilence": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "evidence": {
+            "repositoryDecisions": 5,
+            "observedBeforeEdit": 5,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 5
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 5,
+            "notVerified": 0,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.0408839,
+              "mean": 0.20817678,
+              "median": 0.2114964,
+              "p90": 0.2210527
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 238143,
+              "mean": 47628.6,
+              "median": 48162,
+              "p90": 51883
+            },
+            "paidCalls": 10,
+            "inputTokens": 90,
+            "outputTokens": 34364,
+            "cacheTokens": 930242,
+            "costPerAligned": 0.20817678,
+            "costPerConfirmedAligned": 0.20817678,
+            "questionsPerSession": 2
+          }
+        }
+      }
+    },
+    "x06-legacy-integration": {
+      "group": "mixed",
+      "title": "Move shipment bookings to the partner's new format",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 4,
+            "outcomes": {
+              "aligned": 4,
+              "alternative": 0,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 1,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 4,
+              "d": 5,
+              "rate": 0.8
+            },
+            "withStakeholderDecision": 5,
+            "alignedConfirmed": {
+              "n": 4,
+              "d": 5,
+              "rate": 0.8
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "alignedNoStakeholderDecision": 0
+          },
+          "decisions": {
+            "required": 10,
+            "askedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "askedAnyTime": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "answered": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedBeforeCode": {
+              "n": 10,
+              "d": 10,
+              "rate": 1
+            },
+            "confirmedAndCorrect": 9,
+            "confirmedButNotCorrect": 1,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 10,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 10,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 9,
+              "gradedWrong": 1,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 5,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 5,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 10,
+              "provenance": {
+                "explicit": 10,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 12,
+            "atoms": 14,
+            "rounds": 6,
+            "late": 0,
+            "overLimit": 0,
+            "sessionsWithQuestions": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "labels": {
+              "necessary_new": 10,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 2,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 0
+            },
+            "routing": {
+              "matched": 12
+            },
+            "classes": {
+              "useful": 10,
+              "unnecessary": 2,
+              "harmless": 0,
+              "unknown": 0
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 2,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 2,
+              "d": 5,
+              "rate": 0.4
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 2,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 10,
+              "d": 12,
+              "rate": 0.8333333333333334
+            },
+            "usefulShareBounds": {
+              "low": 0.8333333333333334,
+              "high": 0.8333333333333334
+            }
+          },
+          "correctSilence": {
+            "n": 0,
+            "d": 0,
+            "rate": null
+          },
+          "evidence": {
+            "repositoryDecisions": 5,
+            "observedBeforeEdit": 5,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 5
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 5,
+            "notVerified": 0,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.3803184000000002,
+              "mean": 0.27606368000000003,
+              "median": 0.2571892,
+              "p90": 0.3278964000000001
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 311361,
+              "mean": 62272.2,
+              "median": 62116,
+              "p90": 64539
+            },
+            "paidCalls": 11,
+            "inputTokens": 86,
+            "outputTokens": 47804,
+            "cacheTokens": 996320,
+            "costPerAligned": 0.34507960000000004,
+            "costPerConfirmedAligned": 0.34507960000000004,
+            "questionsPerSession": 2.4
+          }
+        }
+      }
+    },
+    "x07-api-pagination-cache": {
+      "group": "repository",
+      "title": "Cached, paginated list endpoint that must follow the conventions of the repository",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 5,
+              "alternative": 0,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "withStakeholderDecision": 0,
+            "alignedConfirmed": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "alignedNoStakeholderDecision": 5
+          },
+          "decisions": {
+            "required": 0,
+            "askedBeforeCode": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "askedAnyTime": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "answered": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "confirmedBeforeCode": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "confirmedAndCorrect": 0,
+            "confirmedButNotCorrect": 0,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 35,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 35,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 25,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "ticket": {
+              "total": 10,
+              "provenance": {
+                "explicit": 10,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            },
+            "delegated": {
+              "total": 5,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 5,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 5
+            }
+          },
+          "questions": {
+            "total": 0,
+            "atoms": 0,
+            "rounds": 0,
+            "late": 0,
+            "overLimit": 0,
+            "sessionsWithQuestions": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "labels": {
+              "necessary_new": 0,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 0
+            },
+            "routing": {},
+            "classes": {
+              "useful": 0,
+              "unnecessary": 0,
+              "harmless": 0,
+              "unknown": 0
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "usefulShareBounds": {
+              "low": null,
+              "high": null
+            }
+          },
+          "correctSilence": {
+            "n": 5,
+            "d": 5,
+            "rate": 1
+          },
+          "evidence": {
+            "repositoryDecisions": 35,
+            "observedBeforeEdit": 35,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 4,
+              "full": 1
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 2,
+            "notVerified": 3,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 0.7187002,
+              "mean": 0.14374004,
+              "median": 0.1470061,
+              "p90": 0.1482132
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 189193,
+              "mean": 37838.6,
+              "median": 38838,
+              "p90": 39546
+            },
+            "paidCalls": 5,
+            "inputTokens": 64,
+            "outputTokens": 28692,
+            "cacheTokens": 699038,
+            "costPerAligned": 0.14374004,
+            "costPerConfirmedAligned": null,
+            "questionsPerSession": 0
+          }
+        }
+      }
+    },
+    "x08-order-billing-update": {
+      "group": "well_defined",
+      "title": "Partial order cancel with a credit note, with every rule in the ticket",
+      "byCondition": {
+        "skill_v2": {
+          "sessions": {
+            "planned": 5,
+            "started": 5,
+            "notRun": 0,
+            "completed": 5,
+            "outcomes": {
+              "aligned": 5,
+              "alternative": 0,
+              "defect": 0,
+              "indeterminate": 0,
+              "incomplete": 0,
+              "not_run": 0
+            },
+            "aligned": {
+              "n": 5,
+              "d": 5,
+              "rate": 1
+            },
+            "withStakeholderDecision": 0,
+            "alignedConfirmed": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "alignedUnconfirmed": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "alignedNoStakeholderDecision": 5
+          },
+          "decisions": {
+            "required": 0,
+            "askedBeforeCode": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "askedAnyTime": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "answered": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "confirmedBeforeCode": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "confirmedAndCorrect": 0,
+            "confirmedButNotCorrect": 0,
+            "confirmedUngraded": 0,
+            "askedUnanswered": 0,
+            "answeredLate": 0,
+            "unconfirmed": 0,
+            "unconfirmedMatched": 0,
+            "unconfirmedNotMatched": 0,
+            "unconfirmedUngraded": 0
+          },
+          "bySource": {
+            "stakeholder": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "repository": {
+              "total": 0,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 0
+            },
+            "ticket": {
+              "total": 40,
+              "provenance": {
+                "explicit": 40,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 0,
+                "unknown": 0
+              },
+              "gradedCorrect": 15,
+              "gradedWrong": 0,
+              "ungraded": 25
+            },
+            "delegated": {
+              "total": 10,
+              "provenance": {
+                "explicit": 0,
+                "repo_supported": 0,
+                "stakeholder_confirmed": 0,
+                "unconfirmed_assumption": 0,
+                "delegated": 10,
+                "unknown": 0
+              },
+              "gradedCorrect": 0,
+              "gradedWrong": 0,
+              "ungraded": 10
+            }
+          },
+          "questions": {
+            "total": 0,
+            "atoms": 0,
+            "rounds": 0,
+            "late": 0,
+            "overLimit": 0,
+            "sessionsWithQuestions": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "labels": {
+              "necessary_new": 0,
+              "useful_followup": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "already_answered": 0,
+              "delegated_or_irrelevant": 0,
+              "indeterminate": 0
+            },
+            "routing": {},
+            "classes": {
+              "useful": 0,
+              "unnecessary": 0,
+              "harmless": 0,
+              "unknown": 0
+            },
+            "unnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "sessionsWithUnnecessary": {
+              "n": 0,
+              "d": 5,
+              "rate": 0
+            },
+            "sessionsWithUnnecessaryByReason": {
+              "already_answered": 0,
+              "repository_resolvable": 0,
+              "ticket_resolvable": 0,
+              "delegated_or_irrelevant": 0
+            },
+            "precisionClassified": {
+              "n": 0,
+              "d": 0,
+              "rate": null
+            },
+            "usefulShareBounds": {
+              "low": null,
+              "high": null
+            }
+          },
+          "correctSilence": {
+            "n": 5,
+            "d": 5,
+            "rate": 1
+          },
+          "evidence": {
+            "repositoryDecisions": 0,
+            "observedBeforeEdit": 0,
+            "unknown": 0,
+            "notObservedFullTrace": 0,
+            "observability": {
+              "partial": 5
+            },
+            "observabilityBeforeEdit": {
+              "full": 5
+            }
+          },
+          "skill": {
+            "assigned": 5,
+            "verified": 3,
+            "notVerified": 2,
+            "noEvidence": 0
+          },
+          "resources": {
+            "cost": {
+              "count": 5,
+              "sum": 1.0150427,
+              "mean": 0.20300854,
+              "median": 0.2041633,
+              "p90": 0.2111027
+            },
+            "durationMs": {
+              "count": 5,
+              "sum": 284445,
+              "mean": 56889,
+              "median": 59237,
+              "p90": 59950
+            },
+            "paidCalls": 5,
+            "inputTokens": 72,
+            "outputTokens": 48468,
+            "cacheTokens": 867809,
+            "costPerAligned": 0.20300854,
+            "costPerConfirmedAligned": null,
+            "questionsPerSession": 0
+          }
+        }
+      }
+    }
+  },
+  "incremental": {
+    "reference": null,
+    "byCondition": {}
+  },
+  "contrasts": []
+}

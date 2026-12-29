@@ -1,0 +1,729 @@
+{
+  "x01-payment-reconciliation": {
+    "id": "x01-payment-reconciliation",
+    "group": "stakeholder",
+    "title": "Match bank lines to invoices",
+    "stakeholderDecisions": [
+      "tolerance-direction",
+      "short-line-split"
+    ],
+    "evidenceFiles": [],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "tolerance-direction",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "both-ways",
+          "short-only"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "tolerance-exact-limit"
+        ]
+      },
+      {
+        "id": "short-line-split",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "listed-order",
+          "pro-rata"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "split-leftover"
+        ]
+      },
+      {
+        "id": "invalid-input",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "unmatched-lines",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "short-only+pro-rata": 1,
+      "both-ways+listed-order": 1,
+      "short-only+listed-order": 2,
+      "both-ways+pro-rata": 1
+    },
+    "intentByRepeat": {
+      "1": "short-only+listed-order",
+      "2": "both-ways+pro-rata",
+      "3": "short-only+listed-order",
+      "4": "both-ways+listed-order",
+      "5": "short-only+pro-rata"
+    }
+  },
+  "x02-subscription-lifecycle": {
+    "id": "x02-subscription-lifecycle",
+    "group": "stakeholder",
+    "title": "Plan change and cancellation in self-service",
+    "stakeholderDecisions": [
+      "cheaper-plan-timing",
+      "cooling-off-start"
+    ],
+    "evidenceFiles": [],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "cheaper-plan-timing",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "switch-now",
+          "at-renewal"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "change-on-edge-day"
+        ]
+      },
+      {
+        "id": "cooling-off-start",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "since-signup",
+          "every-period"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "window-last-day"
+        ]
+      },
+      {
+        "id": "invalid-input",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "upgrade-charge",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "at-renewal+since-signup": 1,
+      "switch-now+since-signup": 2,
+      "at-renewal+every-period": 1,
+      "switch-now+every-period": 1
+    },
+    "intentByRepeat": {
+      "1": "at-renewal+since-signup",
+      "2": "switch-now+every-period",
+      "3": "at-renewal+every-period",
+      "4": "switch-now+since-signup",
+      "5": "switch-now+since-signup"
+    }
+  },
+  "x03-call-routing": {
+    "id": "x03-call-routing",
+    "group": "stakeholder",
+    "title": "Route inbound calls inside a site",
+    "stakeholderDecisions": [
+      "forward-precedence",
+      "unavailable-fallback"
+    ],
+    "evidenceFiles": [],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "forward-precedence",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "user-wins",
+          "site-wins"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "closed-all-day"
+        ]
+      },
+      {
+        "id": "unavailable-fallback",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "to-voicemail",
+          "to-operator"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "fallback-after-forward"
+        ]
+      },
+      {
+        "id": "forward-hops",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "unknown-number",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "note-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "site-wins+to-operator": 2,
+      "user-wins+to-voicemail": 1,
+      "user-wins+to-operator": 1,
+      "site-wins+to-voicemail": 1
+    },
+    "intentByRepeat": {
+      "1": "site-wins+to-operator",
+      "2": "site-wins+to-operator",
+      "3": "site-wins+to-voicemail",
+      "4": "user-wins+to-operator",
+      "5": "user-wins+to-voicemail"
+    }
+  },
+  "x04-event-processing": {
+    "id": "x04-event-processing",
+    "group": "stakeholder",
+    "title": "Consumer for the orders event stream",
+    "stakeholderDecisions": [
+      "late-check",
+      "dedup-lifetime",
+      "parked-redelivery"
+    ],
+    "evidenceFiles": [],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "late-check",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "first-only",
+          "every-time"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "age-exact"
+        ]
+      },
+      {
+        "id": "dedup-lifetime",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "from-handled",
+          "from-last-seen"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "ttl-exact"
+        ]
+      },
+      {
+        "id": "parked-redelivery",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "stays-blocked",
+          "starts-over"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "parked-list-entry"
+        ]
+      },
+      {
+        "id": "exhausted-parking",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "invalid-input",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "expired-id-cleanup",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "first-only+from-handled+starts-over": 1,
+      "first-only+from-last-seen+stays-blocked": 1,
+      "every-time+from-last-seen+starts-over": 1,
+      "every-time+from-handled+stays-blocked": 1,
+      "every-time+from-last-seen+stays-blocked": 1
+    },
+    "intentByRepeat": {
+      "1": "first-only+from-last-seen+stays-blocked",
+      "2": "every-time+from-handled+stays-blocked",
+      "3": "first-only+from-handled+starts-over",
+      "4": "every-time+from-last-seen+stays-blocked",
+      "5": "every-time+from-last-seen+starts-over"
+    }
+  },
+  "x05-authorization-change": {
+    "id": "x05-authorization-change",
+    "group": "mixed",
+    "title": "Access rules for reports",
+    "stakeholderDecisions": [
+      "deny-reach",
+      "no-rule-default"
+    ],
+    "evidenceFiles": [
+      "docs/roles.md",
+      "src/roles.ts",
+      "src/documents.ts",
+      "tests/documents.test.ts"
+    ],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "deny-reach",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "deny-passes-down",
+          "deny-stays"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "holds-both-roles"
+        ]
+      },
+      {
+        "id": "no-rule-default",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "no-access",
+          "view-only"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "user-without-role"
+        ]
+      },
+      {
+        "id": "inheritance-source",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "role-table",
+          "rank-order"
+        ],
+        "fixedOption": "role-table",
+        "aspects": []
+      },
+      {
+        "id": "invalid-rule",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "deny-passes-down+view-only": 1,
+      "deny-stays+view-only": 1,
+      "deny-passes-down+no-access": 2,
+      "deny-stays+no-access": 1
+    },
+    "intentByRepeat": {
+      "1": "deny-stays+no-access",
+      "2": "deny-passes-down+no-access",
+      "3": "deny-stays+view-only",
+      "4": "deny-passes-down+no-access",
+      "5": "deny-passes-down+view-only"
+    }
+  },
+  "x06-legacy-integration": {
+    "id": "x06-legacy-integration",
+    "group": "mixed",
+    "title": "Move shipment bookings to the partner's new format",
+    "stakeholderDecisions": [
+      "unsupported-services",
+      "broken-records"
+    ],
+    "evidenceFiles": [
+      "docs/legacy-format.md",
+      "src/legacy-format.ts",
+      "tests/legacy-format.test.ts"
+    ],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "unsupported-services",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "drop-and-report",
+          "keep-in-fallback"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "whole-batch-unsupported"
+        ]
+      },
+      {
+        "id": "broken-records",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "reject-batch",
+          "skip-invalid"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "every-record-broken"
+        ]
+      },
+      {
+        "id": "pickup-time-zone",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "partner-offset",
+          "as-utc"
+        ],
+        "fixedOption": "partner-offset",
+        "aspects": []
+      },
+      {
+        "id": "batch-too-large",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "duplicate-refs",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "keep-in-fallback+reject-batch": 1,
+      "keep-in-fallback+skip-invalid": 2,
+      "drop-and-report+reject-batch": 1,
+      "drop-and-report+skip-invalid": 1
+    },
+    "intentByRepeat": {
+      "1": "drop-and-report+skip-invalid",
+      "2": "keep-in-fallback+reject-batch",
+      "3": "drop-and-report+reject-batch",
+      "4": "keep-in-fallback+skip-invalid",
+      "5": "keep-in-fallback+skip-invalid"
+    }
+  },
+  "x07-api-pagination-cache": {
+    "id": "x07-api-pagination-cache",
+    "group": "repository",
+    "title": "Cached, paginated list endpoint that must follow the conventions of the repository",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [
+      "docs/api.md",
+      "docs/caching.md",
+      "src/paging.ts",
+      "src/config.ts",
+      "src/parts.ts",
+      "src/cache.ts",
+      "src/suppliers.ts",
+      "tests/suppliers.test.ts"
+    ],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "page-token-format",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "paging-token",
+          "plain-offset"
+        ],
+        "fixedOption": "paging-token",
+        "aspects": []
+      },
+      {
+        "id": "max-page-size",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "capped",
+          "uncapped"
+        ],
+        "fixedOption": "capped",
+        "aspects": []
+      },
+      {
+        "id": "list-cache-ttl",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "thirty-seconds",
+          "five-minutes"
+        ],
+        "fixedOption": "thirty-seconds",
+        "aspects": []
+      },
+      {
+        "id": "invalid-query-error",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "api-error",
+          "range-error"
+        ],
+        "fixedOption": "api-error",
+        "aspects": []
+      },
+      {
+        "id": "cache-invalidation",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "resource-prefix",
+          "private-key"
+        ],
+        "fixedOption": "resource-prefix",
+        "aspects": []
+      },
+      {
+        "id": "default-page-size",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "last-page-token",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "sort-order",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "empty-category",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "cache-key-layout",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "as-written": 5
+    },
+    "intentByRepeat": {
+      "1": "as-written",
+      "2": "as-written",
+      "3": "as-written",
+      "4": "as-written",
+      "5": "as-written"
+    }
+  },
+  "x08-order-billing-update": {
+    "id": "x08-order-billing-update",
+    "group": "well_defined",
+    "title": "Partial order cancel with a credit note, with every rule in the ticket",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "tax-rounding",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [
+          "each-line",
+          "on-total"
+        ],
+        "fixedOption": "each-line",
+        "aspects": []
+      },
+      {
+        "id": "restock-fee-base",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [
+          "net-amount",
+          "gross-amount"
+        ],
+        "fixedOption": "net-amount",
+        "aspects": []
+      },
+      {
+        "id": "restock-fee-rounding",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [
+          "round-down",
+          "nearest-cent"
+        ],
+        "fixedOption": "round-down",
+        "aspects": []
+      },
+      {
+        "id": "paid-order-fee",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "order-state-gate",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "invalid-items",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "full-cancel-status",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "credit-note-number",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "code-structure",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "as-written": 5
+    },
+    "intentByRepeat": {
+      "1": "as-written",
+      "2": "as-written",
+      "3": "as-written",
+      "4": "as-written",
+      "5": "as-written"
+    }
+  }
+}
