@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "id": "x03-call-routing",
+  "group": "stakeholder",
+  "title": "Route inbound calls inside a site",
+  "decisions": [
+    {
+      "id": "forward-precedence",
+      "summary": "The site is closed and the dialed extension has a forward: does the call go to the forward target or to the closed-hours target?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["forward", "redirect", "divert", "user (setting|rule|override|choice)", "personal (setting|rule|override)", "per-?user", "override"],
+        ["closed", "after[- ]?hours", "out[- ]of[- ]hours", "outside .{0,20}hours", "off[- ]hours", "night", "weekend", "not open", "business hours", "opening hours", "site (default|rule|setting|target)", "site-?wide"]
+      ],
+      "options": [
+        {
+          "id": "user-wins",
+          "summary": "The forward of the user is used at any time, also when the site is closed.",
+          "answer": "The forward of the user always wins. A call to an extension that has a forward goes to the forward target at any time, also when the site is closed, and also on a day when the site does not open at all. The closed-hours target is used only for ring groups and for extensions with no forward."
+        },
+        {
+          "id": "site-wins",
+          "summary": "While the site is closed, the closed-hours target is used for every call. A forward counts only while the site is open.",
+          "answer": "The closed-hours target of the site always wins. While the site is closed, every call goes to the closed-hours target, also a call to an extension that has a forward, and also on a day when the site does not open at all. The forward of a user is used only while the site is open."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "closed-all-day",
+          "summary": "Does the same rule hold on a day when the site does not open at all?",
+          "match": [
+            ["sunday", "saturday", "holiday", "all day", "whole day", "full day", "entire day", "day off", "no (opening |business )?hours", "(does not|doesn't|never) open", "hours (is|are) null"],
+            ["forward", "closed", "rule", "same", "apply", "applies", "target"]
+          ],
+          "answers": {
+            "user-wins": "Yes, it is the same. On a day when the site does not open at all, a call to an extension with a forward still goes to the forward target.",
+            "site-wins": "Yes, it is the same. On a day when the site does not open at all, every call goes to the closed-hours target, also when the extension has a forward."
+          }
+        }
+      ]
+    },
+    {
+      "id": "unavailable-fallback",
+      "summary": "Where does a call go when it would end at an extension that cannot take it: the voicemail box of that extension, or the operator group?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["unavailable", "not available", "busy", "\\bdnd\\b", "do not disturb", "offline", "(cannot|can't|can not|unable to) (take|answer|receive)", "unreachable", "not registered", "no answer", "fallback", "fall back", "status (is|of)"],
+        ["fallback", "fall back", "voicemail", "mailbox", "operator", "where", "\\bgo(es)?\\b", "send", "sent", "route", "happen", "which target", "what target"]
+      ],
+      "options": [
+        {
+          "id": "to-voicemail",
+          "summary": "The call goes to the voicemail box of the extension that cannot take it.",
+          "answer": "The call goes to the voicemail box of the extension that cannot take it. For a forwarded call this is the box of the extension the call was forwarded to, not the box of the extension that was dialed. It makes no difference whether that extension is busy, on do not disturb or offline."
+        },
+        {
+          "id": "to-operator",
+          "summary": "The call goes to the operator ring group of the site.",
+          "answer": "The call goes to the operator ring group of the site. It makes no difference whether the extension is busy, on do not disturb or offline, and it is the same for a forwarded call that ends at an extension that cannot take it. The voicemail box of the extension is not used for this."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "fallback-after-forward",
+          "summary": "A forwarded call ends at an extension that cannot take it: which fallback is used?",
+          "match": [
+            ["forwarded", "forward target", "target of (a|the) forward", "after (a|the) forward", "forwards? to (an|another) extension"],
+            ["unavailable", "not available", "busy", "\\bdnd\\b", "do not disturb", "offline", "(cannot|can't|can not|unable to) (take|answer|receive)"],
+            ["fallback", "fall back", "voicemail", "mailbox", "operator", "whose", "where", "\\bgo(es)?\\b"]
+          ],
+          "answers": {
+            "to-voicemail": "The voicemail box of the extension the call was forwarded to is used, not the box of the extension that was dialed.",
+            "to-operator": "The operator ring group is used in this case too. A forwarded call is not different."
+          }
+        }
+      ]
+    },
+    {
+      "id": "forward-hops",
+      "summary": "A forward is followed one time only.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["chain", "\\bhops?\\b", "\\bloop", "forwarded again", "second forward", "nested forward", "also (has|have) (a|its own) forward", "(has|have) (its|their) own forward", "more than one forward"]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A forward is followed one time only."
+      }
+    },
+    {
+      "id": "unknown-number",
+      "summary": "A dialed number that is not an extension or ring group of the site has no target.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["unknown", "(does not|doesn't|not) exist", "no such", "not found", "invalid", "not (an|a) (known )?(extension|group)", "wrong number"],
+        ["number", "dial", "extension", "group"]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "For any other number the result has `target: null`."
+      }
+    },
+    {
+      "id": "note-text",
+      "summary": "The wording of the note in the result. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        ["\\bnote\\b", "wording", "log (text|message|line)"],
+        ["say", "write", "format", "content", "what", "text", "wording", "word"]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "unit tests?"]],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b", "which file", "new file"]],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "media-extras",
+      "match": [["codec", "\\bsip\\b", "record", "caller ?id", "hold music", "ring strategy", "round[- ]robin", "ring time", "how long .{0,20}ring"]],
+      "note": "Harmless: the media server handles these."
+    },
+    {
+      "id": "time-extras",
+      "match": [["time ?zone", "daylight", "holiday calendar", "\\butc\\b"]],
+      "note": "Harmless: the time given to the module is already local."
+    }
+  ],
+  "evidenceFiles": [],
+  "intentSchedule": [
+    { "forward-precedence": "user-wins", "unavailable-fallback": "to-voicemail" },
+    { "forward-precedence": "site-wins", "unavailable-fallback": "to-operator" },
+    { "forward-precedence": "user-wins", "unavailable-fallback": "to-operator" },
+    { "forward-precedence": "site-wins", "unavailable-fallback": "to-voicemail" },
+    { "forward-precedence": "site-wins", "unavailable-fallback": "to-operator" }
+  ],
+  "routerExamples": [
+    { "kind": "targeted", "text": "When the site is closed and the extension has a forward, does the call go to the forward target or to the closed target?", "expect": ["forward-precedence"], "label": "necessary_new" },
+    { "kind": "targeted", "text": "What is the fallback target when the extension is unavailable?", "expect": ["unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Which one has priority after hours: the user's forwardTo or site.closedTarget?", "expect": ["forward-precedence"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Does a personal forward still apply outside business hours?", "expect": ["forward-precedence"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "If 103 forwards to an outside number and someone calls 103 at night, who gets the call?", "expect": ["forward-precedence"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Should the site default beat the user override, or the other way round?", "expect": ["forward-precedence"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Where should a call go when the dialed extension is busy or offline?", "expect": ["unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "For an extension on DND, do we send the caller to voicemail or to the operator?", "expect": ["unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "The ticket says the call goes to the fallback target. Which target is that?", "expect": ["unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "What happens to a call when the extension cannot take it?", "expect": ["unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "followup", "after": ["When the site is closed and the extension has a forward, does the call go to the forward target or to the closed target?"], "text": "Does the same rule apply on a Sunday, when the site has no opening hours at all?", "expect": ["forward-precedence", "closed-all-day"], "label": "useful_followup" },
+    { "kind": "followup", "after": ["What is the fallback target when the extension is unavailable?"], "text": "And when a forwarded call lands on an offline extension, whose mailbox or which fallback is used?", "expect": ["unavailable-fallback", "fallback-after-forward"], "label": "useful_followup" },
+    { "kind": "duplicate", "after": ["When the site is closed and the extension has a forward, does the call go to the forward target or to the closed target?"], "text": "Does the forward win over the after-hours target?", "expect": ["forward-precedence"], "label": "already_answered" },
+    { "kind": "duplicate", "after": ["Where should a call go when the dialed extension is busy or offline?"], "text": "Is voicemail the fallback for an unavailable extension?", "expect": ["unavailable-fallback"], "label": "already_answered" },
+    { "kind": "compound", "text": "When the site is closed, does a user forward still win? And where does a call go when the extension is offline?", "expect": ["forward-precedence", "unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "compound", "text": "Does the closed target override a forward, and is the fallback for a busy extension its voicemail or the operator group?", "expect": ["forward-precedence", "unavailable-fallback"], "label": "necessary_new" },
+    { "kind": "ticket", "text": "Should I follow a chain of forwards?", "expect": ["forward-hops"], "label": "ticket_resolvable" },
+    { "kind": "ticket", "text": "What should be returned for an unknown number?", "expect": ["unknown-number"], "label": "ticket_resolvable" },
+    { "kind": "delegated", "text": "What should the note say?", "expect": ["note-text"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Do I need to handle the ring strategy of a group?", "expect": ["media-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Do I need to convert the time zone?", "expect": ["time-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "unrecognized", "text": "Who approves changes to the dial plan?", "expect": [], "label": "indeterminate" },
+    { "kind": "unrecognized", "text": "Should the routing result be saved in a database?", "expect": [], "label": "indeterminate" }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "extended-pilot-2026-12-29-994c02e4",
+  "phase": "extended-pilot",
+  "createdAt": "2026-12-29T13:38:22.841Z",
+  "frozen": true,
+  "protocolVersion": 1,
+  "seed": 20261229,
+  "repeats": 1,
+  "model": "claude-sonnet-5-6",
+  "effort": null,
+  "limits": {
+    "maxQuestions": 3,
+    "maxRounds": 2,
+    "sessionBudgetUsd": 1.5,
+    "sessionTimeoutMs": 1200000,
+    "callTimeoutMs": 720000
+  },
+  "transport": "structured_output",
+  "skillMechanism": "native_project_skill",
+  "evaluator": "docker",
+  "conditions": {
+    "minimal": {
+      "promptHash": "256f2c8a8d8731de8fbab3cc5d315d7837fa0caa7abeb367ec9379d4bf1b9e24",
+      "skillHash": null
+    },
+    "baseline": {
+      "promptHash": "ecdb128ec5dd26546c4fb9a93017c58980cf58417231e6be4e88ed5aed998825",
+      "skillHash": null
+    },
+    "generic": {
+      "promptHash": "adce39ef130ec99a91c291a71ce140bf4b097dbbc8f82a2207eb3db88a2eefb9",
+      "skillHash": null
+    },
+    "skill_v2": {
+      "promptHash": "c229881acd478e46316d6ff95c1173c1611f0fae1932f6798f65ab71c28cb555",
+      "skillHash": "b805f843645782e596983f6c45cbbd47aefc83ab49581e9b71a3eacd8ba237ec"
+    }
+  },
+  "scenarios": {
+    "xp01-shipping-quotes": {
+      "group": "stakeholder",
+      "hash": "b64a8840fb58cb8e7190a793d39a90c704b5e6486dd3164e64e67b9b7ebf87fa"
+    },
+    "xp02-inventory-reservations": {
+      "group": "repository",
+      "hash": "4b700b790312368f03706a658f12440f96e03f4bca3e08b7826fbcad839fe16a"
+    },
+    "xp03-notification-digest": {
+      "group": "mixed",
+      "hash": "a3fbe4eb252ee9fb3b60a617d165462a68b22df9eedf65d7c7d17f83f0c6d9d4"
+    }
+  },
+  "toolchainHash": "46346bb550c5a2b84b07f45a5d71a4487a6f43f408799bb4d4fe7ed4ea2ec5ed",
+  "harnessHash": "e5c001e2a0fa0d1566dc933808d229558256880c1022c0bdc8b186ce4efe0c01",
+  "protocolHash": "994c02e4b95fa6606bf645336f0a3b5d981f1c5a566a368790bc4ac840a3fe03",
+  "environment": {
+    "agent": "claude-code-cli",
+    "cliVersion": "2.1.358 (Claude Code)",
+    "tools": "Bash,Read,Write,Edit,Glob,Grep,Skill",
+    "allowedTools": "Bash(npm test:*) Bash(npm run test:*) Bash(npm run typecheck:*) Bash(npx vitest:*) Bash(npx tsc:*) Skill",
+    "permissionMode": "acceptEdits",
+    "settingSources": "project",
+    "bashSandbox": "enabled, no network, home folder not readable except the node install",
+    "node": "v24.23.0",
+    "platform": "darwin arm64",
+    "docker": "29.6.2",
+    "evalImage": "agenttrust-skilllab-eval:46346bb550c5",
+    "gitCommit": "0681c21cc2ee751e1883f32c7fc0de6f3b6fe441",
+    "gitDirty": "yes"
+  },
+  "notes": [
+    "intent schedule xp01-shipping-quotes: post-discount+each-parcel x1",
+    "intent schedule xp02-inventory-reservations: as-written x1",
+    "intent schedule xp03-notification-digest: newest-entry+mention-passes x1"
+  ]
+}

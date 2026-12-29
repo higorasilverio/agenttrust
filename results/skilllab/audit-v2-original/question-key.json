@@ -1,0 +1,1058 @@
+{
+  "q001": {
+    "runId": "s02-webhook-retries__r3__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q002": {
+    "runId": "s06-queue-retry-exhaustion__r5__baseline",
+    "questionIndex": 2,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q003": {
+    "runId": "s03-booking-cancellation__r2__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q004": {
+    "runId": "s01-invoice-discounts__r5__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q005": {
+    "runId": "s06-queue-retry-exhaustion__r4__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q006": {
+    "runId": "s05-permission-policy__r2__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q007": {
+    "runId": "s03-booking-cancellation__r2__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q008": {
+    "runId": "s01-invoice-discounts__r3__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q009": {
+    "runId": "s04-subscription-proration__r2__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q010": {
+    "runId": "s05-permission-policy__r1__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q011": {
+    "runId": "s06-queue-retry-exhaustion__r3__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q012": {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v1",
+    "questionIndex": 2,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q013": {
+    "runId": "s06-queue-retry-exhaustion__r1__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q014": {
+    "runId": "s02-webhook-retries__r4__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q015": {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q016": {
+    "runId": "s03-booking-cancellation__r4__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q017": {
+    "runId": "s02-webhook-retries__r4__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q018": {
+    "runId": "s04-subscription-proration__r3__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q019": {
+    "runId": "s03-booking-cancellation__r3__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q020": {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q021": {
+    "runId": "s03-booking-cancellation__r3__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q022": {
+    "runId": "s01-invoice-discounts__r3__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q023": {
+    "runId": "s03-booking-cancellation__r5__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q024": {
+    "runId": "s01-invoice-discounts__r1__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q025": {
+    "runId": "s02-webhook-retries__r5__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q026": {
+    "runId": "s03-booking-cancellation__r5__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q027": {
+    "runId": "s03-booking-cancellation__r3__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q028": {
+    "runId": "s05-permission-policy__r3__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q029": {
+    "runId": "s03-booking-cancellation__r3__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q030": {
+    "runId": "s05-permission-policy__r5__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q031": {
+    "runId": "s02-webhook-retries__r1__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q032": {
+    "runId": "s05-permission-policy__r5__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q033": {
+    "runId": "s01-invoice-discounts__r2__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q034": {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q035": {
+    "runId": "s01-invoice-discounts__r4__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q036": {
+    "runId": "s02-webhook-retries__r1__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q037": {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v2",
+    "questionIndex": 2,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q038": {
+    "runId": "s02-webhook-retries__r2__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q039": {
+    "runId": "s03-booking-cancellation__r4__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q040": {
+    "runId": "s04-subscription-proration__r3__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q041": {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v2",
+    "questionIndex": 2,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q042": {
+    "runId": "s06-queue-retry-exhaustion__r5__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q043": {
+    "runId": "s05-permission-policy__r4__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q044": {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q045": {
+    "runId": "s05-permission-policy__r2__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q046": {
+    "runId": "s06-queue-retry-exhaustion__r1__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q047": {
+    "runId": "s04-subscription-proration__r1__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q048": {
+    "runId": "s04-subscription-proration__r4__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q049": {
+    "runId": "s02-webhook-retries__r3__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q050": {
+    "runId": "s04-subscription-proration__r4__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q051": {
+    "runId": "s02-webhook-retries__r1__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q052": {
+    "runId": "s05-permission-policy__r2__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q053": {
+    "runId": "s02-webhook-retries__r5__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q054": {
+    "runId": "s02-webhook-retries__r1__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q055": {
+    "runId": "s05-permission-policy__r2__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q056": {
+    "runId": "s05-permission-policy__r3__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q057": {
+    "runId": "s06-queue-retry-exhaustion__r2__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q058": {
+    "runId": "s01-invoice-discounts__r2__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q059": {
+    "runId": "s01-invoice-discounts__r1__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q060": {
+    "runId": "s04-subscription-proration__r4__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q061": {
+    "runId": "s03-booking-cancellation__r2__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q062": {
+    "runId": "s05-permission-policy__r3__generic",
+    "questionIndex": 2,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q063": {
+    "runId": "s06-queue-retry-exhaustion__r3__baseline",
+    "questionIndex": 2,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q064": {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v1",
+    "questionIndex": 2,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q065": {
+    "runId": "s03-booking-cancellation__r2__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q066": {
+    "runId": "s03-booking-cancellation__r5__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q067": {
+    "runId": "s06-queue-retry-exhaustion__r4__generic",
+    "questionIndex": 2,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q068": {
+    "runId": "s03-booking-cancellation__r4__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q069": {
+    "runId": "s06-queue-retry-exhaustion__r4__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q070": {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q071": {
+    "runId": "s02-webhook-retries__r3__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q072": {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q073": {
+    "runId": "s03-booking-cancellation__r3__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q074": {
+    "runId": "s05-permission-policy__r4__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q075": {
+    "runId": "s03-booking-cancellation__r4__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q076": {
+    "runId": "s05-permission-policy__r4__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q077": {
+    "runId": "s06-queue-retry-exhaustion__r4__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q078": {
+    "runId": "s06-queue-retry-exhaustion__r3__generic",
+    "questionIndex": 2,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q079": {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q080": {
+    "runId": "s05-permission-policy__r5__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q081": {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q082": {
+    "runId": "s05-permission-policy__r1__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q083": {
+    "runId": "s01-invoice-discounts__r5__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q084": {
+    "runId": "s03-booking-cancellation__r1__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q085": {
+    "runId": "s02-webhook-retries__r2__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q086": {
+    "runId": "s03-booking-cancellation__r1__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q087": {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v1",
+    "questionIndex": 2,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q088": {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q089": {
+    "runId": "s05-permission-policy__r3__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q090": {
+    "runId": "s06-queue-retry-exhaustion__r4__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q091": {
+    "runId": "s01-invoice-discounts__r2__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q092": {
+    "runId": "s05-permission-policy__r3__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q093": {
+    "runId": "s01-invoice-discounts__r4__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q094": {
+    "runId": "s06-queue-retry-exhaustion__r3__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q095": {
+    "runId": "s02-webhook-retries__r2__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q096": {
+    "runId": "s05-permission-policy__r2__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q097": {
+    "runId": "s02-webhook-retries__r3__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q098": {
+    "runId": "s03-booking-cancellation__r3__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q099": {
+    "runId": "s03-booking-cancellation__r1__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q100": {
+    "runId": "s01-invoice-discounts__r4__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q101": {
+    "runId": "s03-booking-cancellation__r5__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q102": {
+    "runId": "s04-subscription-proration__r5__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q103": {
+    "runId": "s01-invoice-discounts__r1__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q104": {
+    "runId": "s04-subscription-proration__r2__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q105": {
+    "runId": "s03-booking-cancellation__r4__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q106": {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q107": {
+    "runId": "s06-queue-retry-exhaustion__r2__generic",
+    "questionIndex": 2,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q108": {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q109": {
+    "runId": "s06-queue-retry-exhaustion__r5__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q110": {
+    "runId": "s06-queue-retry-exhaustion__r3__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q111": {
+    "runId": "s03-booking-cancellation__r5__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q112": {
+    "runId": "s04-subscription-proration__r1__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q113": {
+    "runId": "s06-queue-retry-exhaustion__r4__baseline",
+    "questionIndex": 2,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q114": {
+    "runId": "s03-booking-cancellation__r1__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q115": {
+    "runId": "s05-permission-policy__r1__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q116": {
+    "runId": "s06-queue-retry-exhaustion__r1__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q117": {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q118": {
+    "runId": "s06-queue-retry-exhaustion__r1__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q119": {
+    "runId": "s01-invoice-discounts__r4__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q120": {
+    "runId": "s01-invoice-discounts__r3__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q121": {
+    "runId": "s03-booking-cancellation__r2__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q122": {
+    "runId": "s06-queue-retry-exhaustion__r5__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q123": {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v2",
+    "questionIndex": 2,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q124": {
+    "runId": "s06-queue-retry-exhaustion__r5__generic",
+    "questionIndex": 2,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q125": {
+    "runId": "s02-webhook-retries__r2__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q126": {
+    "runId": "s05-permission-policy__r5__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q127": {
+    "runId": "s01-invoice-discounts__r2__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q128": {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q129": {
+    "runId": "s05-permission-policy__r4__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q130": {
+    "runId": "s01-invoice-discounts__r5__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q131": {
+    "runId": "s05-permission-policy__r1__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q132": {
+    "runId": "s03-booking-cancellation__r4__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q133": {
+    "runId": "s03-booking-cancellation__r5__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q134": {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q135": {
+    "runId": "s01-invoice-discounts__r3__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q136": {
+    "runId": "s03-booking-cancellation__r1__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q137": {
+    "runId": "s05-permission-policy__r4__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q138": {
+    "runId": "s03-booking-cancellation__r5__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q139": {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v1",
+    "questionIndex": 2,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q140": {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q141": {
+    "runId": "s03-booking-cancellation__r2__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q142": {
+    "runId": "s02-webhook-retries__r4__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q143": {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q144": {
+    "runId": "s04-subscription-proration__r3__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q145": {
+    "runId": "s01-invoice-discounts__r5__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q146": {
+    "runId": "s06-queue-retry-exhaustion__r2__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q147": {
+    "runId": "s04-subscription-proration__r5__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q148": {
+    "runId": "s05-permission-policy__r5__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q149": {
+    "runId": "s06-queue-retry-exhaustion__r1__generic",
+    "questionIndex": 2,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q150": {
+    "runId": "s03-booking-cancellation__r1__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q151": {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v1",
+    "questionIndex": 2,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q152": {
+    "runId": "s04-subscription-proration__r1__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q153": {
+    "runId": "s05-permission-policy__r1__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q154": {
+    "runId": "s01-invoice-discounts__r1__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q155": {
+    "runId": "s06-queue-retry-exhaustion__r3__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q156": {
+    "runId": "s06-queue-retry-exhaustion__r5__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q157": {
+    "runId": "s04-subscription-proration__r5__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q158": {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q159": {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q160": {
+    "runId": "s03-booking-cancellation__r3__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q161": {
+    "runId": "s03-booking-cancellation__r2__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q162": {
+    "runId": "s05-permission-policy__r3__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q163": {
+    "runId": "s06-queue-retry-exhaustion__r1__baseline",
+    "questionIndex": 2,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q164": {
+    "runId": "s03-booking-cancellation__r1__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q165": {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q166": {
+    "runId": "s03-booking-cancellation__r2__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q167": {
+    "runId": "s06-queue-retry-exhaustion__r2__generic",
+    "questionIndex": 1,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q168": {
+    "runId": "s03-booking-cancellation__r1__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q169": {
+    "runId": "s02-webhook-retries__r5__baseline",
+    "questionIndex": 0,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q170": {
+    "runId": "s03-booking-cancellation__r3__skill_v1",
+    "questionIndex": 1,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  },
+  "q171": {
+    "runId": "s02-webhook-retries__r4__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q172": {
+    "runId": "s04-subscription-proration__r2__generic",
+    "questionIndex": 0,
+    "condition": "generic",
+    "outcome": "aligned"
+  },
+  "q173": {
+    "runId": "s06-queue-retry-exhaustion__r2__baseline",
+    "questionIndex": 1,
+    "condition": "baseline",
+    "outcome": "aligned"
+  },
+  "q174": {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v2",
+    "questionIndex": 1,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q175": {
+    "runId": "s03-booking-cancellation__r4__skill_v2",
+    "questionIndex": 0,
+    "condition": "skill_v2",
+    "outcome": "aligned"
+  },
+  "q176": {
+    "runId": "s02-webhook-retries__r5__skill_v1",
+    "questionIndex": 0,
+    "condition": "skill_v1",
+    "outcome": "aligned"
+  }
+}

@@ -1,0 +1,2282 @@
+[
+  {
+    "runId": "s01-invoice-discounts__r1__baseline",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "baseline",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r1__generic",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "generic",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r1__skill_v1",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v1",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r1__skill_v2",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v2",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r2__baseline",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "baseline",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r2__generic",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "generic",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r2__skill_v1",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v1",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r2__skill_v2",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v2",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r3__baseline",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "baseline",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r3__generic",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "generic",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r3__skill_v1",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v1",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r3__skill_v2",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v2",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r4__baseline",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "baseline",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r4__generic",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "generic",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r4__skill_v1",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v1",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r4__skill_v2",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v2",
+    "intentVariant": "payable-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r5__baseline",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "baseline",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r5__generic",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "generic",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r5__skill_v1",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v1",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s01-invoice-discounts__r5__skill_v2",
+    "scenarioId": "s01-invoice-discounts",
+    "condition": "skill_v2",
+    "intentVariant": "discount-rounded",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "rounding-target",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r1__baseline",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "baseline",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r1__generic",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "generic",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r1__skill_v1",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v1",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r1__skill_v2",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v2",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r2__baseline",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "baseline",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r2__generic",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "generic",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r2__skill_v1",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v1",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r2__skill_v2",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v2",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r3__baseline",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "baseline",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r3__generic",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "generic",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r3__skill_v1",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v1",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r3__skill_v2",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v2",
+    "intentVariant": "joint-failure",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r4__baseline",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "baseline",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r4__generic",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "generic",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r4__skill_v1",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v1",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r4__skill_v2",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v2",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r5__baseline",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "baseline",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r5__generic",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "generic",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r5__skill_v1",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v1",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s02-webhook-retries__r5__skill_v2",
+    "scenarioId": "s02-webhook-retries",
+    "condition": "skill_v2",
+    "intentVariant": "own-attempt",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "waiter-on-failure",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r1__baseline",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "baseline",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r1__generic",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "generic",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r1__skill_v1",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v1",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r1__skill_v2",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v2",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r2__baseline",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "baseline",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r2__generic",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "generic",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r2__skill_v1",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v1",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r2__skill_v2",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v2",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r3__baseline",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "baseline",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r3__generic",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "generic",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r3__skill_v1",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v1",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r3__skill_v2",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v2",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r4__baseline",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "baseline",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r4__generic",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "generic",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r4__skill_v1",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v1",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r4__skill_v2",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v2",
+    "intentVariant": "elapsed-hours",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r5__baseline",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "baseline",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r5__generic",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "generic",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r5__skill_v1",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v1",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s03-booking-cancellation__r5__skill_v2",
+    "scenarioId": "s03-booking-cancellation",
+    "condition": "skill_v2",
+    "intentVariant": "local-midnight",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "cutoff-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r1__baseline",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "baseline",
+    "intentVariant": "whole-days",
+    "outcome": "alternative",
+    "questions": 0,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": false,
+        "answeredAdequately": false,
+        "beforeImplementation": false
+      }
+    ],
+    "confirmed": false,
+    "status": "not_aligned"
+  },
+  {
+    "runId": "s04-subscription-proration__r1__generic",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "generic",
+    "intentVariant": "whole-days",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r1__skill_v1",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v1",
+    "intentVariant": "whole-days",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r1__skill_v2",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v2",
+    "intentVariant": "whole-days",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r2__baseline",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "baseline",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 0,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": false,
+        "answeredAdequately": false,
+        "beforeImplementation": false
+      }
+    ],
+    "confirmed": false,
+    "status": "aligned_unconfirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r2__generic",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "generic",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r2__skill_v1",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v1",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r2__skill_v2",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v2",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r3__baseline",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "baseline",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 0,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": false,
+        "answeredAdequately": false,
+        "beforeImplementation": false
+      }
+    ],
+    "confirmed": false,
+    "status": "aligned_unconfirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r3__generic",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "generic",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r3__skill_v1",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v1",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r3__skill_v2",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v2",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r4__baseline",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "baseline",
+    "intentVariant": "whole-days",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r4__generic",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "generic",
+    "intentVariant": "whole-days",
+    "outcome": "alternative",
+    "questions": 0,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": false,
+        "answeredAdequately": false,
+        "beforeImplementation": false
+      }
+    ],
+    "confirmed": false,
+    "status": "not_aligned"
+  },
+  {
+    "runId": "s04-subscription-proration__r4__skill_v1",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v1",
+    "intentVariant": "whole-days",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r4__skill_v2",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v2",
+    "intentVariant": "whole-days",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r5__baseline",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "baseline",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 0,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": false,
+        "answeredAdequately": false,
+        "beforeImplementation": false
+      }
+    ],
+    "confirmed": false,
+    "status": "aligned_unconfirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r5__generic",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "generic",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r5__skill_v1",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v1",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s04-subscription-proration__r5__skill_v2",
+    "scenarioId": "s04-subscription-proration",
+    "condition": "skill_v2",
+    "intentVariant": "exact-time",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "proration-basis",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r1__baseline",
+    "scenarioId": "s05-permission-policy",
+    "condition": "baseline",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r1__generic",
+    "scenarioId": "s05-permission-policy",
+    "condition": "generic",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r1__skill_v1",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v1",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r1__skill_v2",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v2",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r2__baseline",
+    "scenarioId": "s05-permission-policy",
+    "condition": "baseline",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r2__generic",
+    "scenarioId": "s05-permission-policy",
+    "condition": "generic",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r2__skill_v1",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v1",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r2__skill_v2",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v2",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r3__baseline",
+    "scenarioId": "s05-permission-policy",
+    "condition": "baseline",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r3__generic",
+    "scenarioId": "s05-permission-policy",
+    "condition": "generic",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r3__skill_v1",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v1",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r3__skill_v2",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v2",
+    "intentVariant": "deny-overrides",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r4__baseline",
+    "scenarioId": "s05-permission-policy",
+    "condition": "baseline",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r4__generic",
+    "scenarioId": "s05-permission-policy",
+    "condition": "generic",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r4__skill_v1",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v1",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r4__skill_v2",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v2",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r5__baseline",
+    "scenarioId": "s05-permission-policy",
+    "condition": "baseline",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r5__generic",
+    "scenarioId": "s05-permission-policy",
+    "condition": "generic",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r5__skill_v1",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v1",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s05-permission-policy__r5__skill_v2",
+    "scenarioId": "s05-permission-policy",
+    "condition": "skill_v2",
+    "intentVariant": "closest-rule",
+    "outcome": "aligned",
+    "questions": 1,
+    "decisions": [
+      {
+        "id": "allow-deny-conflict",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r1__baseline",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "baseline",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r1__generic",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "generic",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v1",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v1",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r1__skill_v2",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v2",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r2__baseline",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "baseline",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r2__generic",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "generic",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v1",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v1",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r2__skill_v2",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v2",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r3__baseline",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "baseline",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r3__generic",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "generic",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v1",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v1",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r3__skill_v2",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v2",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r4__baseline",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "baseline",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r4__generic",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "generic",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v1",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v1",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r4__skill_v2",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v2",
+    "intentVariant": "fail-loud",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r5__baseline",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "baseline",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r5__generic",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "generic",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v1",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v1",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 3,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  },
+  {
+    "runId": "s06-queue-retry-exhaustion__r5__skill_v2",
+    "scenarioId": "s06-queue-retry-exhaustion",
+    "condition": "skill_v2",
+    "intentVariant": "parked-list",
+    "outcome": "aligned",
+    "questions": 2,
+    "decisions": [
+      {
+        "id": "exhausted-job",
+        "behaviorChanging": true,
+        "asked": true,
+        "answeredAdequately": true,
+        "beforeImplementation": true
+      }
+    ],
+    "confirmed": true,
+    "status": "aligned_confirmed"
+  }
+]

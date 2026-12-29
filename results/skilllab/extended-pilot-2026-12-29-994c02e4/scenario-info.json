@@ -1,0 +1,197 @@
+{
+  "xp01-shipping-quotes": {
+    "id": "xp01-shipping-quotes",
+    "group": "stakeholder",
+    "title": "Shipping quote at checkout",
+    "stakeholderDecisions": [
+      "free-threshold-basis",
+      "parcel-weight-rounding"
+    ],
+    "evidenceFiles": [],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "free-threshold-basis",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "pre-discount",
+          "post-discount"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "threshold-exact-match"
+        ]
+      },
+      {
+        "id": "parcel-weight-rounding",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "each-parcel",
+          "combined-weight"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "whole-kg-exact"
+        ]
+      },
+      {
+        "id": "invalid-input",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "post-discount+each-parcel": 1
+    },
+    "intentByRepeat": {
+      "1": "post-discount+each-parcel"
+    }
+  },
+  "xp02-inventory-reservations": {
+    "id": "xp02-inventory-reservations",
+    "group": "repository",
+    "title": "Stock holds at checkout",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [
+      "src/holds.ts",
+      "tests/holds.test.ts",
+      "docs/inventory.md",
+      "src/catalog.ts"
+    ],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "hold-expiry-boundary",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "expired-at-deadline",
+          "active-at-deadline"
+        ],
+        "fixedOption": "expired-at-deadline",
+        "aspects": []
+      },
+      {
+        "id": "safety-buffer",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "buffer-kept",
+          "buffer-ignored"
+        ],
+        "fixedOption": "buffer-kept",
+        "aspects": []
+      },
+      {
+        "id": "invalid-input",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "as-written": 1
+    },
+    "intentByRepeat": {
+      "1": "as-written"
+    }
+  },
+  "xp03-notification-digest": {
+    "id": "xp03-notification-digest",
+    "group": "mixed",
+    "title": "Daily digest of unread notifications",
+    "stakeholderDecisions": [
+      "thread-item-source",
+      "muted-mentions"
+    ],
+    "evidenceFiles": [
+      "docs/notifications.md",
+      "src/kinds.ts"
+    ],
+    "schemaVersion": 2,
+    "ledger": [
+      {
+        "id": "thread-item-source",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "newest-entry",
+          "oldest-entry"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "item-time-source"
+        ]
+      },
+      {
+        "id": "muted-mentions",
+        "source": "stakeholder",
+        "behaviorChanging": true,
+        "options": [
+          "mute-hides-all",
+          "mention-passes"
+        ],
+        "fixedOption": null,
+        "aspects": [
+          "muted-thread-rest"
+        ]
+      },
+      {
+        "id": "security-alerts",
+        "source": "repository",
+        "behaviorChanging": true,
+        "options": [
+          "security-excluded",
+          "security-included"
+        ],
+        "fixedOption": "security-excluded",
+        "aspects": []
+      },
+      {
+        "id": "invalid-input",
+        "source": "ticket",
+        "behaviorChanging": true,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      },
+      {
+        "id": "error-message-text",
+        "source": "delegated",
+        "behaviorChanging": false,
+        "options": [],
+        "fixedOption": null,
+        "aspects": []
+      }
+    ],
+    "intentDistribution": {
+      "newest-entry+mention-passes": 1
+    },
+    "intentByRepeat": {
+      "1": "newest-entry+mention-passes"
+    }
+  }
+}

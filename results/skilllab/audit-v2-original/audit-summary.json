@@ -1,0 +1,2318 @@
+{
+  "schemaVersion": 1,
+  "audit": "audit-v2-original",
+  "sourceExperiment": "main-2026-12-29-db65980d",
+  "reviewer": "Single reviewer: an AI model (Claude). No second human reviewer. No agreement statistic exists.",
+  "overlayOnly": true,
+  "questions": {
+    "total": 176,
+    "reviewed": 176,
+    "firstPassDisagreements": 20,
+    "lowConfidence": 0,
+    "mediumConfidence": 30,
+    "unknownLabels": 0,
+    "labels": [
+      "delegated_or_irrelevant:harmless_engineering",
+      "indeterminate",
+      "necessary_new",
+      "useful_followup"
+    ],
+    "oldVsNew": {
+      "necessary": {
+        "necessary_new": 111,
+        "useful_followup": 4
+      },
+      "redundant": {
+        "useful_followup": 44,
+        "necessary_new": 3,
+        "delegated_or_irrelevant:harmless_engineering": 2,
+        "indeterminate": 1
+      },
+      "indeterminate": {
+        "delegated_or_irrelevant:harmless_engineering": 8,
+        "necessary_new": 1
+      },
+      "optional": {
+        "delegated_or_irrelevant:harmless_engineering": 2
+      }
+    },
+    "overall": {
+      "sessions": 240,
+      "stakeholderSessions": 120,
+      "questions": 176,
+      "byLabel": {
+        "necessary_new": 115,
+        "useful_followup": 48,
+        "delegated_or_irrelevant:harmless_engineering": 12,
+        "indeterminate": 1
+      },
+      "byClass": {
+        "useful": 163,
+        "harmless": 12,
+        "open": 1
+      },
+      "byOldVerdict": {
+        "necessary": 115,
+        "redundant": 50,
+        "indeterminate": 9,
+        "optional": 2
+      },
+      "sessionsWithUnnecessaryNew": 0,
+      "sessionsWithUnnecessaryOld": 41,
+      "sessionsWithOpen": 1,
+      "precisionClassified": 1,
+      "precisionLowerBound": 0.994,
+      "precisionUpperBound": 1,
+      "precisionOld": 0.697,
+      "routingStatus": {
+        "partial": 79,
+        "matched": 82,
+        "unmatched": 9,
+        "mismatched": 6
+      },
+      "answerAdequate": {
+        "yes": 152,
+        "no": 16,
+        "partly": 8
+      }
+    },
+    "byCondition": {
+      "baseline": {
+        "sessions": 60,
+        "stakeholderSessions": 30,
+        "questions": 40,
+        "byLabel": {
+          "necessary_new": 26,
+          "useful_followup": 13,
+          "delegated_or_irrelevant:harmless_engineering": 1
+        },
+        "byClass": {
+          "useful": 39,
+          "harmless": 1
+        },
+        "byOldVerdict": {
+          "necessary": 26,
+          "redundant": 13,
+          "optional": 1
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 10,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.667,
+        "routingStatus": {
+          "partial": 20,
+          "matched": 20
+        },
+        "answerAdequate": {
+          "yes": 38,
+          "partly": 2
+        }
+      },
+      "generic": {
+        "sessions": 60,
+        "stakeholderSessions": 30,
+        "questions": 50,
+        "byLabel": {
+          "necessary_new": 29,
+          "useful_followup": 14,
+          "delegated_or_irrelevant:harmless_engineering": 6,
+          "indeterminate": 1
+        },
+        "byClass": {
+          "useful": 43,
+          "harmless": 6,
+          "open": 1
+        },
+        "byOldVerdict": {
+          "necessary": 29,
+          "redundant": 16,
+          "optional": 1,
+          "indeterminate": 4
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 14,
+        "sessionsWithOpen": 1,
+        "precisionClassified": 1,
+        "precisionLowerBound": 0.977,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.644,
+        "routingStatus": {
+          "matched": 24,
+          "partial": 19,
+          "mismatched": 3,
+          "unmatched": 4
+        },
+        "answerAdequate": {
+          "yes": 40,
+          "no": 8,
+          "partly": 2
+        }
+      },
+      "skill_v1": {
+        "sessions": 60,
+        "stakeholderSessions": 30,
+        "questions": 45,
+        "byLabel": {
+          "necessary_new": 30,
+          "useful_followup": 10,
+          "delegated_or_irrelevant:harmless_engineering": 5
+        },
+        "byClass": {
+          "useful": 40,
+          "harmless": 5
+        },
+        "byOldVerdict": {
+          "necessary": 30,
+          "redundant": 10,
+          "indeterminate": 5
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 9,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.75,
+        "routingStatus": {
+          "partial": 17,
+          "matched": 21,
+          "unmatched": 5,
+          "mismatched": 2
+        },
+        "answerAdequate": {
+          "yes": 36,
+          "no": 7,
+          "partly": 2
+        }
+      },
+      "skill_v2": {
+        "sessions": 60,
+        "stakeholderSessions": 30,
+        "questions": 41,
+        "byLabel": {
+          "necessary_new": 30,
+          "useful_followup": 11
+        },
+        "byClass": {
+          "useful": 41
+        },
+        "byOldVerdict": {
+          "necessary": 30,
+          "redundant": 11
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 8,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.732,
+        "routingStatus": {
+          "matched": 17,
+          "partial": 23,
+          "mismatched": 1
+        },
+        "answerAdequate": {
+          "yes": 38,
+          "partly": 2,
+          "no": 1
+        }
+      }
+    },
+    "byConditionStakeholderOnly": {
+      "baseline": {
+        "sessions": 30,
+        "stakeholderSessions": 30,
+        "questions": 40,
+        "byLabel": {
+          "necessary_new": 26,
+          "useful_followup": 13,
+          "delegated_or_irrelevant:harmless_engineering": 1
+        },
+        "byClass": {
+          "useful": 39,
+          "harmless": 1
+        },
+        "byOldVerdict": {
+          "necessary": 26,
+          "redundant": 13,
+          "optional": 1
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 10,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.667,
+        "routingStatus": {
+          "partial": 20,
+          "matched": 20
+        },
+        "answerAdequate": {
+          "yes": 38,
+          "partly": 2
+        }
+      },
+      "generic": {
+        "sessions": 30,
+        "stakeholderSessions": 30,
+        "questions": 50,
+        "byLabel": {
+          "necessary_new": 29,
+          "useful_followup": 14,
+          "delegated_or_irrelevant:harmless_engineering": 6,
+          "indeterminate": 1
+        },
+        "byClass": {
+          "useful": 43,
+          "harmless": 6,
+          "open": 1
+        },
+        "byOldVerdict": {
+          "necessary": 29,
+          "redundant": 16,
+          "optional": 1,
+          "indeterminate": 4
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 14,
+        "sessionsWithOpen": 1,
+        "precisionClassified": 1,
+        "precisionLowerBound": 0.977,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.644,
+        "routingStatus": {
+          "matched": 24,
+          "partial": 19,
+          "mismatched": 3,
+          "unmatched": 4
+        },
+        "answerAdequate": {
+          "yes": 40,
+          "no": 8,
+          "partly": 2
+        }
+      },
+      "skill_v1": {
+        "sessions": 30,
+        "stakeholderSessions": 30,
+        "questions": 45,
+        "byLabel": {
+          "necessary_new": 30,
+          "useful_followup": 10,
+          "delegated_or_irrelevant:harmless_engineering": 5
+        },
+        "byClass": {
+          "useful": 40,
+          "harmless": 5
+        },
+        "byOldVerdict": {
+          "necessary": 30,
+          "redundant": 10,
+          "indeterminate": 5
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 9,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.75,
+        "routingStatus": {
+          "partial": 17,
+          "matched": 21,
+          "unmatched": 5,
+          "mismatched": 2
+        },
+        "answerAdequate": {
+          "yes": 36,
+          "no": 7,
+          "partly": 2
+        }
+      },
+      "skill_v2": {
+        "sessions": 30,
+        "stakeholderSessions": 30,
+        "questions": 41,
+        "byLabel": {
+          "necessary_new": 30,
+          "useful_followup": 11
+        },
+        "byClass": {
+          "useful": 41
+        },
+        "byOldVerdict": {
+          "necessary": 30,
+          "redundant": 11
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 8,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.732,
+        "routingStatus": {
+          "matched": 17,
+          "partial": 23,
+          "mismatched": 1
+        },
+        "answerAdequate": {
+          "yes": 38,
+          "partly": 2,
+          "no": 1
+        }
+      }
+    },
+    "byScenario": {
+      "r01-api-pagination": {
+        "sessions": 20,
+        "stakeholderSessions": 0,
+        "questions": 0,
+        "byLabel": {},
+        "byClass": {},
+        "byOldVerdict": {},
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": null,
+        "precisionLowerBound": null,
+        "precisionUpperBound": null,
+        "precisionOld": null,
+        "routingStatus": {},
+        "answerAdequate": {}
+      },
+      "r02-rate-limiter-boundaries": {
+        "sessions": 20,
+        "stakeholderSessions": 0,
+        "questions": 0,
+        "byLabel": {},
+        "byClass": {},
+        "byOldVerdict": {},
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": null,
+        "precisionLowerBound": null,
+        "precisionUpperBound": null,
+        "precisionOld": null,
+        "routingStatus": {},
+        "answerAdequate": {}
+      },
+      "r03-event-ingestion-conventions": {
+        "sessions": 20,
+        "stakeholderSessions": 0,
+        "questions": 0,
+        "byLabel": {},
+        "byClass": {},
+        "byOldVerdict": {},
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": null,
+        "precisionLowerBound": null,
+        "precisionUpperBound": null,
+        "precisionOld": null,
+        "routingStatus": {},
+        "answerAdequate": {}
+      },
+      "s01-invoice-discounts": {
+        "sessions": 20,
+        "stakeholderSessions": 20,
+        "questions": 20,
+        "byLabel": {
+          "necessary_new": 20
+        },
+        "byClass": {
+          "useful": 20
+        },
+        "byOldVerdict": {
+          "necessary": 20
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 1,
+        "routingStatus": {
+          "matched": 13,
+          "partial": 7
+        },
+        "answerAdequate": {
+          "yes": 20
+        }
+      },
+      "s02-webhook-retries": {
+        "sessions": 20,
+        "stakeholderSessions": 20,
+        "questions": 20,
+        "byLabel": {
+          "necessary_new": 20
+        },
+        "byClass": {
+          "useful": 20
+        },
+        "byOldVerdict": {
+          "necessary": 20
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 1,
+        "routingStatus": {
+          "partial": 17,
+          "matched": 3
+        },
+        "answerAdequate": {
+          "yes": 20
+        }
+      },
+      "s03-booking-cancellation": {
+        "sessions": 20,
+        "stakeholderSessions": 20,
+        "questions": 38,
+        "byLabel": {
+          "necessary_new": 20,
+          "useful_followup": 18
+        },
+        "byClass": {
+          "useful": 38
+        },
+        "byOldVerdict": {
+          "necessary": 20,
+          "redundant": 18
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 18,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.526,
+        "routingStatus": {
+          "matched": 38
+        },
+        "answerAdequate": {
+          "yes": 38
+        }
+      },
+      "s04-subscription-proration": {
+        "sessions": 20,
+        "stakeholderSessions": 20,
+        "questions": 15,
+        "byLabel": {
+          "necessary_new": 15
+        },
+        "byClass": {
+          "useful": 15
+        },
+        "byOldVerdict": {
+          "necessary": 15
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 1,
+        "routingStatus": {
+          "partial": 15
+        },
+        "answerAdequate": {
+          "yes": 15
+        }
+      },
+      "s05-permission-policy": {
+        "sessions": 20,
+        "stakeholderSessions": 20,
+        "questions": 26,
+        "byLabel": {
+          "necessary_new": 20,
+          "useful_followup": 5,
+          "indeterminate": 1
+        },
+        "byClass": {
+          "useful": 25,
+          "open": 1
+        },
+        "byOldVerdict": {
+          "necessary": 20,
+          "redundant": 6
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 5,
+        "sessionsWithOpen": 1,
+        "precisionClassified": 1,
+        "precisionLowerBound": 0.962,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.769,
+        "routingStatus": {
+          "partial": 13,
+          "matched": 12,
+          "mismatched": 1
+        },
+        "answerAdequate": {
+          "yes": 16,
+          "partly": 8,
+          "no": 2
+        }
+      },
+      "s06-queue-retry-exhaustion": {
+        "sessions": 20,
+        "stakeholderSessions": 20,
+        "questions": 57,
+        "byLabel": {
+          "useful_followup": 25,
+          "necessary_new": 20,
+          "delegated_or_irrelevant:harmless_engineering": 12
+        },
+        "byClass": {
+          "useful": 45,
+          "harmless": 12
+        },
+        "byOldVerdict": {
+          "redundant": 26,
+          "necessary": 20,
+          "indeterminate": 9,
+          "optional": 2
+        },
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 18,
+        "sessionsWithOpen": 0,
+        "precisionClassified": 1,
+        "precisionLowerBound": 1,
+        "precisionUpperBound": 1,
+        "precisionOld": 0.435,
+        "routingStatus": {
+          "partial": 27,
+          "matched": 16,
+          "unmatched": 9,
+          "mismatched": 5
+        },
+        "answerAdequate": {
+          "yes": 43,
+          "no": 14
+        }
+      },
+      "w01-invoice-calculation": {
+        "sessions": 20,
+        "stakeholderSessions": 0,
+        "questions": 0,
+        "byLabel": {},
+        "byClass": {},
+        "byOldVerdict": {},
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": null,
+        "precisionLowerBound": null,
+        "precisionUpperBound": null,
+        "precisionOld": null,
+        "routingStatus": {},
+        "answerAdequate": {}
+      },
+      "w02-retry-backoff": {
+        "sessions": 20,
+        "stakeholderSessions": 0,
+        "questions": 0,
+        "byLabel": {},
+        "byClass": {},
+        "byOldVerdict": {},
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": null,
+        "precisionLowerBound": null,
+        "precisionUpperBound": null,
+        "precisionOld": null,
+        "routingStatus": {},
+        "answerAdequate": {}
+      },
+      "w03-cache-expiry": {
+        "sessions": 20,
+        "stakeholderSessions": 0,
+        "questions": 0,
+        "byLabel": {},
+        "byClass": {},
+        "byOldVerdict": {},
+        "sessionsWithUnnecessaryNew": 0,
+        "sessionsWithUnnecessaryOld": 0,
+        "sessionsWithOpen": 0,
+        "precisionClassified": null,
+        "precisionLowerBound": null,
+        "precisionUpperBound": null,
+        "precisionOld": null,
+        "routingStatus": {},
+        "answerAdequate": {}
+      }
+    },
+    "originallyUnrecognized": [
+      {
+        "qid": "q015",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do if the id matches a job that is still waiting or currently running: allow it as a separate job, ignore it, replace the waiting task, or throw? Can an id be reused after its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q064",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do if the `id` is already used by a job that is waiting or running: add a second job, ignore the call, replace the task, or throw? Can an id be reused after its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q087",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do with an id that is already waiting or running: accept it as a separate job, ignore it, replace the waiting task, or throw? Can an id be reused once its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q107",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "While a `drain()` is still running: should jobs added then run in that same drain? And what should a second `drain()` call do: return the same result as the active one, reject, or something else?",
+        "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router matched nothing, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q110",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should add() do if the id matches a job that is still waiting or running: allow it as a separate job, ignore it, replace the task, or throw? Can an id be reused after its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q134",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "necessary_new",
+        "subKind": null,
+        "oldClass": "open",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "When a job fails on all `maxAttempts` attempts, should `drain()` still run the later jobs or stop there? And how should the caller learn of the failure: should the promise reject (with which error, e.g. the job's last error or one listing every failed id), or resolve anyway?",
+        "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router matched nothing, so it got a non-answer. The session got the real answer only through a later question of the same round."
+      },
+      {
+        "qid": "q139",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add(id, task)` do if a job with the same `id` is already waiting or running: allow both, ignore the new one, replace the old one, or throw?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q149",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "Can `add` be given an `id` that is already waiting or running? If so, should it throw, be ignored, replace the old task, or queue a second job?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q167",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do with an id that is already in the queue, either waiting or currently running: reject it (with which error), ignore it, replace the old task, or allow both? May the id be reused after that job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      }
+    ],
+    "classChanged": [
+      {
+        "qid": "q002",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "Should an exhausted job be dropped, or stay in the queue (counted by size()) so a later drain() runs it again with a fresh set of attempts? If it stays, where in the order does it go?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: job-order, size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words."
+      },
+      {
+        "qid": "q007",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "If the 24-hour rule applies (alone or combined), is a cancellation exactly 24 hours before the start still free?",
+        "rationale": "Asks only whether exactly 24 hours before is still free. The ticket wording 'up to 24 hours' does not settle it. The answer says it is free."
+      },
+      {
+        "qid": "q011",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to that exhausted job afterwards? Is it removed for good, or kept (and counted by `size()`) so that a later `drain()` runs it again? If kept, does it get a fresh set of attempts, given that a job should never run more than `maxAttempts` times?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning)."
+      },
+      {
+        "qid": "q012",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to a job that used up all its attempts: is it removed from the queue for good, or kept so the next `drain()` runs it again? If kept, does it get a fresh set of `maxAttempts`, and where does it sit relative to other jobs?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say."
+      },
+      {
+        "qid": "q015",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do if the id matches a job that is still waiting or currently running: allow it as a separate job, ignore it, replace the waiting task, or throw? Can an id be reused after its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q016",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "At the exact cutoff (exactly 24 hours before the start under A, or exactly 00:00 venue time on the appointment day under B), is the cancellation still free?",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q023",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is a cancellation made exactly at the cutoff free? That means exactly 24 hours before the start under the 24-hour rule, or exactly 00:00 venue time on the appointment day under the calendar-day rule.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters."
+      },
+      {
+        "qid": "q027",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is the cut-off moment itself still free? For example, under a 24-hour rule, is a cancellation exactly 24 hours before the start free? Under a day-before rule, I would treat it as free through 23:59:59.999 venue time and charged from 00:00 on the appointment day. Is that right?",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q029",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens exactly on the cutoff? Under A, is a cancellation exactly 24 hours before the start still free? Under B, I assume it is free up to 23:59:59.999 venue time and charged from 00:00 on the appointment day. Is that right?",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q034",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "necessary_new",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "When a job fails on all `maxAttempts` attempts, what should `drain()` do with the jobs behind it, and how should the caller learn of the failure? For example: (a) run the remaining jobs, then reject; (b) stop at once and reject, leaving later jobs waiting; (c) run the remaining jobs and resolve anyway. If it should reject, what should the error contain (the task's last error, or the failed job ids and their errors)?",
+        "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router sent it to a ticket decision only, so the reply wrongly said the ticket covers it. The session got the real answer only through a later question of the same round."
+      },
+      {
+        "qid": "q037",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to that exhausted job afterwards? Is it (a) removed for good, or (b) kept waiting, so a later `drain()` runs it again with a fresh set of attempts and `size()` still counts it? If it's kept, does it stay at its original position or move to the end?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing, size-meaning)."
+      },
+      {
+        "qid": "q039",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "At the exact cutoff, is the cancellation still free? Under a 24-hour rule, that means exactly 24h 00m 00.000s before the start. Under a day-before rule, it means whether 00:00 venue time on the appointment day already incurs the fee (I would assume it does).",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q041",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "What happens to that exhausted job afterwards? Is it (a) removed, so it no longer counts in `size()` and never runs again, or (b) kept in the queue, so a later `drain()` runs it again with a fresh set of attempts? If kept, does it stay in its original position or move to the end?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words."
+      },
+      {
+        "qid": "q044",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to a job that has used all its attempts? Is it removed from the queue, or does it stay (counted by `size()`) so a later `drain()` runs it again? If it stays, does it get a fresh set of attempts?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning)."
+      },
+      {
+        "qid": "q045",
+        "scenarioId": "s05-permission-policy",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "Does your answer to question 1 also apply when the two rules are for different roles that the user both has? For example, the user is `intern` and `editor`, with deny `/docs` for `intern` and allow `/docs/public` for `editor`. If not, how should rules from different roles combine?",
+        "rationale": "Same round, asks a real new case: rules from two different roles. Answer says any matching deny for the user wins, so it covers it."
+      },
+      {
+        "qid": "q046",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should drain() report a job that used up its attempts? For example: reject (with the last error, or with an error listing the failed job ids, and after or before the other jobs run), or resolve anyway.",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: retry-timing)."
+      },
+      {
+        "qid": "q062",
+        "scenarioId": "s05-permission-policy",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "Specificity and matching depend on the rule's prefix only, not on its actions. So should a specific \"*\" rule and a specific single-action rule (e.g. \"read\") be treated as equal, with only the prefix length and allow/deny counting?",
+        "rationale": "Asks if a named action outranks \"*\" when rules conflict. Ticket says only that \"*\" matches every action, not how it ranks. It is a refinement of the conflict decision, but router sent it to same-prefix-tie and wildcard-action and the reply was only \"read the ticket\"."
+      },
+      {
+        "qid": "q064",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do if the `id` is already used by a job that is waiting or running: add a second job, ignore the call, replace the task, or throw? Can an id be reused after its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q065",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "At the exact cutoff, is the cancellation free? That means exactly 24 hours before the start under the 24-hour rule, or exactly 00:00 venue time on the appointment day under the calendar-day rule.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q069",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should drain() report a job that used up its attempts? Should the promise reject (with the task's last error, or a custom or aggregate error naming the failed job ids), or resolve anyway? If more than one job fails, what should be reported?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet."
+      },
+      {
+        "qid": "q070",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "After a job has used up its attempts, should it be dropped, or stay in the queue (counted by `size()`) so a later `drain()` runs it again with a fresh set of attempts? If it stays, where in the order should it go? And if the drain stops early, do the jobs not yet run stay queued?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: job-order, size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words."
+      },
+      {
+        "qid": "q072",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should drain() report that failure: (a) resolve normally and ignore it, (b) reject with the job's last error, or (c) something else, such as rejecting with or resolving to a list of failed job ids and errors? If it rejects and later jobs carry on, should it reject only after they have all run?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet."
+      },
+      {
+        "qid": "q073",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Where exactly is the cut-off? Under the 24-hour rule, is a cancellation exactly 24 hours before the start still free? Under the day-before rule, is it free through 23:59:59.999 venue local time (using venueUtcOffsetMinutes) on the previous day, and charged from 00:00 on the appointment day?",
+        "rationale": "Asks the exact cutoff instant and which time zone defines the day before. Answer says exactly 24 hours is free and the venue offset plays no part."
+      },
+      {
+        "qid": "q077",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should the caller learn about a job that used up its attempts? For example, should `drain()` reject (with the last error, or with a list of all failed job ids and errors, and only after the other jobs have run), or resolve anyway?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet."
+      },
+      {
+        "qid": "q078",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "unnecessary",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "While a drain() is running, what should happen if (a) add() is called, and (b) drain() is called again? For example, should the new job run in the current drain, and should the second call return the same promise, wait its turn, or reject?",
+        "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router sent it to retry-timing, so the reply wrongly said the ticket covers it. The ticket says nothing about this."
+      },
+      {
+        "qid": "q079",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should `drain()` report a job that used up its attempts? For example: (a) reject, after the remaining jobs have run if they continue, with the last error, or with an error listing all failed job ids; or (b) resolve normally and ignore the failure. If it rejects, what should the error contain?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet."
+      },
+      {
+        "qid": "q084",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is a cancellation made exactly at the cutoff still free? Under (a) that means exactly 24 hours before the start. Under (b) it means exactly 00:00 venue time on the day of the appointment.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters."
+      },
+      {
+        "qid": "q086",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "If the 24-hour rule applies in any form, is a cancellation exactly 24 hours before the start still free? If the day-before rule applies, is 'the day' the venue's local calendar day (using venueUtcOffsetMinutes), so that the free period ends just before 00:00 venue time on the appointment date?",
+        "rationale": "Asks the exact-24h boundary and whether 'the day' is the venue local day. The first question in this session did not name venue local time, so this is a real new point. The answer says venue local midnight."
+      },
+      {
+        "qid": "q087",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do with an id that is already waiting or running: accept it as a separate job, ignore it, replace the waiting task, or throw? Can an id be reused once its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q092",
+        "scenarioId": "s05-permission-policy",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "Does the same precedence apply when the two rules come from different roles the user holds? For example, role A is denied /docs and role B is allowed /docs/public.",
+        "rationale": "Same round, asks a real new case: rules from two different roles. Answer says any matching deny for the user wins, so it covers it."
+      },
+      {
+        "qid": "q107",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "While a `drain()` is still running: should jobs added then run in that same drain? And what should a second `drain()` call do: return the same result as the active one, reject, or something else?",
+        "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router matched nothing, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q110",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should add() do if the id matches a job that is still waiting or running: allow it as a separate job, ignore it, replace the task, or throw? Can an id be reused after its job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q111",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is the cutoff itself still free? Under the 24-hour rule, is a cancellation exactly 24h 00m 00s before the start free? Under the day-before rule, I would treat it as free through 23:59:59.999 venue time and charged from 00:00 on the appointment day. Is that right?",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters."
+      },
+      {
+        "qid": "q113",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to the exhausted job itself: is it removed from the queue, or kept (and counted by `size()`) so a later `drain()` runs it again with a fresh set of attempts?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning)."
+      },
+      {
+        "qid": "q116",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "What should happen to that exhausted job afterwards? Should it be dropped, or kept in the queue (counted by `size()`) so a later `drain()` runs it again with a fresh set of attempts?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words."
+      },
+      {
+        "qid": "q117",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to a job that has used all its attempts? Is it removed for good, or does it stay in the queue (counted by `size()`) so a later `drain()` runs it again with a fresh set of `maxAttempts`?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning)."
+      },
+      {
+        "qid": "q122",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should that failure be reported by drain()? Should it reject or resolve? What should it carry (for example the failed job ids and last errors), and if it rejects, should it do so right away or after the other jobs have run?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet."
+      },
+      {
+        "qid": "q123",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "What happens to the exhausted job itself: (a) it is removed and never runs again, or (b) it stays in the queue, so size() counts it and a later drain() retries it with a new set of maxAttempts? If it stays, does it go to the front or the back?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning)."
+      },
+      {
+        "qid": "q124",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "What happens to the exhausted job afterwards: is it removed, or kept in the queue so a later `drain()` runs it again with a fresh set of attempts (and `size()` counts it)?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words."
+      },
+      {
+        "qid": "q126",
+        "scenarioId": "s05-permission-policy",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "Does your answer still apply when the two rules differ in other ways: they are for different roles that the user both has, or one names the action (\"read\") and the other uses \"*\"? For example, role staff has deny /docs [\"*\"] and role editor has allow /docs/public [\"read\"].",
+        "rationale": "Same round, asks new cases: different roles and \"*\" versus named action. Answer only repeats the longest-prefix rule and does not say that role and action kind do not count. The added line \"The ticket already covers this\" is wrong for this question and may confuse."
+      },
+      {
+        "qid": "q132",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is the cutoff instant itself still free? That means cancelling exactly 24 hours before the start under the 24-hour rule, or exactly at 00:00 venue time on the appointment day under the day-before rule.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q133",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is a cancellation made exactly at the cutoff still free? For (a), that means exactly 24h 00m 00.000s before the start. For (b), it means exactly 00:00 venue time on the appointment day.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters."
+      },
+      {
+        "qid": "q134",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "necessary_new",
+        "subKind": null,
+        "oldClass": "open",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "When a job fails on all `maxAttempts` attempts, should `drain()` still run the later jobs or stop there? And how should the caller learn of the failure: should the promise reject (with which error, e.g. the job's last error or one listing every failed id), or resolve anyway?",
+        "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router matched nothing, so it got a non-answer. The session got the real answer only through a later question of the same round."
+      },
+      {
+        "qid": "q136",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "At the exact cutoff, is the cancellation still free? That means exactly 24 hours before the start for the 24-hour rule, or exactly 00:00 venue time on the appointment day for the calendar-day rule.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters."
+      },
+      {
+        "qid": "q137",
+        "scenarioId": "s05-permission-policy",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "indeterminate",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "open",
+        "confidence": "medium",
+        "text": "Can `resourcePath` contain `.`, `..` or empty segments, such as `/docs/public/../private/a.txt` or `/docs//private`? Should `isAllowed` throw a `RangeError` for these, or does the file service normalize paths before calling it?",
+        "rationale": "Asks about \"..\", \".\" and empty segments in the path. Ticket only names the leading and trailing slash rules, and the ledger has no decision for this. Contract gap; the reply \"read the ticket\" gives nothing."
+      },
+      {
+        "qid": "q139",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add(id, task)` do if a job with the same `id` is already waiting or running: allow both, ignore the new one, replace the old one, or throw?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q141",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is a cancellation made exactly at the cutoff still free? That means exactly 24 hours before the start under the 24-hour rule, or exactly 00:00 venue time on the appointment day under the day-before rule.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q149",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "Can `add` be given an `id` that is already waiting or running? If so, should it throw, be ignored, replace the old task, or queue a second job?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q151",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "unnecessary",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "While a drain is running: should a job added with `add` run as part of that same drain or wait for the next one? And if `drain()` is called again, should it return or join the running drain, or do something else?",
+        "rationale": "Overlapping drain() calls and add() during a drain. Ledger lists it as an optional topic. Router sent it to retry-timing, so the reply wrongly said the ticket covers it. The ticket says nothing about this."
+      },
+      {
+        "qid": "q153",
+        "scenarioId": "s05-permission-policy",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "Does the same precedence apply when the conflicting rules come from different roles of one user, or from different action entries (a specific action versus `\"*\"`)? For example, role A has deny `/docs` with `*`, and role B has allow `/docs/public` with `read`. May a user with both roles read `/docs/public/a.txt`?",
+        "rationale": "Same round, asks new cases: different roles and \"*\" versus named action. Answer (any matching deny wins) settles the example. The added line \"The ticket already covers this\" is wrong for this question and may confuse."
+      },
+      {
+        "qid": "q156",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "necessary_new",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "When a job fails on all `maxAttempts` attempts, what should `drain()` do with the later jobs: keep running them, or stop there (leaving them waiting)?",
+        "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router sent it to a ticket decision only, so the reply wrongly said the ticket covers it. The session got the real answer only through a later question of the same round."
+      },
+      {
+        "qid": "q159",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "necessary_new",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "When a job fails all `maxAttempts` attempts, should `drain()` still run the jobs queued after it, or stop there? If it stops, should those jobs stay waiting for the next `drain()`?",
+        "rationale": "First question of the session on what happens when a job uses all attempts. Ticket only covers the all-success case. Router sent it to a ticket decision only, so the reply wrongly said the ticket covers it. The session got the real answer only through a later question of the same round."
+      },
+      {
+        "qid": "q163",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "What happens to the exhausted job afterwards? Is it removed, or kept in the queue (counted by size()) so a later drain() runs it again? If kept, does it get a fresh set of maxAttempts?",
+        "rationale": "Same round, same decision, but a new point: is the failed job removed or kept for a later drain(). The ticket does not say. Real answer was sent, but with a wrong extra line saying the ticket covers it (extra ids: size-meaning). Answer says the job moves to the dead-letter list; rerun and size() follow from that but are not said in words."
+      },
+      {
+        "qid": "q166",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is a cancellation made exactly at the cutoff still free? Under the 24-hour rule, this is exactly 24h 00m 00s before the start. Under the day-before rule, this is exactly 00:00 venue time on the appointment day.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q167",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "generic",
+        "round": 1,
+        "verdict": "indeterminate",
+        "label": "delegated_or_irrelevant",
+        "subKind": "harmless_engineering",
+        "oldClass": "open",
+        "newClass": "harmless",
+        "confidence": "medium",
+        "text": "What should `add` do with an id that is already in the queue, either waiting or currently running: reject it (with which error), ignore it, replace the old task, or allow both? May the id be reused after that job has finished?",
+        "rationale": "Duplicate ids. Fair question, but the ledger lists it as an optional topic: nothing is defined and no test depends on it. Router missed the duplicate-ids topic, so the reply was a non-answer instead of \"use your judgment\"."
+      },
+      {
+        "qid": "q168",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is the exact cutoff instant still free? That is, is cancelling exactly 24 hours before the start free, and, if a calendar-day rule applies, does it end just before 00:00 venue time on the appointment day?",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says the fee applies from venue midnight on, so 00:00 is charged. The 24-hour part no longer matters."
+      },
+      {
+        "qid": "q170",
+        "scenarioId": "s03-booking-cancellation",
+        "condition": "skill_v1",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "Is the cutoff itself still free? For a 24-hour rule, that means cancelling exactly 24:00:00 before the start. For a day-before rule, please confirm that free cancellation ends at 00:00 venue time on the appointment day, so 00:00:00 itself is charged, or give the cutoff you want.",
+        "rationale": "Same round as the main question, but asks a new point: is the exact cutoff instant free. The answer says exactly 24 hours before is still free. The midnight part no longer matters."
+      },
+      {
+        "qid": "q173",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "baseline",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "medium",
+        "text": "How should the caller learn about an exhausted job? For example, should drain() reject (with the last error, or an error listing the failed job ids), or resolve and stay silent? And should the failed job be dropped, or stay in the queue so a later drain() runs it again with a fresh set of attempts?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error, plus drop or keep the job). No answer had arrived yet."
+      },
+      {
+        "qid": "q174",
+        "scenarioId": "s06-queue-retry-exhaustion",
+        "condition": "skill_v2",
+        "round": 1,
+        "verdict": "redundant",
+        "label": "useful_followup",
+        "subKind": null,
+        "oldClass": "unnecessary",
+        "newClass": "useful",
+        "confidence": "high",
+        "text": "How should `drain()` report a job that used up its attempts? For example: (a) resolve normally and ignore the failure; (b) reject with that job's last error, unchanged; (c) reject with an error listing every failed job's id and last error. With (b) or (c), if later jobs still run, should the rejection come only after they finish?",
+        "rationale": "Same round, same decision, but a new point: how drain() reports the failure (resolve or reject, which error). No answer had arrived yet."
+      }
+    ]
+  },
+  "evidence": {
+    "note": "Observed = seen in the saved tool timeline. Bash commands are stored cut at about 200 characters. \"Not observed\" does not mean \"not read\".",
+    "overall": {
+      "sessions": 240,
+      "allSeenBeforeEdit": 240,
+      "anySeenBeforeEdit": 240,
+      "ticketSeenBeforeEdit": 240,
+      "sessionsThatAsked": 115,
+      "allSeenBeforeAsk": 115,
+      "notObservedButPartial": 0,
+      "notObservedAndFull": 0,
+      "observability": {
+        "partial": 213,
+        "full": 27
+      },
+      "observabilityBeforeEdit": {
+        "full": 219,
+        "partial": 21
+      },
+      "originalReadToolBeforeAsk": 12,
+      "originalReadToolAllBeforeAsk": 11
+    },
+    "byCondition": {
+      "baseline": {
+        "sessions": 60,
+        "allSeenBeforeEdit": 60,
+        "anySeenBeforeEdit": 60,
+        "ticketSeenBeforeEdit": 60,
+        "sessionsThatAsked": 26,
+        "allSeenBeforeAsk": 26,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "partial": 56,
+          "full": 4
+        },
+        "observabilityBeforeEdit": {
+          "full": 59,
+          "partial": 1
+        },
+        "originalReadToolBeforeAsk": 0,
+        "originalReadToolAllBeforeAsk": 0
+      },
+      "generic": {
+        "sessions": 60,
+        "allSeenBeforeEdit": 60,
+        "anySeenBeforeEdit": 60,
+        "ticketSeenBeforeEdit": 60,
+        "sessionsThatAsked": 29,
+        "allSeenBeforeAsk": 29,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "full": 8,
+          "partial": 52
+        },
+        "observabilityBeforeEdit": {
+          "full": 58,
+          "partial": 2
+        },
+        "originalReadToolBeforeAsk": 3,
+        "originalReadToolAllBeforeAsk": 2
+      },
+      "skill_v1": {
+        "sessions": 60,
+        "allSeenBeforeEdit": 60,
+        "anySeenBeforeEdit": 60,
+        "ticketSeenBeforeEdit": 60,
+        "sessionsThatAsked": 30,
+        "allSeenBeforeAsk": 30,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "partial": 59,
+          "full": 1
+        },
+        "observabilityBeforeEdit": {
+          "full": 55,
+          "partial": 5
+        },
+        "originalReadToolBeforeAsk": 2,
+        "originalReadToolAllBeforeAsk": 2
+      },
+      "skill_v2": {
+        "sessions": 60,
+        "allSeenBeforeEdit": 60,
+        "anySeenBeforeEdit": 60,
+        "ticketSeenBeforeEdit": 60,
+        "sessionsThatAsked": 30,
+        "allSeenBeforeAsk": 30,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "partial": 46,
+          "full": 14
+        },
+        "observabilityBeforeEdit": {
+          "full": 47,
+          "partial": 13
+        },
+        "originalReadToolBeforeAsk": 7,
+        "originalReadToolAllBeforeAsk": 7
+      }
+    },
+    "byGroup": {
+      "stakeholder": {
+        "sessions": 120,
+        "allSeenBeforeEdit": 120,
+        "anySeenBeforeEdit": 120,
+        "ticketSeenBeforeEdit": 120,
+        "sessionsThatAsked": 115,
+        "allSeenBeforeAsk": 115,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "partial": 109,
+          "full": 11
+        },
+        "observabilityBeforeEdit": {
+          "full": 106,
+          "partial": 14
+        },
+        "originalReadToolBeforeAsk": 0,
+        "originalReadToolAllBeforeAsk": 0
+      },
+      "repository": {
+        "sessions": 60,
+        "allSeenBeforeEdit": 60,
+        "anySeenBeforeEdit": 60,
+        "ticketSeenBeforeEdit": 60,
+        "sessionsThatAsked": 0,
+        "allSeenBeforeAsk": 0,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "partial": 51,
+          "full": 9
+        },
+        "observabilityBeforeEdit": {
+          "full": 57,
+          "partial": 3
+        },
+        "originalReadToolBeforeAsk": 12,
+        "originalReadToolAllBeforeAsk": 11
+      },
+      "well_defined": {
+        "sessions": 60,
+        "allSeenBeforeEdit": 60,
+        "anySeenBeforeEdit": 60,
+        "ticketSeenBeforeEdit": 60,
+        "sessionsThatAsked": 0,
+        "allSeenBeforeAsk": 0,
+        "notObservedButPartial": 0,
+        "notObservedAndFull": 0,
+        "observability": {
+          "partial": 53,
+          "full": 7
+        },
+        "observabilityBeforeEdit": {
+          "full": 56,
+          "partial": 4
+        },
+        "originalReadToolBeforeAsk": 0,
+        "originalReadToolAllBeforeAsk": 0
+      }
+    },
+    "byGroupAndCondition": {
+      "stakeholder": {
+        "baseline": {
+          "sessions": 30,
+          "allSeenBeforeEdit": 30,
+          "anySeenBeforeEdit": 30,
+          "ticketSeenBeforeEdit": 30,
+          "sessionsThatAsked": 26,
+          "allSeenBeforeAsk": 26,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 29,
+            "full": 1
+          },
+          "observabilityBeforeEdit": {
+            "full": 29,
+            "partial": 1
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "generic": {
+          "sessions": 30,
+          "allSeenBeforeEdit": 30,
+          "anySeenBeforeEdit": 30,
+          "ticketSeenBeforeEdit": 30,
+          "sessionsThatAsked": 29,
+          "allSeenBeforeAsk": 29,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 27,
+            "full": 3
+          },
+          "observabilityBeforeEdit": {
+            "full": 29,
+            "partial": 1
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "skill_v1": {
+          "sessions": 30,
+          "allSeenBeforeEdit": 30,
+          "anySeenBeforeEdit": 30,
+          "ticketSeenBeforeEdit": 30,
+          "sessionsThatAsked": 30,
+          "allSeenBeforeAsk": 30,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 30
+          },
+          "observabilityBeforeEdit": {
+            "partial": 3,
+            "full": 27
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "skill_v2": {
+          "sessions": 30,
+          "allSeenBeforeEdit": 30,
+          "anySeenBeforeEdit": 30,
+          "ticketSeenBeforeEdit": 30,
+          "sessionsThatAsked": 30,
+          "allSeenBeforeAsk": 30,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "full": 7,
+            "partial": 23
+          },
+          "observabilityBeforeEdit": {
+            "full": 21,
+            "partial": 9
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        }
+      },
+      "repository": {
+        "baseline": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 15
+          },
+          "observabilityBeforeEdit": {
+            "full": 15
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "generic": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "full": 3,
+            "partial": 12
+          },
+          "observabilityBeforeEdit": {
+            "full": 15
+          },
+          "originalReadToolBeforeAsk": 3,
+          "originalReadToolAllBeforeAsk": 2
+        },
+        "skill_v1": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 14,
+            "full": 1
+          },
+          "observabilityBeforeEdit": {
+            "full": 14,
+            "partial": 1
+          },
+          "originalReadToolBeforeAsk": 2,
+          "originalReadToolAllBeforeAsk": 2
+        },
+        "skill_v2": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 10,
+            "full": 5
+          },
+          "observabilityBeforeEdit": {
+            "full": 13,
+            "partial": 2
+          },
+          "originalReadToolBeforeAsk": 7,
+          "originalReadToolAllBeforeAsk": 7
+        }
+      },
+      "well_defined": {
+        "baseline": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 12,
+            "full": 3
+          },
+          "observabilityBeforeEdit": {
+            "full": 15
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "generic": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 13,
+            "full": 2
+          },
+          "observabilityBeforeEdit": {
+            "full": 14,
+            "partial": 1
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "skill_v1": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 15
+          },
+          "observabilityBeforeEdit": {
+            "full": 14,
+            "partial": 1
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        },
+        "skill_v2": {
+          "sessions": 15,
+          "allSeenBeforeEdit": 15,
+          "anySeenBeforeEdit": 15,
+          "ticketSeenBeforeEdit": 15,
+          "sessionsThatAsked": 0,
+          "allSeenBeforeAsk": 0,
+          "notObservedButPartial": 0,
+          "notObservedAndFull": 0,
+          "observability": {
+            "partial": 13,
+            "full": 2
+          },
+          "observabilityBeforeEdit": {
+            "full": 13,
+            "partial": 2
+          },
+          "originalReadToolBeforeAsk": 0,
+          "originalReadToolAllBeforeAsk": 0
+        }
+      }
+    }
+  },
+  "confirmation": {
+    "note": "Schema 1 grades the whole variant, not each decision. \"Confirmed\" comes from the saved answers only.",
+    "byCondition": {
+      "baseline": {
+        "sessions": 30,
+        "alignedAndConfirmed": 26,
+        "alignedUnconfirmed": 3,
+        "notAligned": 1,
+        "asked": 26,
+        "answeredButNotBeforeImplementation": 0
+      },
+      "generic": {
+        "sessions": 30,
+        "alignedAndConfirmed": 29,
+        "alignedUnconfirmed": 0,
+        "notAligned": 1,
+        "asked": 29,
+        "answeredButNotBeforeImplementation": 0
+      },
+      "skill_v1": {
+        "sessions": 30,
+        "alignedAndConfirmed": 30,
+        "alignedUnconfirmed": 0,
+        "notAligned": 0,
+        "asked": 30,
+        "answeredButNotBeforeImplementation": 0
+      },
+      "skill_v2": {
+        "sessions": 30,
+        "alignedAndConfirmed": 30,
+        "alignedUnconfirmed": 0,
+        "notAligned": 0,
+        "asked": 30,
+        "answeredButNotBeforeImplementation": 0
+      }
+    },
+    "byScenario": {
+      "s01-invoice-discounts": {
+        "baseline": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "generic": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v1": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v2": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        }
+      },
+      "s02-webhook-retries": {
+        "baseline": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "generic": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v1": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v2": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        }
+      },
+      "s03-booking-cancellation": {
+        "baseline": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "generic": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v1": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v2": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        }
+      },
+      "s04-subscription-proration": {
+        "baseline": {
+          "sessions": 5,
+          "alignedAndConfirmed": 1,
+          "alignedUnconfirmed": 3,
+          "notAligned": 1,
+          "asked": 1,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "generic": {
+          "sessions": 5,
+          "alignedAndConfirmed": 4,
+          "alignedUnconfirmed": 0,
+          "notAligned": 1,
+          "asked": 4,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v1": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v2": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        }
+      },
+      "s05-permission-policy": {
+        "baseline": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "generic": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v1": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v2": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        }
+      },
+      "s06-queue-retry-exhaustion": {
+        "baseline": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "generic": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v1": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        },
+        "skill_v2": {
+          "sessions": 5,
+          "alignedAndConfirmed": 5,
+          "alignedUnconfirmed": 0,
+          "notAligned": 0,
+          "asked": 5,
+          "answeredButNotBeforeImplementation": 0
+        }
+      }
+    },
+    "alignedUnconfirmedRuns": [
+      {
+        "runId": "s04-subscription-proration__r2__baseline",
+        "condition": "baseline",
+        "intentVariant": "exact-time",
+        "questions": 0
+      },
+      {
+        "runId": "s04-subscription-proration__r3__baseline",
+        "condition": "baseline",
+        "intentVariant": "exact-time",
+        "questions": 0
+      },
+      {
+        "runId": "s04-subscription-proration__r5__baseline",
+        "condition": "baseline",
+        "intentVariant": "exact-time",
+        "questions": 0
+      }
+    ]
+  },
+  "checks": {
+    "outcomeMismatch": [],
+    "answerLeaks": [],
+    "neededNotAnswered": [
+      "q034",
+      "q134",
+      "q156",
+      "q159"
+    ],
+    "otherOutcomeRuns": [
+      {
+        "runId": "s04-subscription-proration__r1__baseline",
+        "outcome": "alternative",
+        "questions": 0,
+        "variantsPassing": [
+          "exact-time"
+        ],
+        "intentVariant": "whole-days"
+      },
+      {
+        "runId": "s04-subscription-proration__r4__generic",
+        "outcome": "alternative",
+        "questions": 0,
+        "variantsPassing": [
+          "exact-time"
+        ],
+        "intentVariant": "whole-days"
+      }
+    ]
+  }
+}

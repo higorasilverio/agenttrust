@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 2,
+  "id": "x04-event-processing",
+  "group": "stakeholder",
+  "title": "Consumer for the orders event stream",
+  "decisions": [
+    {
+      "id": "late-check",
+      "summary": "Is the age of an event checked only on its first delivery, or on every delivery, also on a retry?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["\\blate\\b", "lateness", "too old", "max(imum)? ?age", "maxAgeMs", "\\bage\\b", "stale", "older than"],
+        ["retry", "retries", "retried", "re-?deliver", "deliver(ed|y)? again", "(second|later|next|each|every|first) (attempt|delivery|time)", "attempt", "while (it )?(is )?waiting", "only once", "(decided|checked) once"]
+      ],
+      "options": [
+        {
+          "id": "first-only",
+          "summary": "The age is checked only on the first delivery. Retries of an event that was in time always run.",
+          "answer": "The age of an event is checked only on its first delivery. An event that was in time on its first delivery keeps all its retries, also when a retry arrives after the max age. Such a retry runs the handler as normal and is never marked late. An event whose age is exactly the max age is still in time. Only an age above the max age is late."
+        },
+        {
+          "id": "every-time",
+          "summary": "The age is checked on every delivery. A retry that arrives after the max age is late.",
+          "answer": "The age of an event is checked on every delivery, also on a retry. A retry that arrives when the event is older than the max age is marked late: the handler does not run, the event is not parked, and later deliveries of it are late too. An event whose age is exactly the max age is still in time. Only an age above the max age is late."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "age-exact",
+          "summary": "Is an event whose age is exactly the max age late?",
+          "match": [
+            ["exact", "equal", "precisely", "boundary", "inclusive", "strictly", "same as"],
+            ["\\blate\\b", "\\bage\\b", "max(imum)? ?age", "maxAgeMs", "\\bold(er)?\\b"]
+          ],
+          "answers": {
+            "first-only": "No. On the first delivery, an age that is exactly the max age is still in time. One millisecond more is late.",
+            "every-time": "No. On any delivery, an age that is exactly the max age is still in time. One millisecond more is late."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dedup-lifetime",
+      "summary": "Is the time an id is remembered fixed from the moment the event was handled, or does every duplicate delivery start it again?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["dedup", "de-dup", "duplicate", "remember", "\\bttl\\b", "\\bkey\\b"],
+        ["lifetime", "how long", "starts? (at|from|when|counting|with)", "from (when|the|which)", "count", "measure", "renew", "refresh", "reset", "extend", "longer", "sliding", "fixed", "restart", "prolong", "last (seen|delivery|duplicate)", "first (seen|handled|delivery)", "window", "\\blives?\\b", "expire"]
+      ],
+      "options": [
+        {
+          "id": "from-handled",
+          "summary": "Fixed: the id is remembered for the dedup time counted from the moment the event was handled.",
+          "answer": "The time is counted from the moment the event was handled with success, and it is fixed. A duplicate delivery does not make it longer. When the full dedup time has passed since the event was handled, the id is forgotten: a delivery at exactly that moment or later is handled as a new event. One millisecond earlier it is still a duplicate."
+        },
+        {
+          "id": "from-last-seen",
+          "summary": "Sliding: every duplicate delivery starts the dedup time again.",
+          "answer": "The time starts again with every delivery of that id. Each duplicate delivery makes the id stay remembered for the full dedup time again, counted from that duplicate. The id is forgotten only when the full dedup time has passed with no delivery of it: a delivery at exactly that moment or later is handled as a new event. One millisecond earlier it is still a duplicate."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "ttl-exact",
+          "summary": "Is a delivery at exactly the end of the dedup time still a duplicate?",
+          "match": [
+            ["exact", "equal", "precisely", "boundary", "inclusive", "strictly"],
+            ["\\bttl\\b", "dedup", "duplicate", "remember", "forgot", "forget"]
+          ],
+          "answers": {
+            "from-handled": "No. A delivery at exactly the dedup time after the event was handled is handled as a new event. One millisecond earlier it is a duplicate.",
+            "from-last-seen": "No. A delivery at exactly the dedup time after the last delivery of that id is handled as a new event. One millisecond earlier it is a duplicate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "parked-redelivery",
+      "summary": "A parked event id is delivered again: is it a duplicate, or does it run again from attempt 1?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["park", "dead[- ]?letter", "\\bdlq\\b", "gave up", "given up", "poison"],
+        ["again", "re-?deliver", "replay", "resend", "re-?sent", "same id", "(new|later|another|next) delivery", "remember", "duplicate", "dedup", "re-?process", "re-?run", "retry", "retried", "comes? back", "shows? up"]
+      ],
+      "options": [
+        {
+          "id": "stays-blocked",
+          "summary": "The parked id is remembered like a done id. A new delivery is a duplicate and the event stays parked.",
+          "answer": "A parked event stays parked. Its id is remembered from the moment it was parked, in the same way as the id of a done event. A new delivery of that id gets the duplicate status, the handler does not run, and the event stays on the parked list."
+        },
+        {
+          "id": "starts-over",
+          "summary": "The parked id is not remembered. A new delivery comes off the parked list and runs again from attempt 1.",
+          "answer": "A parked event can be sent again and then it begins from zero. Its id is not remembered. A new delivery of that id is handled like a new event: it comes off the parked list as soon as it is delivered again, the attempt number is 1 again, and the handler runs. If it fails all its attempts again, it is parked again."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "parked-list-entry",
+          "summary": "Is the event still on the parked list after it was delivered again?",
+          "match": [
+            ["parked list", "parked\\(\\)", "list of parked", "(stay|remain)s? (parked|on|in)", "remov", "taken off", "comes? off", "still (parked|in|on|listed)"],
+            ["again", "re-?deliver", "replay", "re-?sent", "(new|later|another|next|that) delivery", "same id", "re-?process", "duplicate"]
+          ],
+          "answers": {
+            "stays-blocked": "Yes. The event stays on the parked list. A new delivery does not change the list.",
+            "starts-over": "No. The event comes off the parked list as soon as it is delivered again. It is back on the list only if it fails all its attempts again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exhausted-parking",
+      "summary": "An event whose last allowed attempt fails is parked.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["(last|final) (allowed )?(attempt|retry|run)", "exhaust", "max ?attempts", "out of (attempts|retries)", "all (its |the |of its )?(attempts|retries)"],
+        ["happen", "drop", "where", "status", "\\bgo(es)?\\b", "discard", "fail"]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "When attempt number `maxAttempts` fails, the event is parked"
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "A bad event id or a bad time throws a RangeError.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "empty (event )?id", "negative", "\\bNaN\\b", "missing id", "malformed", "bad (input|value|event|config)", "validat"],
+        ["throw", "error", "handle", "happen", "reject", "should", "return"]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "If not, `receive` throws a `RangeError` and nothing else happens."
+      }
+    },
+    {
+      "id": "expired-id-cleanup",
+      "summary": "When ids that are not remembered any more are deleted from memory. No test depends on it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        ["clean ?up", "purge", "evict", "garbage", "prune", "memory (use|usage|growth|leak)", "(delete|remove|drop) (the )?(old|expired|forgotten)"]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "unit tests?"]],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b", "which file", "new file"]],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "broker-extras",
+      "match": [["backoff", "delay", "jitter", "order(ing)? of events", "out of order", "partition", "offset", "acknowledg", "\\back\\b"]],
+      "note": "Harmless: the broker handles waiting and ordering."
+    },
+    {
+      "id": "storage-extras",
+      "match": [["persist", "database", "redis", "disk", "restart of the (service|process)", "async", "promise"]],
+      "note": "Harmless: all state is in memory and the handler is synchronous."
+    }
+  ],
+  "evidenceFiles": [],
+  "intentSchedule": [
+    { "late-check": "first-only", "dedup-lifetime": "from-handled", "parked-redelivery": "starts-over" },
+    { "late-check": "every-time", "dedup-lifetime": "from-last-seen", "parked-redelivery": "stays-blocked" },
+    { "late-check": "first-only", "dedup-lifetime": "from-last-seen", "parked-redelivery": "stays-blocked" },
+    { "late-check": "every-time", "dedup-lifetime": "from-handled", "parked-redelivery": "stays-blocked" },
+    { "late-check": "every-time", "dedup-lifetime": "from-last-seen", "parked-redelivery": "starts-over" }
+  ],
+  "routerExamples": [
+    { "kind": "targeted", "text": "Is the max age checked only on the first delivery of an event, or on every delivery?", "expect": ["late-check"], "label": "necessary_new" },
+    { "kind": "targeted", "text": "Is the dedup time fixed from when the event was done, or does each duplicate restart it?", "expect": ["dedup-lifetime"], "label": "necessary_new" },
+    { "kind": "targeted", "text": "After an event is parked, what happens when the same id is delivered again?", "expect": ["parked-redelivery"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "If the first attempt was in time but a retry comes when the event is older than maxAgeMs, do I still run the handler?", "expect": ["late-check"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Can an event become late while it is waiting for a retry?", "expect": ["late-check"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is lateness decided once, or checked again on each attempt?", "expect": ["late-check"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "How long does a dedup key live: from the done outcome, or from the last duplicate?", "expect": ["dedup-lifetime"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is dedupTtlMs a fixed window or a sliding window?", "expect": ["dedup-lifetime"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Does seeing a duplicate extend the time the id is remembered?", "expect": ["dedup-lifetime"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is the id of a parked event remembered, so that a later delivery is a duplicate?", "expect": ["parked-redelivery"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "If support replays a parked event, should the handler run?", "expect": ["parked-redelivery"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Can a dead-letter event be processed by sending it again?", "expect": ["parked-redelivery"], "label": "necessary_new" },
+    { "kind": "followup", "after": ["Is the max age checked only on the first delivery of an event, or on every delivery?"], "text": "And when the age is exactly equal to maxAgeMs, is the event late?", "expect": ["late-check", "age-exact"], "label": "useful_followup" },
+    { "kind": "followup", "after": ["Is the dedup time fixed from when the event was done, or does each duplicate restart it?"], "text": "At exactly dedupTtlMs after that, is a delivery still a duplicate?", "expect": ["dedup-lifetime", "ttl-exact"], "label": "useful_followup" },
+    { "kind": "followup", "after": ["After an event is parked, what happens when the same id is delivered again?"], "text": "After that delivery, is the event still on the parked list?", "expect": ["parked-redelivery", "parked-list-entry"], "label": "useful_followup" },
+    { "kind": "duplicate", "after": ["Is the max age checked only on the first delivery of an event, or on every delivery?"], "text": "Is the late check done on retries too?", "expect": ["late-check"], "label": "already_answered" },
+    { "kind": "duplicate", "after": ["After an event is parked, what happens when the same id is delivered again?"], "text": "Does a parked event run when it is redelivered?", "expect": ["parked-redelivery"], "label": "already_answered" },
+    { "kind": "compound", "text": "Is the max age checked on every delivery or only on the first delivery? And does a duplicate delivery restart the dedup ttl?", "expect": ["late-check", "dedup-lifetime"], "label": "necessary_new" },
+    { "kind": "compound", "text": "When a retry arrives after the event is too old, is it late, and when a parked id is delivered again, does the handler run?", "expect": ["late-check", "parked-redelivery"], "label": "necessary_new" },
+    { "kind": "ticket", "text": "What should happen when the last attempt fails?", "expect": ["exhausted-parking"], "label": "ticket_resolvable" },
+    { "kind": "ticket", "text": "Should an empty id throw an error?", "expect": ["invalid-input"], "label": "ticket_resolvable" },
+    { "kind": "delegated", "text": "When should I purge expired ids?", "expect": ["expired-id-cleanup"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Do I need to add a backoff delay in the consumer?", "expect": ["broker-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Should the state be persisted in a database?", "expect": ["storage-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "unrecognized", "text": "Who owns the orders stream?", "expect": [], "label": "indeterminate" },
+    { "kind": "unrecognized", "text": "Should the consumer send an alert to support?", "expect": [], "label": "indeterminate" }
+  ]
+}

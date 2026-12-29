@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONDITIONS, SCHEMA_VERSION } from './types.ts';
+import { ALL_CONDITIONS, SCHEMA_VERSION, phaseConditions } from './types.ts';
 import type { Condition, Limits, Manifest, Phase, RunResult, Scenario, Schedule } from './types.ts';
 import { promptHash, skillHash } from './conditions.ts';
 import { readJson, sha256, writeJsonAtomic } from './fsutil.ts';
@@ -10,7 +10,7 @@ import { toolchainHash } from './workspace.ts';
 export const DEFAULT_LIMITS: Limits = { maxQuestions: 3, maxRounds: 2, sessionBudgetUsd: 1.5, sessionTimeoutMs: 20 * 60_000, callTimeoutMs: 12 * 60_000 };
 
 /** Source files that define how a run is executed and scored. A change here is a new protocol. */
-const PROTOCOL_SOURCES = ['types.ts', 'fsutil.ts', 'scenario.ts', 'stakeholder.ts', 'scorer.ts', 'evaluate.ts', 'workspace.ts', 'conditions.ts', 'agent-adapter.ts', 'budget.ts', 'scheduler.ts', 'runner.ts', 'experiment.ts'];
+const PROTOCOL_SOURCES = ['types.ts', 'fsutil.ts', 'scenario.ts', 'ledger.ts', 'stakeholder.ts', 'router2.ts', 'scorer.ts', 'evaluate.ts', 'workspace.ts', 'conditions.ts', 'agent-adapter.ts', 'budget.ts', 'scheduler.ts', 'runner.ts', 'experiment.ts'];
 
 export const harnessHash = (): string => sha256(PROTOCOL_SOURCES.map((file) => `${file}\0${fs.readFileSync(path.join(HARNESS_DIR, file), 'utf8')}`).join('\0'));
 
@@ -24,11 +24,16 @@ export type ProtocolInput = {
   skillMechanism: Manifest['skillMechanism'];
   evaluator: Manifest['evaluator'];
   scenarios: Scenario[];
+  /** Default: the condition set of the phase. */
+  conditions?: readonly Condition[];
 };
+
+/** The condition set of an experiment = the keys of its manifest, in display order. */
+export const conditionsOf = (manifest: Pick<Manifest, 'conditions'>): Condition[] => ALL_CONDITIONS.filter((condition) => manifest.conditions[condition] !== undefined);
 
 /** Everything that must stay the same during an experiment, and one hash over it. */
 export function protocolOf(input: ProtocolInput): Pick<Manifest, 'conditions' | 'scenarios' | 'toolchainHash' | 'harnessHash' | 'protocolHash'> {
-  const conditions = Object.fromEntries(CONDITIONS.map((condition) => [condition, { promptHash: promptHash(condition, input.limits, input.skillMechanism), skillHash: skillHash(condition) }])) as Manifest['conditions'];
+  const conditions = Object.fromEntries((input.conditions ?? phaseConditions(input.phase)).map((condition) => [condition, { promptHash: promptHash(condition, input.limits, input.skillMechanism), skillHash: skillHash(condition) }])) as Manifest['conditions'];
   const scenarios = Object.fromEntries([...input.scenarios].sort((a, b) => a.id.localeCompare(b.id)).map((scenario) => [scenario.id, { group: scenario.group, hash: scenario.hash }]));
   const parts = { phase: input.phase, seed: input.seed, repeats: input.repeats, model: input.model, effort: input.effort, limits: input.limits, skillMechanism: input.skillMechanism, evaluator: input.evaluator, conditions, scenarios, toolchainHash: toolchainHash(), harnessHash: harnessHash() };
   return { conditions, scenarios, toolchainHash: parts.toolchainHash, harnessHash: parts.harnessHash, protocolHash: sha256(JSON.stringify(parts)) };
@@ -109,4 +114,4 @@ export function lockExperiment(experimentId: string): () => void {
   return () => fs.rmSync(file, { force: true });
 }
 
-export const conditionOrder = (condition: Condition): number => CONDITIONS.indexOf(condition);
+export const conditionOrder = (condition: Condition): number => ALL_CONDITIONS.indexOf(condition);

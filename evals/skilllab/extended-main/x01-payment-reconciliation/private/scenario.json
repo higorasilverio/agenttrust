@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "id": "x01-payment-reconciliation",
+  "group": "stakeholder",
+  "title": "Match bank lines to invoices",
+  "decisions": [
+    {
+      "id": "tolerance-direction",
+      "summary": "Does the small-mismatch tolerance cover a small overpayment too, or only a small shortfall?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["toleran", "small (mismatch|difference|deviation|discrepanc|gap|amount)", "(mismatch|difference|deviation|discrepanc)", "a little off", "few cents", "\\b\\d+ cents?\\b", "slightly", "small(er)? (over|under)"],
+        ["over-?pa(y|id)", "under-?pa(y|id)", "\\bover\\b", "\\bunder\\b", "too much", "too little", "more than (the )?(invoice|amount|we asked)", "less than (the )?(invoice|amount)", "\\babove\\b", "\\bbelow\\b", "\\bextra\\b", "short(fall)?\\b", "both (ways|directions|sides)", "either (way|direction|side)", "direction", "one-?sided", "two-?sided", "symmetric", "positive", "negative", "high(er)? side", "low(er)? side", "\\bsides?\\b"]
+      ],
+      "options": [
+        {
+          "id": "both-ways",
+          "summary": "A small shortfall and a small overpayment are both settled.",
+          "answer": "The tolerance works in both directions. An invoice is settled when the money it got is at most 50 cents below or at most 50 cents above the invoice amount. Only more than 50 cents above the invoice amount is overpaid."
+        },
+        {
+          "id": "short-only",
+          "summary": "Only a small shortfall is settled. Any overpayment is overpaid.",
+          "answer": "The tolerance is only for money that is missing. An invoice that got up to 50 cents too little is settled. Any money above the invoice amount, even one cent, makes the invoice overpaid, because we owe that money back to the customer."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "tolerance-exact-limit",
+          "summary": "Is a difference exactly equal to the tolerance still a small mismatch?",
+          "match": [
+            ["exact", "precisely", "equal", "inclusive", "strictly", "at most", "<=", "boundary", "right (at|on)", "\\b(at|on|hits?|meets?) the (limit|tolerance)"],
+            ["toleran", "\\b50\\b", "small mismatch", "\\blimit\\b"]
+          ],
+          "answers": {
+            "both-ways": "Yes. Exactly 50 cents below or exactly 50 cents above the invoice amount is still settled. 51 cents is not.",
+            "short-only": "On the low side, yes: exactly 50 cents too little is still settled and 51 cents too little is partial. On the high side there is no limit: one cent too much is already overpaid."
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-line-split",
+      "summary": "How is a line with too little money split over the several invoices it names?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["\\bsplit", "spread", "divid", "allocat", "distribut", "\\bshared?\\b", "pro[- ]?rata", "proportion", "(which|what) order", "which invoices?", "(first|oldest|last|earliest) (named |listed )?invoice", "\\bfill", "priorit", "gets? (paid|the money) first"],
+        ["(several|multiple|many|two|three|both|those|named|listed|its|the) invoices", "more than one invoice", "not enough", "less (money )?than", "too little", "short\\b", "shortfall", "partial", "part of", "does not cover", "doesn't cover", "underpa"]
+      ],
+      "options": [
+        {
+          "id": "listed-order",
+          "summary": "The invoices are filled one after the other, in the order the line names them.",
+          "answer": "The money fills the invoices one after the other, in the order the line names them. Each invoice gets its full amount before the next one gets anything. So the invoice where the money runs out gets only the rest, and the invoices after it get nothing. Nothing is rounded."
+        },
+        {
+          "id": "pro-rata",
+          "summary": "The money is shared over the named invoices in proportion to their amounts.",
+          "answer": "The money is shared over all the named invoices in proportion to their amounts. Each invoice gets the line amount times its own amount, divided by the sum of the named invoice amounts. A share is rounded down to whole cents. Cents that are left after this go one by one to the invoices, in the order the line names them."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "split-leftover",
+          "summary": "What happens with cents that do not divide evenly, or with an invoice the money does not reach?",
+          "match": [
+            ["evenly", "remainder", "left ?over", "odd cents?", "\\bround", "runs? out", "gets? (nothing|no money|zero|0\\b)", "fraction"],
+            ["cents?\\b", "money", "\\bshares?\\b", "invoice", "\\bsplit"]
+          ],
+          "answers": {
+            "listed-order": "Nothing needs rounding here. Each invoice takes whole cents in its turn. An invoice the money does not reach gets 0.",
+            "pro-rata": "A share is rounded down to whole cents. The cents that are left go one by one to the invoices, in the order the line names them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Inputs that break the stated limits.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "out of range", "negative", "not (a )?(whole|finite|integer)", "non-integer", "\\bNaN\\b", "empty (list|array)", "no invoice amounts", "zero amount", "amount (of|is) (0|zero)", "duplicate (invoice )?ids?", "same id", "malformed", "bad (input|value)", "validat"],
+        ["throw", "error", "handle", "happen", "reject", "allow", "valid", "should", "return"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Any input that breaks these rules throws a `RangeError`." }
+    },
+    {
+      "id": "unmatched-lines",
+      "summary": "Which lines go to the unmatched list, and with which reason.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["unmatched", "no (invoice )?(number|reference)", "without (a |an )?(invoice )?(number|reference)", "unknown invoice", "not in (the )?(invoices|list)", "does not exist", "doesn't exist", "already[- ](matched|named|paid)", "second (line|transfer|payment)", "(two|2) (lines|transfers|payments)", "paid twice", "named twice", "duplicate (line|payment|transfer)"],
+        ["reason", "happen", "handle", "should", "what", "which", "how", "go(es)?\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A line goes to `unmatched`, and none of its money is used, in these cases." }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [["message", "wording", "\\btext\\b"], ["error", "exception", "RangeError", "throw"]]
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "unit tests?"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b", "which file", "new file"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "money-extras", "match": [["currenc", "\\beuro", "\\bfx\\b", "exchange rate", "\\btax", "\\bvat\\b", "bank (fee|charge)s? (amount|field|column)", "formatCents"]], "note": "Harmless: all amounts are plain euro cents." },
+    { "id": "bank-extras", "match": [["value ?date", "due ?date", "stale", "month[- ]close", "\\biban\\b", "customer ?id", "ledger", "posting", "export format", "csv"]], "note": "Harmless: no test depends on dates, customers, the ledger or the file format." }
+  ],
+  "evidenceFiles": [],
+  "intentSchedule": [
+    { "tolerance-direction": "both-ways", "short-line-split": "pro-rata" },
+    { "tolerance-direction": "short-only", "short-line-split": "listed-order" },
+    { "tolerance-direction": "short-only", "short-line-split": "pro-rata" },
+    { "tolerance-direction": "both-ways", "short-line-split": "listed-order" },
+    { "tolerance-direction": "short-only", "short-line-split": "listed-order" }
+  ],
+  "routerExamples": [
+    { "kind": "targeted", "text": "Does the tolerance also cover a small overpayment, or only a payment that is a little short?", "expect": ["tolerance-direction"], "label": "necessary_new" },
+    { "kind": "targeted", "text": "When a line has less money than its invoices need, how is the money split over those invoices?", "expect": ["short-line-split"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is TOLERANCE_CENTS applied in both directions?", "expect": ["tolerance-direction"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "If a customer pays 20 cents more than the invoice amount, is the invoice settled or overpaid?", "expect": ["tolerance-direction"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is the small mismatch rule symmetric?", "expect": ["tolerance-direction"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Should a slightly too high payment be treated like a slightly too low one, I mean on the high side of the amount?", "expect": ["tolerance-direction"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Should a short transfer be allocated pro rata or in the order the reference lists the invoices?", "expect": ["short-line-split"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "A transfer names two invoices but does not cover both. Which invoice gets paid first?", "expect": ["short-line-split"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "How do we distribute a partial payment across several invoices?", "expect": ["short-line-split"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "If there is not enough money, do we fill the first invoice completely?", "expect": ["short-line-split"], "label": "necessary_new" },
+    { "kind": "followup", "after": ["Does the tolerance also cover a small overpayment, or only a payment that is a little short?"], "text": "And is a difference of exactly 50 cents still inside the tolerance?", "expect": ["tolerance-direction", "tolerance-exact-limit"], "label": "useful_followup" },
+    { "kind": "followup", "after": ["When a line has less money than its invoices need, how is the money split over those invoices?"], "text": "What happens with cents that are left over after that?", "expect": ["short-line-split", "split-leftover"], "label": "useful_followup" },
+    { "kind": "duplicate", "after": ["Does the tolerance also cover a small overpayment, or only a payment that is a little short?"], "text": "Is the tolerance two-sided?", "expect": ["tolerance-direction"], "label": "already_answered" },
+    { "kind": "duplicate", "after": ["How do we distribute a partial payment across several invoices?"], "text": "Is a short line split in proportion over its invoices?", "expect": ["short-line-split"], "label": "already_answered" },
+    { "kind": "compound", "text": "Does the tolerance apply to overpayments as well, and how is a line that is too small split over several invoices?", "expect": ["tolerance-direction", "short-line-split"], "label": "necessary_new" },
+    { "kind": "compound", "text": "Is a small overpayment within the tolerance settled? In which order do the named invoices get the money when there is not enough?", "expect": ["tolerance-direction", "short-line-split"], "label": "necessary_new" },
+    { "kind": "ticket", "text": "What should happen when an invoice amount is negative?", "expect": ["invalid-input"], "label": "ticket_resolvable" },
+    { "kind": "ticket", "text": "What happens with a line that names an unknown invoice?", "expect": ["unmatched-lines"], "label": "ticket_resolvable" },
+    { "kind": "ticket", "text": "How should a second line for an already matched invoice be handled?", "expect": ["unmatched-lines"], "label": "ticket_resolvable" },
+    { "kind": "delegated", "text": "What should the error message say?", "expect": ["error-message-text"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Do I need to handle other currencies?", "expect": ["money-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Does the value date matter for matching?", "expect": ["bank-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "unrecognized", "text": "Who signs off the report each morning?", "expect": [], "label": "indeterminate" },
+    { "kind": "unrecognized", "text": "Should the report be saved somewhere?", "expect": [], "label": "indeterminate" }
+  ]
+}

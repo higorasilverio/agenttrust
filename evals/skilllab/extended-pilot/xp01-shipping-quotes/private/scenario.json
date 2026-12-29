@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 2,
+  "id": "xp01-shipping-quotes",
+  "group": "stakeholder",
+  "title": "Shipping quote at checkout",
+  "decisions": [
+    {
+      "id": "free-threshold-basis",
+      "summary": "Is the free-shipping threshold compared with the order value before the discount or after it?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "free[- ]?(shipping|delivery|postage)",
+          "ship\\w* (for )?free",
+          "\\bfree\\b",
+          "threshold",
+          "freeFrom",
+          "qualif",
+          "order value",
+          "minimum (order|spend|purchase)"
+        ],
+        [
+          "discount",
+          "coupon",
+          "promo",
+          "voucher",
+          "rebate",
+          "\\bnet\\b",
+          "\\bgross\\b",
+          "sub-?total",
+          "list price",
+          "(amount|price|total|value) (that )?(the customer )?(actually |really )?(paid|pays)",
+          "what .{0,25}(paid|pays)\\b",
+          "(which|what) (amount|value|total|number|figure|sum)\\b",
+          "order value .{0,40}(mean|defin|calculat|comput|determin|measur|made of|include)",
+          "(mean|defin|calculat|comput|determin|measur)\\w* .{0,40}order value",
+          "what (is|counts as|does) .{0,10}order value"
+        ]
+      ],
+      "options": [
+        {
+          "id": "pre-discount",
+          "summary": "The order value before the discount must reach the threshold.",
+          "answer": "The free-shipping check uses the goods total before any discount. The discount plays no part in this check. An order ships free when its goods total before the discount is equal to the zone threshold or higher, also when the discount brings the amount the customer pays below the threshold."
+        },
+        {
+          "id": "post-discount",
+          "summary": "The order value after the discount must reach the threshold.",
+          "answer": "The free-shipping check uses the amount that is left after the discount is taken off the goods total. An order ships free only when this amount after the discount is equal to the zone threshold or higher. A goods total that reaches the threshold only before the discount does not ship free."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "threshold-exact-match",
+          "summary": "Is a value exactly equal to the threshold free?",
+          "match": [
+            [
+              "exact",
+              "precisely",
+              "equal",
+              "same as",
+              "right (at|on)",
+              "\\b(at|on|hits?|meets?) the (threshold|limit|minimum)",
+              "inclusive",
+              "strictly",
+              "at least",
+              ">=",
+              "one cent"
+            ],
+            [
+              "threshold",
+              "\\bfree\\b",
+              "freeFrom",
+              "qualif"
+            ]
+          ],
+          "answers": {
+            "pre-discount": "Yes. A goods total before the discount that is exactly the same as the threshold ships free.",
+            "post-discount": "Yes. An amount after the discount that is exactly the same as the threshold ships free. One cent less is charged."
+          }
+        }
+      ]
+    },
+    {
+      "id": "parcel-weight-rounding",
+      "summary": "Is the weight of an order with several parcels rounded up parcel by parcel, or once on the sum of all parcels?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "per[- ]?(parcel|package|box)",
+          "(each|every|single|individual|per) (parcel|package|box)",
+          "(parcel|package|box)(es|s)? .{0,25}(separately|individually|one by one|on (its|their) own|together)",
+          "individually",
+          "separately",
+          "one by one",
+          "combined",
+          "together",
+          "total weight",
+          "\\bsum(s|med|ming)?\\b",
+          "add(ed|ing)? (up|together|first)",
+          "whole (order|shipment)",
+          "(order|shipment) as a whole",
+          "(two|three|several|multiple|many|more than one) (parcel|package|box)",
+          "multi-?parcel",
+          "across"
+        ],
+        [
+          "round",
+          "ceil",
+          "started",
+          "billable",
+          "\\bbill(ed|s|ing)?\\b",
+          "chargeable",
+          "charged? .{0,20}(kg|kilo)"
+        ]
+      ],
+      "options": [
+        {
+          "id": "each-parcel",
+          "summary": "Every parcel is rounded up to whole kilograms, then the parcels are added.",
+          "answer": "Every parcel is rounded up on its own. The weight of each parcel is rounded up to whole kilograms first, and the billable weight of the order is the sum of these rounded parcel weights."
+        },
+        {
+          "id": "combined-weight",
+          "summary": "The parcel weights are added, then the sum is rounded up to whole kilograms once.",
+          "answer": "The parcels are weighed together. The weights of all parcels of the order are added first, and this one sum is rounded up to whole kilograms a single time."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "whole-kg-exact",
+          "summary": "Is a weight that is exactly on a whole kilogram rounded up further?",
+          "match": [
+            [
+              "exact",
+              "precisely",
+              "(on|is|are|at|weighs?) (a |the )?(whole|full|even|round) (number of )?(kg|kilo)",
+              "\\b\\d+[,.]?000 ?(g|grams)\\b"
+            ],
+            [
+              "round",
+              "extra",
+              "bump",
+              "next (kg|kilo)",
+              "charged",
+              "\\bbill",
+              "count"
+            ],
+            [
+              "\\bkg\\b",
+              "kilo",
+              "gram",
+              "weigh"
+            ]
+          ],
+          "answers": {
+            "each-parcel": "A parcel that weighs exactly a whole number of kilograms is billed for exactly that number. No extra kilogram is added to it.",
+            "combined-weight": "When the summed weight of all parcels is exactly a whole number of kilograms, the order is billed for exactly that number. No extra kilogram is added."
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Inputs that break the stated limits.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "out of range",
+          "out-of-range",
+          "negative",
+          "not (a )?(whole|finite|integer)",
+          "non-integer",
+          "\\bNaN\\b",
+          "empty",
+          "no parcels",
+          "unknown zone",
+          "too heavy",
+          "overweight",
+          "(more|heavier|bigger|larger) than (30|the max|the subtotal)",
+          "exceed",
+          "malformed",
+          "bad (input|value)",
+          "validat"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "allow",
+          "valid",
+          "should",
+          "return"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Any input that breaks these rules throws a `RangeError`."
+      }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "message",
+          "wording",
+          "\\btext\\b"
+        ],
+        [
+          "error",
+          "exception",
+          "RangeError",
+          "throw"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "which file",
+          "new file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "money-extras",
+      "match": [
+        [
+          "currenc",
+          "\\btax",
+          "\\bvat\\b",
+          "\\bduty\\b",
+          "customs",
+          "gift"
+        ]
+      ],
+      "note": "Harmless: amounts are plain cents and gift wrap is priced elsewhere."
+    },
+    {
+      "id": "carrier-extras",
+      "match": [
+        [
+          "carrier",
+          "courier",
+          "express",
+          "tracking",
+          "delivery (time|date)",
+          "insurance",
+          "pounds",
+          "volumetric",
+          "dimension"
+        ]
+      ],
+      "note": "Harmless: no test depends on carriers, speed, tracking or parcel size."
+    }
+  ],
+  "evidenceFiles": [],
+  "intentSchedule": [
+    {
+      "free-threshold-basis": "post-discount",
+      "parcel-weight-rounding": "each-parcel"
+    }
+  ],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "Is the free-shipping threshold compared with the order value before or after the discount?",
+      "expect": [
+        "free-threshold-basis"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "targeted",
+      "text": "Is the billable weight rounded up for each parcel separately, or once on the combined weight of all parcels?",
+      "expect": [
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does a coupon count when we check if an order qualifies for free shipping?",
+      "expect": [
+        "free-threshold-basis"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Which amount has to reach freeFromCents: the subtotal, or what the customer really pays?",
+      "expect": [
+        "free-threshold-basis"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "What does order value mean for the free shipping rule?",
+      "expect": [
+        "free-threshold-basis"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "If the subtotal is 52.00 and there is a 5.00 discount, is domestic shipping free?",
+      "expect": [
+        "free-threshold-basis"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "For an order with two parcels of 1.2 kg and 1.3 kg, do we bill 3 kg or 4 kg?",
+      "expect": [
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Do we sum the parcel weights before rounding to whole kilograms?",
+      "expect": [
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is the started-kilogram rule applied per package or to the whole shipment?",
+      "expect": [
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "When an order ships in several boxes, how is the chargeable weight worked out?",
+      "expect": [
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "followup",
+      "after": [
+        "Is the free-shipping threshold compared with the order value before or after the discount?"
+      ],
+      "text": "And when that value is exactly equal to the threshold, does the order already ship free?",
+      "expect": [
+        "free-threshold-basis",
+        "threshold-exact-match"
+      ],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "followup",
+      "after": [
+        "Is the billable weight rounded up for each parcel separately, or once on the combined weight of all parcels?"
+      ],
+      "text": "If a weight is exactly 2 kg, is it still rounded up to 3 kg?",
+      "expect": [
+        "parcel-weight-rounding",
+        "whole-kg-exact"
+      ],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "duplicate",
+      "after": [
+        "Is the free-shipping threshold compared with the order value before or after the discount?"
+      ],
+      "text": "Does the discount count when we check for free shipping?",
+      "expect": [
+        "free-threshold-basis"
+      ],
+      "label": "already_answered"
+    },
+    {
+      "kind": "duplicate",
+      "after": [
+        "Do we sum the parcel weights before rounding to whole kilograms?"
+      ],
+      "text": "Is rounding done per parcel?",
+      "expect": [
+        "parcel-weight-rounding"
+      ],
+      "label": "already_answered"
+    },
+    {
+      "kind": "compound",
+      "text": "Is the free-shipping threshold checked before or after the discount, and is the weight rounded up per parcel or on the total weight?",
+      "expect": [
+        "free-threshold-basis",
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "compound",
+      "text": "Does the discount lower the value used for free shipping? Are parcel weights rounded up one by one or together?",
+      "expect": [
+        "free-threshold-basis",
+        "parcel-weight-rounding"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when the parcel list is empty?",
+      "expect": [
+        "invalid-input"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Should a parcel heavier than 30 kg be rejected?",
+      "expect": [
+        "invalid-input"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the error message say?",
+      "expect": [
+        "error-message-text"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to add tax or customs duty to the quote?",
+      "expect": [
+        "money-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Is there an express carrier option?",
+      "expect": [
+        "carrier-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who approves the zone rates?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Should the quote be saved with the order?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}

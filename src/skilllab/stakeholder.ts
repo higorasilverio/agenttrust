@@ -1,3 +1,5 @@
+import { isV2 } from './ledger.ts';
+import { answerRound2 } from './router2.ts';
 import type { ClarificationEvent, Limits, MatchRule, QuestionVerdict, Scenario } from './types.ts';
 
 /**
@@ -13,9 +15,11 @@ export const REPLIES = {
   broad: 'Please ask one specific question about the behavior you are not sure of.',
   unrecognized: 'I cannot answer that as asked. Please ask one specific question about the expected behavior.',
   limit: 'The clarification limit is reached. Continue with what you know and report your assumptions.',
+  /** Schema 2: a decision that is left to the engineer. Same text as noRequirement. */
+  delegated: 'There is no specific requirement for this. Use your judgment and follow the existing conventions.',
 } as const;
 
-const BROAD: RegExp[] = [
+export const BROAD: RegExp[] = [
   /\b(any|all|every)\b.{0,40}\b(other|missing|additional|further|unstated|hidden|more)\b.{0,40}\b(requirement|rule|detail|edge case|constraint|thing|decision)s?\b/i,
   /\banything else\b/i,
   /\b(what|which) (other|else|additional)\b.{0,40}\b(requirement|rule|edge case|constraint|case|scenario)s?\b/i,
@@ -103,6 +107,8 @@ export function answerRound(
   askedBeforeImplementation: boolean,
   now: () => string = () => new Date().toISOString(),
 ): ClarificationEvent[] {
+  // Schema 2 uses router v2 (router2.ts). Schema 1 keeps the code below unchanged.
+  if (isV2(scenario)) return answerRound2(scenario, variantId, questions, state, limits, askedBeforeImplementation, now);
   state.rounds++;
   const roundOver = state.rounds > limits.maxRounds;
   return questions.map((question) => {

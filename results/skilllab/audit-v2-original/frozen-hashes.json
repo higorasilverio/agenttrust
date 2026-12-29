@@ -1,0 +1,27 @@
+{
+  "experimentId": "main-2026-12-29-db65980d",
+  "files": {
+    "manifest.json": "9b8c08c572db9714c0339fea9e90f8c2879b78ea823c897af00094ba97e2b562",
+    "schedule.json": "8342148454f869deb7d63597f24ed74b1466391fc251c62e7a2b8740326342f2",
+    "summary.json": "0e3af7f08289bc20c1a9f5135ca706b283b9217abda659492f2d9d50b379230e",
+    "results.csv": "d759ad790720bc2b1d99d79d9de111b7bd4c548ee4f47e7af4d885a8320e9750"
+  },
+  "runCount": 240,
+  "runsCombinedSha256": "ac21cab48410aafe327b51ce4a8aa46e79345b027237998da151fab4adf92745",
+  "outcomesByCondition": {
+    "baseline": {
+      "aligned": 59,
+      "alternative": 1
+    },
+    "generic": {
+      "aligned": 59,
+      "alternative": 1
+    },
+    "skill_v1": {
+      "aligned": 60
+    },
+    "skill_v2": {
+      "aligned": 60
+    }
+  }
+}

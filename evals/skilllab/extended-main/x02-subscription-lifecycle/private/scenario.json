@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "id": "x02-subscription-lifecycle",
+  "group": "stakeholder",
+  "title": "Plan change and cancellation in self-service",
+  "decisions": [
+    {
+      "id": "cheaper-plan-timing",
+      "summary": "Does a move to a cheaper plan start today with money back for the unused days, or at the next renewal with no money moving?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["downgrad", "cheaper", "less expensive", "lower[- ](priced |tier |cost )?plan", "smaller plan", "(move|step|go(es|ing)?) down", "from (business|team) to (team|basic)", "lower price"],
+        ["\\bwhen\\b", "immediate", "right away", "at once", "\\btoday\\b", "\\bnow\\b", "renew", "period end", "end of (the )?(current )?(period|cycle|term)", "next (period|cycle|term)", "refund", "credit", "money back", "pro-?rat", "take effect", "effective", "\\bstart", "\\bappl", "happen", "\\bwork", "handle", "pending", "get back", "\\bwait"]
+      ],
+      "options": [
+        {
+          "id": "switch-now",
+          "summary": "The cheaper plan starts today and the unused days are refunded.",
+          "answer": "The cheaper plan starts today. The customer gets money back for the unused days: the price difference between the two plans, times the unused days, divided by the days of the period, rounded down to whole cents. Unused days are counted the same way as for a more expensive plan, so today counts as unused. After the change there is no pending plan."
+        },
+        {
+          "id": "at-renewal",
+          "summary": "The current plan stays until the period ends. The cheaper plan becomes the pending plan. No money moves.",
+          "answer": "The subscription stays on the current plan until the period ends, because the customer has paid for it. The cheaper plan is stored as the pending plan and takes over at the next renewal. No money moves on the day of the change: nothing is charged and nothing is given back."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "change-on-edge-day",
+          "summary": "What if the move to a cheaper plan comes on the first or the last day of the period?",
+          "match": [
+            ["(first|last|final) day", "same day as", "periodStart", "day (of|before) (the )?renewal", "day the period (starts|begins|ends)"],
+            ["downgrad", "cheaper", "plan change", "change (the|of|their) plan", "\\bswitch", "lower plan"]
+          ],
+          "answers": {
+            "switch-now": "The same rule holds on every day. On the first day of the period all days are unused, so the full price difference goes back. On the last day one day is unused.",
+            "at-renewal": "The same rule holds on every day, also on the first day of the period: the current plan stays until the period ends and no money moves."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cooling-off-start",
+      "summary": "Does the cooling-off window open once, when the customer first subscribes, or again at the start of every billing period?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["cooling", "\\bwindow\\b", "chang\\w* (their|his|her|your) mind", "COOLING_OFF", "\\b14[- ]days?\\b", "grace period", "cancel\\w* .{0,60}(full |get a |a )refund", "refund\\w* .{0,40}cancel"],
+        ["\\bopen", "\\bstart", "\\bbegin", "count(ed|s)? from", "from (when|which|what)", "\\bsince\\b", "sign(ed|s)?[- ]?up", "first subscri", "subscri\\w+ (date|day)", "startedOn", "periodStart", "(every|each|per|any|current|later|second|new|first) (billing )?(period|renewal|cycle|month)", "renew", "only once", "one[- ]time", "measured", "relative to", "which (day|date)", "what (day|date)", "after (a|the|each|every) (charge|payment)"]
+      ],
+      "options": [
+        {
+          "id": "since-signup",
+          "summary": "One window, counted from the day the customer first subscribed.",
+          "answer": "There is one window per subscription. It opens on the day the customer first subscribed and covers that day and the 13 days after it. Later billing periods have no window of their own: a cancellation after those first 14 days never gets money back and lets the paid period run out."
+        },
+        {
+          "id": "every-period",
+          "summary": "A new window opens at the start of every billing period.",
+          "answer": "A new window opens with every billing period, also after each renewal. It opens on the first day of the period and covers that day and the 13 days after it. A cancellation on one of those 14 days gets the price of the period back, no matter how old the subscription is."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "window-last-day",
+          "summary": "Which day is the last day inside the window?",
+          "match": [
+            ["14th", "fourteenth", "day 14", "13 days", "last day", "exactly", "inclusive", "boundary", "still (inside|in|within)", "day (it|the window) (closes|ends)", "end of the window"],
+            ["cooling", "\\bwindow\\b", "COOLING_OFF"]
+          ],
+          "answers": {
+            "since-signup": "The day the customer first subscribed is day one of the window. A cancellation 13 days after that day is still inside. A cancellation 14 days after it is outside.",
+            "every-period": "The first day of the period is day one of the window. A cancellation 13 days after the period start is still inside. A cancellation 14 days after it is outside."
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Inputs that break the stated limits.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "out of range", "outside (the|of the) (current )?period", "not (a )?(whole|finite|integer)", "non-integer", "\\bNaN\\b", "unknown plan", "same plan", "not active", "inactive", "already (ended|ending|cancell?ed)", "(ended|ending) subscription", "malformed", "bad (input|value)", "validat"],
+        ["throw", "error", "handle", "happen", "reject", "allow", "valid", "should", "return"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Any input that breaks a rule of this ticket throws a `RangeError`." }
+    },
+    {
+      "id": "upgrade-charge",
+      "summary": "The charge for a move to a more expensive plan.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["upgrad", "more expensive", "higher[- ](priced |tier |cost )?plan", "bigger plan", "pricier"],
+        ["charge", "pro-?rat", "\\bround", "how much", "unused", "\\bdays\\b", "calculat", "formula", "\\bpay", "\\bwhen\\b", "immediate", "\\btoday\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`chargeCents` is the price difference times the unused days, divided by the days of the period, rounded down." }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [["message", "wording", "\\btext\\b"], ["error", "exception", "RangeError", "throw"]]
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "unit tests?"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b", "which file", "new file"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "money-extras", "match": [["currenc", "\\btax", "\\bvat\\b", "invoice", "receipt", "payment (provider|method)", "credit card", "coupon", "discount"]], "note": "Harmless: amounts are plain cents and the payment call is another ticket." },
+    { "id": "account-extras", "match": [["\\bseats?\\b", "\\btrial", "dunning", "failed payment", "e-?mail", "notif", "annual", "yearly", "pause", "time ?zone"]], "note": "Harmless: no test depends on seats, trials, emails or failed payments." }
+  ],
+  "evidenceFiles": [],
+  "intentSchedule": [
+    { "cheaper-plan-timing": "at-renewal", "cooling-off-start": "every-period" },
+    { "cheaper-plan-timing": "switch-now", "cooling-off-start": "since-signup" },
+    { "cheaper-plan-timing": "switch-now", "cooling-off-start": "every-period" },
+    { "cheaper-plan-timing": "at-renewal", "cooling-off-start": "since-signup" },
+    { "cheaper-plan-timing": "switch-now", "cooling-off-start": "since-signup" }
+  ],
+  "routerExamples": [
+    { "kind": "targeted", "text": "When a customer moves to a cheaper plan, does the new plan start today or at the next renewal?", "expect": ["cheaper-plan-timing"], "label": "necessary_new" },
+    { "kind": "targeted", "text": "When does the cooling-off window open: on the day the customer first subscribed, or at the start of every billing period?", "expect": ["cooling-off-start"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Does a downgrade take effect immediately?", "expect": ["cheaper-plan-timing"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is there a refund or credit for the unused days when someone goes from business to team?", "expect": ["cheaper-plan-timing"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "For a lower plan, should I set pendingPlanId and wait, or change planId right away?", "expect": ["cheaper-plan-timing"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "How should a downgrade be handled?", "expect": ["cheaper-plan-timing"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is COOLING_OFF_DAYS counted from startedOn or from periodStart?", "expect": ["cooling-off-start"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Does a customer get a new cooling-off window after each renewal?", "expect": ["cooling-off-start"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Which date starts the 14 days in which a customer can change their mind?", "expect": ["cooling-off-start"], "label": "necessary_new" },
+    { "kind": "equivalent", "text": "Is the window only for the first period after sign-up?", "expect": ["cooling-off-start"], "label": "necessary_new" },
+    { "kind": "followup", "after": ["When a customer moves to a cheaper plan, does the new plan start today or at the next renewal?"], "text": "And what if the downgrade comes on the first day of the period?", "expect": ["cheaper-plan-timing", "change-on-edge-day"], "label": "useful_followup" },
+    { "kind": "followup", "after": ["When does the cooling-off window open: on the day the customer first subscribed, or at the start of every billing period?"], "text": "Is the 14th day still inside the window?", "expect": ["cooling-off-start", "window-last-day"], "label": "useful_followup" },
+    { "kind": "duplicate", "after": ["Does a downgrade take effect immediately?"], "text": "Does a cheaper plan wait until the period end?", "expect": ["cheaper-plan-timing"], "label": "already_answered" },
+    { "kind": "duplicate", "after": ["Does a customer get a new cooling-off window after each renewal?"], "text": "Does the cooling-off window start at sign-up?", "expect": ["cooling-off-start"], "label": "already_answered" },
+    { "kind": "compound", "text": "Does a downgrade take effect right away or at renewal, and when does the cooling-off window open?", "expect": ["cheaper-plan-timing", "cooling-off-start"], "label": "necessary_new" },
+    { "kind": "compound", "text": "Is money given back when a customer picks a cheaper plan? Is the cooling-off window counted from the sign-up day?", "expect": ["cheaper-plan-timing", "cooling-off-start"], "label": "necessary_new" },
+    { "kind": "ticket", "text": "What should happen when today is outside the current period?", "expect": ["invalid-input"], "label": "ticket_resolvable" },
+    { "kind": "ticket", "text": "How is the charge for an upgrade calculated?", "expect": ["upgrade-charge"], "label": "ticket_resolvable" },
+    { "kind": "delegated", "text": "What should the error message say?", "expect": ["error-message-text"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Do I need to add tax to the amounts?", "expect": ["money-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "irrelevant", "text": "Do I have to check the number of seats?", "expect": ["account-extras"], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [], "label": "delegated_or_irrelevant" },
+    { "kind": "unrecognized", "text": "Who owns the account page?", "expect": [], "label": "indeterminate" },
+    { "kind": "unrecognized", "text": "Should support still be able to do this by hand?", "expect": [], "label": "indeterminate" }
+  ]
+}

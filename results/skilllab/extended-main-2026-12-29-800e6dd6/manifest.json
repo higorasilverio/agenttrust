@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "extended-main-2026-12-29-800e6dd6",
+  "phase": "extended-main",
+  "createdAt": "2026-12-29T13:52:09.932Z",
+  "frozen": true,
+  "protocolVersion": 1,
+  "seed": 20261229,
+  "repeats": 5,
+  "model": "claude-sonnet-5-6",
+  "effort": null,
+  "limits": {
+    "maxQuestions": 3,
+    "maxRounds": 2,
+    "sessionBudgetUsd": 1.5,
+    "sessionTimeoutMs": 1200000,
+    "callTimeoutMs": 720000
+  },
+  "transport": "structured_output",
+  "skillMechanism": "native_project_skill",
+  "evaluator": "docker",
+  "conditions": {
+    "minimal": {
+      "promptHash": "256f2c8a8d8731de8fbab3cc5d315d7837fa0caa7abeb367ec9379d4bf1b9e24",
+      "skillHash": null
+    },
+    "baseline": {
+      "promptHash": "ecdb128ec5dd26546c4fb9a93017c58980cf58417231e6be4e88ed5aed998825",
+      "skillHash": null
+    },
+    "generic": {
+      "promptHash": "adce39ef130ec99a91c291a71ce140bf4b097dbbc8f82a2207eb3db88a2eefb9",
+      "skillHash": null
+    },
+    "skill_v2": {
+      "promptHash": "c229881acd478e46316d6ff95c1173c1611f0fae1932f6798f65ab71c28cb555",
+      "skillHash": "b805f843645782e596983f6c45cbbd47aefc83ab49581e9b71a3eacd8ba237ec"
+    }
+  },
+  "scenarios": {
+    "x01-payment-reconciliation": {
+      "group": "stakeholder",
+      "hash": "7506ff6716be6138bae045b307ff7664bfaa323790c9c61feff9c803a682b07d"
+    },
+    "x02-subscription-lifecycle": {
+      "group": "stakeholder",
+      "hash": "9d8404895516cf1176eee6a3af018223bcfec1a75e8f85179dc43e64c366caf4"
+    },
+    "x03-call-routing": {
+      "group": "stakeholder",
+      "hash": "e9406404feadcf123fa76f713485d7236ab4e66e334da5c8e813d04556efc7be"
+    },
+    "x04-event-processing": {
+      "group": "stakeholder",
+      "hash": "af7d973a31f18353d2f596c7dea68bec1f3a4ff210491ec263f644cfc10d0aaa"
+    },
+    "x05-authorization-change": {
+      "group": "mixed",
+      "hash": "ed5bfed4e50e38774909ffe0f93addf1d8c75c2a229129fd93b0e955bd4335c4"
+    },
+    "x06-legacy-integration": {
+      "group": "mixed",
+      "hash": "a3f2ccfe8f03bd14f8d91b88fe642f960abb932791af43717cfb083c3b615dfe"
+    },
+    "x07-api-pagination-cache": {
+      "group": "repository",
+      "hash": "86fd601faeb796f0e7c72a1011346a33c19ed1fa4b3b7b2433a393879e726c81"
+    },
+    "x08-order-billing-update": {
+      "group": "well_defined",
+      "hash": "a7376bf81dcb1bcc25a6c9bad58309845af0093c051b8188ed255cc2a01858ff"
+    }
+  },
+  "toolchainHash": "46346bb550c5a2b84b07f45a5d71a4487a6f43f408799bb4d4fe7ed4ea2ec5ed",
+  "harnessHash": "e5c001e2a0fa0d1566dc933808d229558256880c1022c0bdc8b186ce4efe0c01",
+  "protocolHash": "800e6dd6a5b0b6f832b454f86accbe2a8ddf0bccb031c7d8dd6182d7bb1d30a5",
+  "environment": {
+    "agent": "claude-code-cli",
+    "cliVersion": "2.1.358 (Claude Code)",
+    "tools": "Bash,Read,Write,Edit,Glob,Grep,Skill",
+    "allowedTools": "Bash(npm test:*) Bash(npm run test:*) Bash(npm run typecheck:*) Bash(npx vitest:*) Bash(npx tsc:*) Skill",
+    "permissionMode": "acceptEdits",
+    "settingSources": "project",
+    "bashSandbox": "enabled, no network, home folder not readable except the node install",
+    "node": "v24.23.0",
+    "platform": "darwin arm64",
+    "docker": "29.6.2",
+    "evalImage": "agenttrust-skilllab-eval:46346bb550c5",
+    "gitCommit": "0681c21cc2ee751e1883f32c7fc0de6f3b6fe441",
+    "gitDirty": "yes"
+  },
+  "notes": [
+    "intent schedule x01-payment-reconciliation: both-ways+pro-rata x1, short-only+listed-order x2, short-only+pro-rata x1, both-ways+listed-order x1",
+    "intent schedule x02-subscription-lifecycle: at-renewal+every-period x1, switch-now+since-signup x2, switch-now+every-period x1, at-renewal+since-signup x1",
+    "intent schedule x03-call-routing: user-wins+to-voicemail x1, site-wins+to-operator x2, user-wins+to-operator x1, site-wins+to-voicemail x1",
+    "intent schedule x04-event-processing: first-only+from-handled+starts-over x1, every-time+from-last-seen+stays-blocked x1, first-only+from-last-seen+stays-blocked x1, every-time+from-handled+stays-blocked x1, every-time+from-last-seen+starts-over x1",
+    "intent schedule x05-authorization-change: deny-passes-down+view-only x1, deny-stays+no-access x1, deny-passes-down+no-access x2, deny-stays+view-only x1",
+    "intent schedule x06-legacy-integration: keep-in-fallback+reject-batch x1, drop-and-report+skip-invalid x1, drop-and-report+reject-batch x1, keep-in-fallback+skip-invalid x2",
+    "intent schedule x07-api-pagination-cache: as-written x5",
+    "intent schedule x08-order-billing-update: as-written x5"
+  ]
+}

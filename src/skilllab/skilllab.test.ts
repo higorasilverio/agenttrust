@@ -227,7 +227,7 @@ test('compare: improvement, regression, tie, inconclusive and incompatible', () 
   assert.equal(status(set(['alternative', 'alternative', 'aligned', 'aligned'], good)), 'improvement');
   assert.equal(status(set(good, ['alternative', 'alternative', 'aligned', 'aligned'])), 'regression');
   assert.equal(status(set(good, good)), 'tie');
-  assert.equal(status(set(good, good, 'irrelevant')), 'regression'); // same alignment, many more unneeded questions
+  assert.equal(status(set(good, good, 'irrelevant')), 'tie'); // old verdicts (no router-v2 label) are known to be wrong (see the audit): they no longer trigger a regression. Label-based trigger: comparator.test.ts
   assert.equal(status(set(good, good.slice(0, 2))), 'inconclusive'); // missing data is not a pass
   const other = fakeExperiment('e2');
   other.manifest.model = 'another-model';
@@ -284,7 +284,8 @@ test('runner: ask, get the private answer through resume, implement, get graded 
   assert.ok(agent.calls[1]!.prompt.includes(pilot.decisions[0]!.answers!['per-line']!));
   assert.ok(!agent.calls[0]!.prompt.includes('per-line') && !fs.existsSync(path.join(agent.calls[0]!.cwd, 'private')));
   assert.ok(Math.abs(run.usage.costUsd! - 0.5) < 1e-9);
-  assert.deepEqual(run.timeline.map((item) => `${item.call}:${item.tool}:${item.target}`), ['1:Read:TICKET.md', '2:Edit:src/index.ts']);
+  // Marker entries (#ask, #final) are checked in extension.test.ts.
+  assert.deepEqual(run.timeline.filter((item) => !item.tool.startsWith('#')).map((item) => `${item.call}:${item.tool}:${item.target}`), ['1:Read:TICKET.md', '2:Edit:src/index.ts']);
   // The skill file is in the workspace for C, and the session is saved once.
   assert.equal(run.skill.assigned, true);
   assert.equal(loadRuns(testExperiment).runs.filter((saved) => saved.assignment.runId === run.assignment.runId).length, 1);

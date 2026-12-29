@@ -31,3 +31,13 @@ results/skilllab/test-*/
 # Per-run artifacts other than run.json are packed in runs-artifacts.tar.gz (one per experiment).
 results/skilllab/*/runs/*/*
 !results/skilllab/*/runs/*/run.json
+# Decision traces are packed in traces.tar.gz (one per overlay).
+results/skilllab/decision-trace-*/traces/
+# Extension runs: run.json files are inside runs-artifacts.tar.gz too (unpack there to rebuild reports).
+results/skilllab/extended-*/runs/
+# Rebuildable copies: `npm run skilllab:explorer`, `node src/skilllab/audit-cli.ts build`.
+results/skilllab/explorer/explorer-data.json
+results/skilllab/explorer/visuals/*pilot*
+results/skilllab/audit-v2-original/first-pass.json
+results/skilllab/audit-v2-original/questions-masked.jsonl
+evals/skilllab/audit/review-parts/

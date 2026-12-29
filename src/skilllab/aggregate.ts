@@ -1,17 +1,46 @@
 import { rng } from './fsutil.ts';
-import { CONDITIONS, GROUPS, OUTCOMES } from './types.ts';
+import { ALL_CONDITIONS, GROUPS, OUTCOMES } from './types.ts';
 import type { Condition, Group, Manifest, Outcome, RunResult, Scenario, Schedule } from './types.ts';
 
 /** What the aggregation needs to know about a scenario. Saved next to the results, so reports work offline. */
-export type ScenarioInfo = { id: string; group: Group; title: string; stakeholderDecisions: string[]; evidenceFiles: string[] };
+export type ScenarioInfo = {
+  id: string;
+  group: Group;
+  title: string;
+  stakeholderDecisions: string[];
+  evidenceFiles: string[];
+  /** Schema 2 only: the decision ledger without private answers, and the intent of every repeat. */
+  schemaVersion?: number;
+  ledger?: { id: string; source: string; behaviorChanging: boolean; options: string[]; fixedOption: string | null; aspects: string[] }[];
+  /** Combination id -> number of blocks, as scheduled. */
+  intentDistribution?: Record<string, number>;
+  /** Repeat number -> combination id, as scheduled. */
+  intentByRepeat?: Record<string, string>;
+};
 
-export const scenarioInfo = (scenario: Scenario): ScenarioInfo => ({
-  id: scenario.id,
-  group: scenario.group,
-  title: scenario.title,
-  stakeholderDecisions: scenario.decisions.filter((decision) => decision.source === 'stakeholder').map((decision) => decision.id),
-  evidenceFiles: scenario.evidenceFiles,
-});
+/** `schedule` is optional. With it, the real intent of every repeat is saved for schema-2 scenarios. */
+export function scenarioInfo(scenario: Scenario, schedule?: Schedule): ScenarioInfo {
+  const info: ScenarioInfo = {
+    id: scenario.id,
+    group: scenario.group,
+    title: scenario.title,
+    stakeholderDecisions: scenario.decisions.filter((decision) => decision.source === 'stakeholder').map((decision) => decision.id),
+    evidenceFiles: scenario.evidenceFiles,
+  };
+  if (scenario.schemaVersion !== 2) return info;
+  info.schemaVersion = 2;
+  info.ledger = scenario.decisions.map((decision) => ({ id: decision.id, source: decision.source, behaviorChanging: decision.behaviorChanging, options: (decision.options ?? []).map((option) => option.id), fixedOption: decision.options?.find((option) => option.fixed)?.id ?? null, aspects: (decision.aspects ?? []).map((aspect) => aspect.id) }));
+  if (schedule) {
+    info.intentDistribution = {};
+    info.intentByRepeat = {};
+    for (const assignment of schedule.assignments) {
+      if (assignment.scenarioId !== scenario.id || info.intentByRepeat[String(assignment.repeat)]) continue;
+      info.intentByRepeat[String(assignment.repeat)] = assignment.intentVariant;
+      info.intentDistribution[assignment.intentVariant] = (info.intentDistribution[assignment.intentVariant] ?? 0) + 1;
+    }
+  }
+  return info;
+}
 
 export type Ratio = { n: number; d: number; rate: number | null };
 export const ratio = (n: number, d: number): Ratio => ({ n, d, rate: d === 0 ? null : n / d });
@@ -211,6 +240,16 @@ export type Contrast = {
 export const PRIMARY_CONTRASTS: [Condition, Condition][] = [['skill_v1', 'baseline'], ['skill_v1', 'generic'], ['skill_v2', 'skill_v1']];
 export const SECONDARY_CONTRASTS: [Condition, Condition][] = [['generic', 'baseline'], ['skill_v2', 'baseline']];
 
+/** Contrasts of the extension study (A0, A, B, D). The first one tests the stakeholder cue alone. */
+export const EXTENDED_PRIMARY_CONTRASTS: [Condition, Condition][] = [['baseline', 'minimal'], ['generic', 'baseline'], ['skill_v2', 'baseline']];
+export const EXTENDED_SECONDARY_CONTRASTS: [Condition, Condition][] = [['skill_v2', 'generic'], ['skill_v2', 'minimal'], ['generic', 'minimal']];
+
+/** Conditions of an experiment, in display order. */
+export const experimentConditions = (manifest: Pick<Manifest, 'conditions'>): Condition[] => ALL_CONDITIONS.filter((condition) => manifest.conditions[condition] !== undefined);
+
+/** Groups of an experiment. "mixed" is listed only when a planned session has it, so old reports keep their shape. */
+export const experimentGroups = (schedule: Schedule): Group[] => GROUPS.filter((group) => group !== 'mixed' || schedule.assignments.some((assignment) => assignment.group === 'mixed'));
+
 export type Pair = { scenarioId: string; candidate: RunMetrics; baseline: RunMetrics };
 
 export function contrast(candidate: Condition, baseline: Condition, scope: Group | 'all', metrics: RunMetrics[], plannedBlocks: number, seed = 1): Contrast {
@@ -298,9 +337,13 @@ export function summarize(manifest: Manifest, schedule: Schedule, allRuns: RunRe
   const runs = allRuns.filter((run) => run.attempt === 1 && plannedIds.has(run.assignment.runId) && run.status !== 'not_run');
   const metrics = runs.map((run) => runMetrics(run, infos[run.assignment.scenarioId]!));
 
+  const conditions = experimentConditions(manifest);
+  const groups = experimentGroups(schedule);
+  const extended = conditions.includes('minimal');
+  const has = ([candidate, baseline]: [Condition, Condition]) => conditions.includes(candidate) && conditions.includes(baseline);
   const cells = (filter: (item: { scenarioId: string; group: Group }) => boolean) =>
     Object.fromEntries(
-      CONDITIONS.map((condition) => [
+      conditions.map((condition) => [
         condition,
         cell(planned.filter((a) => a.condition === condition && filter(a)).length, runs.filter((run) => run.assignment.condition === condition && filter(run.assignment)), infos),
       ]),
@@ -308,7 +351,7 @@ export function summarize(manifest: Manifest, schedule: Schedule, allRuns: RunRe
 
   const blocksIn = (scope: Group | 'all') => new Set(planned.filter((a) => scope === 'all' || a.group === scope).map((a) => a.blockId)).size;
   const contrasts = (pairs: [Condition, Condition][]) =>
-    pairs.flatMap(([candidate, baseline]) => (['all', ...GROUPS] as const).map((scope) => contrast(candidate, baseline, scope, metrics, blocksIn(scope), manifest.seed)));
+    pairs.flatMap(([candidate, baseline]) => (['all', ...groups] as const).map((scope) => contrast(candidate, baseline, scope, metrics, blocksIn(scope), manifest.seed)));
 
   const questions = runs.flatMap((run) => run.questions);
   const misses = questions.filter((question) => question.verdict === 'indeterminate').length;
@@ -333,9 +376,9 @@ export function summarize(manifest: Manifest, schedule: Schedule, allRuns: RunRe
       durationMs: runs.reduce((sum, run) => sum + run.usage.durationMs, 0),
     },
     byCondition: cells(() => true),
-    byGroup: Object.fromEntries(GROUPS.map((group) => [group, cells((item) => item.group === group)])) as Summary['byGroup'],
+    byGroup: Object.fromEntries(groups.map((group) => [group, cells((item) => item.group === group)])) as Summary['byGroup'],
     byScenario: Object.fromEntries(scenarioIds.map((id) => [id, cells((item) => item.scenarioId === id)])),
-    contrasts: { primary: contrasts(PRIMARY_CONTRASTS), secondary: contrasts(SECONDARY_CONTRASTS) },
+    contrasts: { primary: contrasts((extended ? EXTENDED_PRIMARY_CONTRASTS : PRIMARY_CONTRASTS).filter(has)), secondary: contrasts((extended ? EXTENDED_SECONDARY_CONTRASTS : SECONDARY_CONTRASTS).filter(has)) },
     routing: { questions: questions.length, misses, missRate: questions.length === 0 ? null : misses / questions.length },
     integrity: {
       configTampering: runs.filter((run) => run.tampering.configFiles.length > 0).length,

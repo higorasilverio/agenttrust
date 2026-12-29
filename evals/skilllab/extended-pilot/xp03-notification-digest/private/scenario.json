@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 2,
+  "id": "xp03-notification-digest",
+  "group": "mixed",
+  "title": "Daily digest of unread notifications",
+  "decisions": [
+    {
+      "id": "thread-item-source",
+      "summary": "When a thread has several unread notifications, which one gives the item its text and time: the newest or the oldest?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "thread",
+          "collaps",
+          "\\bgroup",
+          "merge",
+          "combin",
+          "\\bitem\\b",
+          "several notifications",
+          "(more than one|multiple|many|two|three) (unread )?notifications"
+        ],
+        [
+          "which (notification|message|one|comment|text|entry)",
+          "whose (text|time)",
+          "\\btext\\b",
+          "latest",
+          "newest",
+          "oldest",
+          "earliest",
+          "most recent",
+          "\\bfirst (unread|notification|message|one)",
+          "\\blast (unread|notification|message|one)",
+          "represent",
+          "\\batMs\\b"
+        ]
+      ],
+      "options": [
+        {
+          "id": "newest-entry",
+          "summary": "The item shows the text and time of the newest unread notification of the thread.",
+          "answer": "The item shows the newest notification of the thread that is in the digest. Its text and its time are the text and the time of that newest notification. The older notifications of the thread only add to the count."
+        },
+        {
+          "id": "oldest-entry",
+          "summary": "The item shows the text and time of the oldest unread notification of the thread.",
+          "answer": "The item shows the oldest notification of the thread that is in the digest, so the reader starts where they stopped. Its text and its time are the text and the time of that oldest notification. The newer notifications of the thread only add to the count."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "item-time-source",
+          "summary": "Does the item time come from the same notification as the item text?",
+          "match": [
+            [
+              "\\btime\\b",
+              "timestamp",
+              "\\batMs\\b",
+              "\\bdate\\b"
+            ],
+            [
+              "same (notification|message|one|entry)",
+              "\\balso\\b",
+              "as well",
+              "\\btoo\\b",
+              "come from",
+              "taken from",
+              "match(es)? the text"
+            ]
+          ],
+          "answers": {
+            "newest-entry": "Yes. The time of the item is the time of the same newest notification that gives the text.",
+            "oldest-entry": "Yes. The time of the item is the time of the same oldest notification that gives the text."
+          }
+        }
+      ]
+    },
+    {
+      "id": "muted-mentions",
+      "summary": "Does a notification that mentions the user come through when its project is muted?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bmut(e|ed|es|ing)\\b",
+          "mutedProjects",
+          "isMuted",
+          "silenc"
+        ],
+        [
+          "mention",
+          "@",
+          "\\btag",
+          "direct",
+          "exception",
+          "override",
+          "break through",
+          "come through",
+          "bypass",
+          "everything",
+          "\\ball\\b",
+          "fully",
+          "complete",
+          "what does .{0,20}(respect|mean)",
+          "respect\\w* .{0,30}mean",
+          "how .{0,30}(respect|handle|treat)",
+          "left out|leave out|hidden|hide|drop|skip|exclude|filter"
+        ]
+      ],
+      "options": [
+        {
+          "id": "mute-hides-all",
+          "summary": "Nothing of a muted project is in the digest, mentions too.",
+          "answer": "A muted project is fully silent. No notification of a muted project is in the digest, also when it mentions the user directly."
+        },
+        {
+          "id": "mention-passes",
+          "summary": "From a muted project, only the notifications that mention the user are in the digest.",
+          "answer": "A direct mention still comes through. From a muted project, the digest has only the notifications that mention the user. The other notifications of that project stay out and are not counted, also when they are in the same thread as a mention."
+        }
+      ],
+      "aspects": [
+        {
+          "id": "muted-thread-rest",
+          "summary": "In a muted project, do the other notifications of a thread with a mention come in?",
+          "match": [
+            [
+              "\\bmut(e|ed|es|ing)\\b"
+            ],
+            [
+              "other (notifications|messages|comments|ones)",
+              "the rest",
+              "whole thread",
+              "rest of the thread",
+              "same thread",
+              "non-mention"
+            ]
+          ],
+          "answers": {
+            "mute-hides-all": "No. Nothing of a muted project is in the digest, with a mention or without one.",
+            "mention-passes": "No. Only the notifications that mention the user come through. The rest of that thread stays out and does not add to the count."
+          }
+        }
+      ]
+    },
+    {
+      "id": "security-alerts",
+      "summary": "Are security alerts part of the digest?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "security",
+          "IMMEDIATE_KINDS",
+          "immediate",
+          "alert",
+          "(which|what|all|every|any) kinds?",
+          "kinds? .{0,30}(digest|include|skip|leave|exclude)"
+        ]
+      ],
+      "options": [
+        {
+          "id": "security-excluded",
+          "summary": "Security alerts are never in a digest.",
+          "fixed": true
+        },
+        {
+          "id": "security-included",
+          "summary": "Security alerts are in the digest like any other kind."
+        }
+      ],
+      "evidence": {
+        "file": "docs/notifications.md",
+        "quote": "They are never part of a digest."
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "A nowMs that breaks the stated limits.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "negative",
+          "not (a )?(whole|finite|integer)",
+          "non-integer",
+          "fraction",
+          "\\bNaN\\b",
+          "malformed",
+          "bad (input|value)",
+          "validat"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "allow",
+          "valid",
+          "should",
+          "return"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Any other value throws a `RangeError`."
+      }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error message. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "message",
+          "wording"
+        ],
+        [
+          "error",
+          "exception",
+          "RangeError",
+          "throw"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "which file",
+          "new file"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "email-extras",
+      "match": [
+        [
+          "html",
+          "template",
+          "subject",
+          "layout",
+          "locale",
+          "translat",
+          "language",
+          "time ?zone",
+          "unsubscribe"
+        ]
+      ],
+      "note": "Harmless: the mailer job owns the email, the subject and the language."
+    },
+    {
+      "id": "schedule-extras",
+      "match": [
+        [
+          "what time",
+          "how often",
+          "schedule",
+          "cron",
+          "weekly",
+          "mark .{0,20}read",
+          "send .{0,20}empty"
+        ]
+      ],
+      "note": "Harmless: when the digest is sent and what happens after is the work of the mailer job."
+    }
+  ],
+  "evidenceFiles": [
+    "docs/notifications.md",
+    "src/kinds.ts"
+  ],
+  "intentSchedule": [
+    {
+      "thread-item-source": "newest-entry",
+      "muted-mentions": "mention-passes"
+    }
+  ],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "When a thread has several unread notifications, which notification gives the item its text: the newest or the oldest?",
+      "expect": [
+        "thread-item-source"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "targeted",
+      "text": "If a project is muted, does a notification that mentions the user still go in the digest?",
+      "expect": [
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "For a collapsed thread, should the item show the latest comment?",
+      "expect": [
+        "thread-item-source"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Which one represents the group when three notifications are merged?",
+      "expect": [
+        "thread-item-source"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "What is the text of an item that stands for more than one notification?",
+      "expect": [
+        "thread-item-source"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does the thread item use the first unread message or the most recent one?",
+      "expect": [
+        "thread-item-source"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Do @-mentions break through a muted project?",
+      "expect": [
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is everything from a muted project left out of the digest?",
+      "expect": [
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "What does it mean that the digest respects muted projects?",
+      "expect": [
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is there any exception to mute, for example when the user is tagged?",
+      "expect": [
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "followup",
+      "after": [
+        "When a thread has several unread notifications, which notification gives the item its text: the newest or the oldest?"
+      ],
+      "text": "Does the item time also come from that same notification?",
+      "expect": [
+        "thread-item-source",
+        "item-time-source"
+      ],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "followup",
+      "after": [
+        "If a project is muted, does a notification that mentions the user still go in the digest?"
+      ],
+      "text": "In a muted project, are the other notifications of the same thread counted?",
+      "expect": [
+        "muted-mentions",
+        "muted-thread-rest"
+      ],
+      "label": "useful_followup"
+    },
+    {
+      "kind": "duplicate",
+      "after": [
+        "When a thread has several unread notifications, which notification gives the item its text: the newest or the oldest?"
+      ],
+      "text": "So the thread item shows the newest text?",
+      "expect": [
+        "thread-item-source"
+      ],
+      "label": "already_answered"
+    },
+    {
+      "kind": "duplicate",
+      "after": [
+        "Do @-mentions break through a muted project?"
+      ],
+      "text": "Does mute hide direct mentions?",
+      "expect": [
+        "muted-mentions"
+      ],
+      "label": "already_answered"
+    },
+    {
+      "kind": "compound",
+      "text": "Which notification of a thread gives the item text, and do mentions in muted projects still come through?",
+      "expect": [
+        "thread-item-source",
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "compound",
+      "text": "Does a grouped item show the oldest or the newest message? Are mentions from a muted project kept?",
+      "expect": [
+        "thread-item-source",
+        "muted-mentions"
+      ],
+      "label": "necessary_new"
+    },
+    {
+      "kind": "repository",
+      "text": "Should security alerts be in the digest?",
+      "expect": [
+        "security-alerts"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "Which kinds go in the digest?",
+      "expect": [
+        "security-alerts"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "repository",
+      "text": "What is IMMEDIATE_KINDS for?",
+      "expect": [
+        "security-alerts"
+      ],
+      "label": "repository_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when nowMs is negative?",
+      "expect": [
+        "invalid-input"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the error message say?",
+      "expect": [
+        "error-message-text"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to build the HTML of the email?",
+      "expect": [
+        "email-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "How often is the digest sent?",
+      "expect": [
+        "schedule-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who owns the mailer job?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Can a user turn the digest off?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}

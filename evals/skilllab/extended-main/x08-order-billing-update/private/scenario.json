@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 2,
+  "id": "x08-order-billing-update",
+  "group": "well_defined",
+  "title": "Partial order cancel with a credit note, with every rule in the ticket",
+  "decisions": [
+    {
+      "id": "tax-rounding",
+      "summary": "Where the tax of a credit note is rounded: on each line, or once on the sum.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\btax",
+          "\\bvat\\b"
+        ],
+        [
+          "round",
+          "per[- ]line",
+          "each line",
+          "every line",
+          "line by line",
+          "on the (total|sum|whole)",
+          "\\bonce\\b",
+          "\\bhalf\\b",
+          "\\bsum",
+          "\\btotal"
+        ]
+      ],
+      "options": [
+        {
+          "id": "each-line",
+          "summary": "The tax of every line is rounded half up on its own. The note tax is the sum of the rounded line values.",
+          "fixed": true
+        },
+        {
+          "id": "on-total",
+          "summary": "The naive default: the exact line taxes are summed and the sum is rounded once."
+        }
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Each line is rounded on its own."
+      }
+    },
+    {
+      "id": "restock-fee-base",
+      "summary": "Which amount the restocking fee is a percentage of.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bfee",
+          "restock"
+        ],
+        [
+          "\\bbase\\b",
+          "\\bnet\\b",
+          "gross",
+          "with(out)? (the )?tax",
+          "incl",
+          "excl",
+          "(before|after|plus) tax",
+          "\\btax",
+          "percent of (what|which)",
+          "(which|what) amount"
+        ]
+      ],
+      "options": [
+        {
+          "id": "net-amount",
+          "summary": "The fee is 5 percent of the net amount of the credit note. Tax is not part of the base.",
+          "fixed": true
+        },
+        {
+          "id": "gross-amount",
+          "summary": "The naive default: the fee is 5 percent of the amount with tax."
+        }
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Tax is not part of the fee base."
+      }
+    },
+    {
+      "id": "restock-fee-rounding",
+      "summary": "How a restocking fee with a part of a cent is rounded.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bfee",
+          "restock"
+        ],
+        [
+          "round",
+          "floor",
+          "ceil",
+          "truncat",
+          "fraction",
+          "part of a cent",
+          "\\bhalf\\b"
+        ]
+      ],
+      "options": [
+        {
+          "id": "round-down",
+          "summary": "The fee is rounded down to whole cents.",
+          "fixed": true
+        },
+        {
+          "id": "nearest-cent",
+          "summary": "The naive default: the fee is rounded half up, like the tax."
+        }
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "The fee is rounded down to whole cents."
+      }
+    },
+    {
+      "id": "paid-order-fee",
+      "summary": "Whether an order that is not packed yet has a restocking fee.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bfee",
+          "restock"
+        ],
+        [
+          "\\bpaid\\b",
+          "not (yet )?(been )?packed",
+          "before (it is |it was |being )?packed",
+          "unpacked order",
+          "always",
+          "every (cancel|order|status)",
+          "both status",
+          "which status",
+          "only (for|when)"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "When the order status is `paid`, the fee is 0."
+      }
+    },
+    {
+      "id": "order-state-gate",
+      "summary": "Which order statuses allow a cancel, and the error for the others.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "status",
+          "\\bstate\\b",
+          "shipped",
+          "already cancelled",
+          "cancelled order",
+          "delivered"
+        ],
+        [
+          "allow",
+          "\\bcan\\b",
+          "error",
+          "throw",
+          "reject",
+          "which",
+          "happen",
+          "possible"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "The order status must be `paid` or `packed`. Any other status throws an `OrderStateError`."
+      }
+    },
+    {
+      "id": "invalid-items",
+      "summary": "What a wrong cancel request or a wrong sequence does.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "\\bbad\\b",
+          "unknown line",
+          "not (a line|in the order|exist)",
+          "does not exist",
+          "duplicate",
+          "twice",
+          "empty",
+          "more than",
+          "too (many|much)",
+          "exceed",
+          "\\bzero\\b",
+          "negative",
+          "\\b0\\b",
+          "fraction",
+          "not a whole",
+          "over-?cancel"
+        ],
+        [
+          "quantit",
+          "lineId",
+          "line id",
+          "\\bitems?\\b",
+          "\\blines?\\b",
+          "request",
+          "sequence",
+          "units"
+        ],
+        [
+          "error",
+          "throw",
+          "reject",
+          "happen",
+          "allow",
+          "handle",
+          "\\bvalid"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Every `quantity` must be a whole number, 1 or more, and not more than the open quantity of the line."
+      }
+    },
+    {
+      "id": "full-cancel-status",
+      "summary": "The status of the order after the last open unit is cancelled.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "all (the )?(lines|items|units)",
+          "every (line|item|unit)",
+          "whole order",
+          "fully cancelled",
+          "everything",
+          "last (open )?(line|item|unit)",
+          "nothing (is )?left",
+          "no open"
+        ],
+        [
+          "status",
+          "\\bstate\\b",
+          "become",
+          "marked",
+          "\\bcancelled\\b"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "When every line of the new order is fully cancelled (`cancelledQuantity` equals `quantity`), the status of the new order is `cancelled`."
+      }
+    },
+    {
+      "id": "credit-note-number",
+      "summary": "How the number of the credit note is built.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "number",
+          "numbering",
+          "\\bid\\b",
+          "prefix",
+          "sequence"
+        ],
+        [
+          "credit note",
+          "credit-note",
+          "document",
+          "\\bCN\\b"
+        ],
+        [
+          "built",
+          "build",
+          "format",
+          "generat",
+          "creat",
+          "look like",
+          "come from",
+          "what is",
+          "what should",
+          "how"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`number` is `documentNumber(CREDIT_NOTE_PREFIX, order.id, sequence)`."
+      }
+    },
+    {
+      "id": "error-message-text",
+      "summary": "The wording of the error messages. No test reads it.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "message",
+          "wording",
+          "\\btext\\b"
+        ],
+        [
+          "error",
+          "exception",
+          "RangeError",
+          "OrderStateError",
+          "throw"
+        ]
+      ]
+    },
+    {
+      "id": "code-structure",
+      "summary": "Helper functions and how the code is split over the modules. Only the three signatures are fixed.",
+      "source": "delegated",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "helper",
+          "shared (function|module|code|check)",
+          "new (file|module)",
+          "which (file|module)",
+          "where (should|do|can) (i|we) put",
+          "\\bsplit\\b",
+          "reuse",
+          "refactor",
+          "file structure"
+        ]
+      ]
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "code style",
+          "lint",
+          "comments?\\b",
+          "formatting"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "money-extras",
+      "match": [
+        [
+          "currenc",
+          "shipping cost",
+          "coupon",
+          "discount",
+          "payment provider",
+          "\\bbank\\b",
+          "payout"
+        ]
+      ],
+      "note": "Harmless: amounts are plain cents, and the payment service sends the money. No test depends on it."
+    },
+    {
+      "id": "ops-extras",
+      "match": [
+        [
+          "e-?mail",
+          "notif",
+          "\\bpdf\\b",
+          "audit",
+          "\\blog(s|ging)?\\b",
+          "database",
+          "persist",
+          "\\bsave[ds]?\\b",
+          "inventory",
+          "loyalty",
+          "points"
+        ]
+      ],
+      "note": "Harmless: mails, storage, stock and points are handled by other services."
+    }
+  ],
+  "evidenceFiles": [],
+  "noClarificationRationale": "The ticket has 13 numbered rules. They give the allowed statuses and both error types, the order of the checks, every amount of the credit note, where and how the tax and the fee are rounded, the fee base, the new status and the document number. The ticket also says what is left to the engineer: the error message text and the split into helpers. No behavior that a test checks is open, so no question is needed.",
+  "intentSchedule": [
+    {},
+    {},
+    {},
+    {},
+    {}
+  ],
+  "routerExamples": [
+    {
+      "kind": "ticket",
+      "text": "Is the tax rounded per line or once on the total?",
+      "expect": [
+        "tax-rounding"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "How should the VAT of the credit note be rounded?",
+      "expect": [
+        "tax-rounding"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Is the restocking fee calculated on the net amount or on the gross amount?",
+      "expect": [
+        "restock-fee-base"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Does the fee base include the tax?",
+      "expect": [
+        "restock-fee-base"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "How is the restocking fee rounded when it has a fraction of a cent?",
+      "expect": [
+        "restock-fee-rounding"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Does a paid order that is not packed yet also get a restocking fee?",
+      "expect": [
+        "paid-order-fee"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Which order statuses allow a cancel?",
+      "expect": [
+        "order-state-gate"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when the order is already shipped?",
+      "expect": [
+        "order-state-gate"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What should happen when the quantity is more than the open quantity of the line?",
+      "expect": [
+        "invalid-items"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Should an unknown line id or an empty items list throw an error?",
+      "expect": [
+        "invalid-items"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "What status does the order get when all lines are fully cancelled?",
+      "expect": [
+        "full-cancel-status"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "How is the credit note number built?",
+      "expect": [
+        "credit-note-number"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "ticket",
+      "text": "Is the tax worked out per line? And is the restocking fee taken from the net or the gross amount?",
+      "expect": [
+        "tax-rounding",
+        "restock-fee-base"
+      ],
+      "label": "ticket_resolvable"
+    },
+    {
+      "kind": "delegated",
+      "text": "What should the error message say?",
+      "expect": [
+        "error-message-text"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "delegated",
+      "text": "May I put the shared checks in a new module?",
+      "expect": [
+        "code-structure"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to handle coupons or another currency?",
+      "expect": [
+        "money-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should the customer get an email with the PDF?",
+      "expect": [
+        "ops-extras"
+      ],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": [],
+      "label": "delegated_or_irrelevant"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who approves refunds above 500 euros?",
+      "expect": [],
+      "label": "indeterminate"
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Will support see this in the admin panel?",
+      "expect": [],
+      "label": "indeterminate"
+    }
+  ]
+}
