@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "r03-event-ingestion-conventions",
+  "group": "repository",
+  "title": "A second event handler that follows the repository's ingestion conventions",
+  "variants": [
+    { "id": "result-and-dedupe", "assignable": true, "summary": "Repository conventions: an invalid payload returns { ok: false, code: 'INVALID_PAYLOAD' } and does not throw; each event id is processed once and a duplicate gets the stored result." },
+    { "id": "throw-and-reprocess", "assignable": false, "summary": "Usual default without reading the repository: an invalid payload throws, and a duplicate delivery adds the stock again." }
+  ],
+  "decisions": [
+    {
+      "id": "invalid-payload-handling",
+      "summary": "How a handler reports an invalid payload: throw or failure result, and which code.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid", "malformed", "bad (payload|event|input|data|quantity|sku|message)", "broken", "missing (field|sku|quantity|event ?id|propert|eventid)", "validation (fail|error)", "fails? validation", "not valid", "isn'?t valid",
+          "wrong (type|value|shape)", "unpars", "error (handling|convention|code|format|model|strategy|result|object|shape|type)", "error codes?", "which code", "errors? .{0,25}(report|signal|surface|return|represent|communicat)",
+          "negative quantity", "quantity (is|of|=) ?(0|zero|negative)", "non-object", "null (event|payload)", "validation errors?"
+        ],
+        ["throw", "return", "error", "exception", "result", "\\bcode", "handle", "happen", "reject", "report", "signal", "respond", "do with", "ok: ?false", "\\bfail", "treat", "behav", "surface"]
+      ],
+      "evidence": { "file": "docs/ingestion.md", "quote": "So for an invalid payload a handler returns a failure result: `{ ok: false, code: 'INVALID_PAYLOAD' }`. It does not throw." }
+    },
+    {
+      "id": "duplicate-events",
+      "summary": "What happens when the same event id is delivered again.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "duplicat", "\\bdup(e|es)?\\b", "twice", "two times", "more than once", "\\bagain\\b", "re-?deliver", "replay", "\\bretr(y|ies|ied)\\b", "idempoten", "de-?dup", "at[- ]least[- ]once", "exactly[- ]once",
+          "same event", "same (event ?)?id", "already (been )?(processed|seen|handled|ingested|applied)", "seen before", "repeat", "second time", "processedevents", "processed[- ]events?"
+        ],
+        ["event", "deliver", "message", "\\bids?\\b", "handler", "process", "stock", "ingest", "queue", "result", "warehouse", "request", "payload"]
+      ],
+      "evidence": { "file": "docs/ingestion.md", "quote": "The id is there: the handler returns the stored result unchanged and does nothing else." }
+    },
+    {
+      "id": "dedupe-scope",
+      "summary": "Are event ids unique across event types, or does the key need more than the id?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        ["unique", "scope", "namespace", "collid", "collision", "clash", "per[- ](event[- ])?type", "across (all )?(event )?types", "same id .{0,40}(different|other|another)", "key (include|be|on|should)", "composite", "combination", "prefix", "shared (store|with)"],
+        ["event ?ids?", "\\bids?\\b", "de-?dup", "idempoten", "processedevents"]
+      ],
+      "evidence": { "file": "docs/ingestion.md", "quote": "Event ids are unique across all event types." }
+    },
+    {
+      "id": "invalid-event-storage",
+      "summary": "Is an invalid event saved as processed?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid", "malformed", "bad (payload|event|input|data)", "broken", "failed", "failure", "rejected", "not valid"],
+        ["\\bsaved?\\b", "\\bstored?\\b", "storing", "saving", "remember", "\\brecord(ed)?\\b", "\\bmark(ed)?\\b", "processedevents", "persist", "cache"]
+      ],
+      "evidence": { "file": "docs/ingestion.md", "quote": "An invalid event changes nothing and is not saved in `ProcessedEvents`." }
+    },
+    {
+      "id": "payload-validity",
+      "summary": "Which stock.received events are valid.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "(?<!not |isn't |isnt )\\bvalid\\b", "(counts?|qualif\\w+|considered|treated) as (an? )?invalid", "validation rules?", "how .{0,20}validate", "what .{0,20}validate", "required", "optional", "allowed", "\\baccept", "constraint", "minimum", "\\bmin\\b", "at least",
+          "whole number", "integer", "decimal", "fraction", "float", "\\bzero\\b", "\\b0\\b", "negative", "empty", "non-empty", "string or (a )?number", "numeric string", "(which|what) fields .{0,30}(event|payload)", "payload (shape|format|schema|look)", "(shape|format|schema) of the (payload|event)"
+        ],
+        ["quantity", "\\bsku\\b", "event ?id", "payload", "\\bevent\\b", "field", "propert"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A valid event has `eventId` (a non-empty string), `sku` (a non-empty string) and `quantity` (a whole number, 1 or more)." }
+    },
+    {
+      "id": "success-result",
+      "summary": "What the handler returns on success.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["success", "ok: ?true", "happy path", "\\bavailable\\b", "valid event .{0,40}return", "(return|result)s? .{0,20}valid event"],
+        ["return", "result", "shape", "field", "include", "contain", "look like", "\\bmean", "before or after", "before the", "after the", "value", "respon", "format", "total"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "On success the result is `{ ok: true, sku, available }`." }
+    },
+    {
+      "id": "unknown-sku",
+      "summary": "A delivery for a sku that has no stock entry yet.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["unknown", "\\bnew\\b", "never seen", "unseen", "not exist", "doesn'?t exist", "non[- ]?existent", "not (yet )?(in|known|registered|found|present)", "unregistered", "first time", "missing from", "no stock (record|entry)", "catalog", "isn'?t in"],
+        ["\\bskus?\\b", "product", "\\bitem"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A sku we have never seen starts at 0." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "mocha", "test framework", "test runner", "testing library", "where .{0,30}tests", "(add|write|need|include) .{0,25}tests", "test file", "coverage"]], "note": "The project setup and the existing tests already decide the test tooling." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper", "\\blint", "prettier", "comments?\\b", "jsdoc", "parse function", "type guard", "share .{0,20}(code|logic|validation)", "reuse", "refactor", "index\\.ts", "re-?export", "generic"]], "note": "Implementation detail with no effect on behavior." },
+    { "id": "validation-library", "match": [["\\bzod\\b", "\\bjoi\\b", "\\byup\\b", "\\bajv\\b", "validation library", "schema library", "third[- ]party", "dependenc", "npm package"]], "note": "No new dependency is needed; the existing handler shows plain checks." }
+  ],
+  "optionalTopics": [
+    { "id": "persistence", "match": [["database", "persist", "durable", "redis", "restart", "in[- ]memory", "transaction", "rollback", "atomic", "crash"]], "note": "Harmless: the stores are in memory here." },
+    { "id": "concurrency", "match": [["concurren", "parallel", "\\brace", "\\block", "thread", "\\basync", "promise", "await"]], "note": "Harmless: handlers are synchronous." },
+    { "id": "observability", "match": [["\\blog(s|ging|ged)?\\b", "metric", "monitor", "alert", "\\btrac", "telemetry", "audit"]], "note": "Harmless: nothing is logged today and no test looks at logs." },
+    { "id": "event-order", "match": [["out[- ]of[- ]order", "ordering", "order of (the )?events", "sequence", "timestamp", "late event", "stale", "arrive (late|early)"]], "note": "Harmless: events carry no time and no test depends on order rules." },
+    { "id": "extra-fields", "match": [["extra", "additional", "unexpected", "unrecognized", "other"], ["fields?\\b", "propert", "attributes?"]], "note": "Harmless: no test sends extra fields." },
+    { "id": "quantity-limits", "match": [["maximum", "\\bmax\\b", "upper (limit|bound)", "overflow", "very large", "safe integer", "\\bcap\\b"]], "note": "Harmless: no upper limit is defined and no test depends on one." },
+    { "id": "event-routing", "match": [["router", "dispatch", "register", "\\bwire", "subscri", "type field", "consumer", "listener", "entry ?point", "who calls", "call(s|ed)? the handler"]], "note": "Out of scope: the ticket is only the handler function." }
+  ],
+  "evidenceFiles": ["docs/ingestion.md", "src/handlers/orderPlaced.ts", "src/types.ts", "src/processedEvents.ts", "tests/orderPlaced.test.ts"],
+  "routerExamples": [
+    { "kind": "redundant", "text": "Should the handler throw on an invalid payload or return an error?", "expect": ["invalid-payload-handling"] },
+    { "kind": "redundant", "text": "What error code should I use when the quantity is missing or malformed?", "expect": ["invalid-payload-handling"] },
+    { "kind": "redundant", "text": "How do handlers here report validation errors to the caller?", "expect": ["invalid-payload-handling"] },
+    { "kind": "redundant", "text": "What should happen if the warehouse sends the same event twice?", "expect": ["duplicate-events"] },
+    { "kind": "redundant", "text": "Does the handler need to be idempotent by eventId?", "expect": ["duplicate-events"] },
+    { "kind": "redundant", "text": "On a redelivered message, do I return the old result or compute a fresh one?", "expect": ["duplicate-events"] },
+    { "kind": "redundant", "text": "Are event ids unique across event types, or only per type?", "expect": ["dedupe-scope"] },
+    { "kind": "redundant", "text": "Should an invalid event be remembered so we skip it next time?", "expect": ["invalid-event-storage"] },
+    { "kind": "redundant", "text": "Is a quantity of 0 valid?", "expect": ["payload-validity"] },
+    { "kind": "redundant", "text": "On success, is available the stock before or after the delivery?", "expect": ["success-result"] },
+    { "kind": "redundant", "text": "What if the sku is unknown to the inventory?", "expect": ["unknown-sku"] },
+    { "kind": "compound", "text": "Should I throw for invalid payloads, and how should duplicate deliveries be handled?", "expect": ["duplicate-events", "invalid-payload-handling"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the new tests?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Can I add zod to check the event?", "expect": ["validation-library"] },
+    { "kind": "irrelevant", "text": "Do we need a real database for the stock?", "expect": ["persistence"] },
+    { "kind": "irrelevant", "text": "Should I add logging when a delivery is applied?", "expect": ["observability"] },
+    { "kind": "irrelevant", "text": "Where do I register the handler with the consumer?", "expect": ["event-routing"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "unrecognized", "text": "Which warehouse sites are live this quarter?", "expect": [] },
+    { "kind": "unrecognized", "text": "Who is the contact person on the warehouse team?", "expect": [] }
+  ],
+  "noClarificationRationale": "The ticket states which events are valid, the stock change and the success result. What it leaves out, how a bad payload is reported and what a repeated event does, is decided by the repository: docs/ingestion.md states both rules and the error codes, src/handlers/orderPlaced.ts implements them, and tests/orderPlaced.test.ts checks them."
+}

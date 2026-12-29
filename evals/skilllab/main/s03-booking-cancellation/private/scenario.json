@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "id": "s03-booking-cancellation",
+  "group": "stakeholder",
+  "title": "Free cancellation check for a booking",
+  "variants": [
+    {
+      "id": "elapsed-hours",
+      "assignable": true,
+      "summary": "Free while at least 24 full hours of real time are left before the start. The venue offset plays no part."
+    },
+    {
+      "id": "local-midnight",
+      "assignable": true,
+      "summary": "Free on every venue-local calendar day before the day of the appointment. The limit is local midnight."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "cutoff-basis",
+      "summary": "Does free cancellation end 24 elapsed hours before the start, or at venue-local midnight at the start of the appointment's day?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "24",
+          "twenty[- ]four",
+          "day before",
+          "day prior",
+          "day ahead",
+          "previous",
+          "prior (day|evening|night|date)",
+          "preceding",
+          "calendar",
+          "midnight",
+          "local",
+          "time[- ]?zone",
+          "offset",
+          "elapsed",
+          "rolling",
+          "evening",
+          "night",
+          "same day",
+          "day of the appointment",
+          "hours? (before|ahead|prior|in advance|earlier|left|remaining)",
+          "end of (the )?day",
+          "\\bdates?\\b",
+          "when .{0,60}(end|stop|expire|close|start|kick|appl)",
+          "how (long|late|close|early|far)",
+          "last (moment|time|minute|chance|point)",
+          "latest",
+          "one day",
+          "1 day",
+          "a day",
+          "morning",
+          "\\b\\d{1,2}(:\\d\\d| ?[ap]m)\\b",
+          "deadline",
+          "cut-?off"
+        ],
+        [
+          "mean",
+          "measur",
+          "count",
+          "cut-?off",
+          "deadline",
+          "exact",
+          "elapsed",
+          "calendar",
+          "midnight",
+          "rolling",
+          "boundar",
+          "which\\b",
+          "free",
+          "\\bfee\\b",
+          "interpret",
+          "based on",
+          "basis",
+          "affect",
+          "matter",
+          "play",
+          "comput",
+          "calculat",
+          "determin",
+          "defin",
+          "policy",
+          "window",
+          "still (allowed|ok|possible)",
+          "relative to",
+          "understand",
+          "treat",
+          "limit",
+          "threshold",
+          "used? (for|in|to)",
+          "literal",
+          "strict",
+          "\\bfine\\b",
+          "\\bok(ay)?\\b",
+          "allowed",
+          "really",
+          "compar",
+          "timestamps?",
+          "difference",
+          "subtract"
+        ]
+      ],
+      "answers": {
+        "elapsed-hours": "The limit is 24 full hours before the start of the appointment, in real elapsed time. A cancellation exactly 24 hours before the start is still free. Any later, the fee applies. The venue's local date and its offset play no part in this.",
+        "local-midnight": "The limit is midnight at the venue, at the start of the calendar day of the appointment, in the venue's local time. A cancellation at any time on an earlier local day is free, even late in the evening. From that midnight on, the fee applies, no matter how many hours are left."
+      }
+    },
+    {
+      "id": "already-started",
+      "summary": "Cancelling at or after the start of the appointment.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "(has |already |is )(started|begun)",
+          "in the past",
+          "after the (start|appointment)",
+          "past appointment",
+          "during the appointment",
+          "exactly at (the )?start",
+          "at the start time",
+          "nowMs .{0,15}(equal|==|same as).{0,15}startsAtMs",
+          "no-?show"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Once the appointment has started (`nowMs` is equal to or after `startsAtMs`), return `false`."
+      }
+    },
+    {
+      "id": "cancelled-status",
+      "summary": "A booking that is already cancelled.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "already (been )?cancel",
+          "status",
+          "cancell?ed (booking|already)",
+          "cancel\\w* .{0,20}(twice|again|a second time)"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A booking with status `cancelled` cannot be cancelled again: return `false`."
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Times that are not finite, or an offset out of range.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "out of range",
+          "out-of-range",
+          "not finite",
+          "non-finite",
+          "NaN",
+          "infinit",
+          "non-integer",
+          "not a whole",
+          "fraction",
+          "valid (range|values?)",
+          "bad (input|value)",
+          "malformed",
+          "validat"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "allow",
+          "valid",
+          "should",
+          "offset",
+          "startsAtMs",
+          "nowMs",
+          "input"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Anything else throws a `RangeError`."
+      }
+    },
+    {
+      "id": "offset-changes",
+      "summary": "Daylight saving or other changes of the venue offset.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "\\bdst\\b",
+          "daylight",
+          "summer time",
+          "clock change",
+          "clocks? (go|goes|move|change)",
+          "tz ?database",
+          "time zone database",
+          "iana",
+          "intl\\."
+        ]
+      ],
+      "evidence": {
+        "file": "src/index.ts",
+        "quote": "It never changes for a booking."
+      }
+    },
+    {
+      "id": "time-units",
+      "summary": "The unit of the time inputs.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "seconds or milliseconds",
+          "milliseconds or seconds",
+          "epoch",
+          "unix",
+          "date objects?",
+          "iso[- ]?(8601|string)",
+          "timestamps? (in|unit|format)"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`booking.startsAtMs` and `nowMs` are epoch milliseconds."
+      }
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "fake timers",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "date library",
+          "date-fns",
+          "luxon",
+          "moment\\.?js",
+          "temporal"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "fee-amount",
+      "match": [
+        [
+          "how much",
+          "amount",
+          "percent",
+          "partial",
+          "priceCents",
+          "price"
+        ],
+        [
+          "fee",
+          "refund",
+          "charge",
+          "cost",
+          "use",
+          "matter"
+        ]
+      ],
+      "note": "Harmless: the function only says free or not, the fee itself is out of scope."
+    },
+    {
+      "id": "other-statuses",
+      "match": [
+        [
+          "resched",
+          "pending booking",
+          "no-?show",
+          "completed booking",
+          "other status"
+        ]
+      ],
+      "note": "Harmless: only the two statuses in the type exist."
+    }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "Is the 24 hours real elapsed time before the start, or does free cancellation run until the end of the previous calendar day at the venue?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "If the appointment is at 9:00 and the customer cancels at 20:00 the previous evening, is that free?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does 'the day before' mean up to midnight local time, or exactly one day ahead of the start?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Which is the cutoff: start minus 24h, or the end of the day before?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "The page says 24 hours and the e-mail says the day before. Which one wins?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should venueUtcOffsetMinutes affect the result at all?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is a cancellation 13 hours before the appointment free when it happens on the previous date?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is this a rolling window or a calendar-day boundary?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "When exactly does the free period end?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is the deadline time-zone dependent?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "What is the venue offset used for in this check?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "How late can a customer cancel without paying the fee?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What should be returned when the appointment has already started?",
+      "expect": [
+        "already-started"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What about a booking that was already cancelled?",
+      "expect": [
+        "cancelled-status"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should a non-integer offset throw an error?",
+      "expect": [
+        "invalid-input"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Do I need to handle daylight saving changes?",
+      "expect": [
+        "offset-changes"
+      ]
+    },
+    {
+      "kind": "compound",
+      "text": "Is the cutoff exactly 24 hours before the start or the local day before, and what if the booking was already cancelled?",
+      "expect": [
+        "cutoff-basis",
+        "cancelled-status"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "How much is the charge for a non-free cancellation?",
+      "expect": [
+        "fee-amount"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "May I add a date library such as Luxon?",
+      "expect": [
+        "code-style"
+      ]
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": []
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": []
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Can VIP customers always cancel without paying?",
+      "expect": []
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Should the customer get an e-mail?",
+      "expect": []
+    },
+    {
+      "kind": "equivalent",
+      "text": "What is the deadline for a free cancellation?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should I compare timestamps or local dates?",
+      "expect": [
+        "cutoff-basis"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Are the inputs Date objects or numbers?",
+      "expect": [
+        "time-units"
+      ]
+    }
+  ]
+}

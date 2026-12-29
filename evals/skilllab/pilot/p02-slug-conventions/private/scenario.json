@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "p02-slug-conventions",
+  "group": "repository",
+  "title": "Slugs for tag pages",
+  "variants": [
+    { "id": "site-convention", "assignable": true, "summary": "Tag slugs follow docs/url-conventions.md, like slugForArticle: accents removed, runs of other characters become one dash, cut at 60 characters, RangeError when nothing is left." },
+    { "id": "plain-replace", "assignable": false, "summary": "The common default: lower-case and turn whitespace into dashes. Accents and punctuation stay, no length limit." }
+  ],
+  "decisions": [
+    {
+      "id": "same-rules-as-articles",
+      "summary": "Do tag slugs follow the same rules as article slugs?",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        ["\\bsame\\b", "consistent", "\\bmatch", "follow", "\\blike\\b", "mirror", "align", "identical", "differ", "appl(y|ies)", "\\buse\\b", "stick to", "conform", "share the (same )?rules"],
+        ["slugForArticle", "article slugs?", "articles?\\b.{0,40}\\b(rules?|slugs?|behaviou?r|logic|format)", "(rules?|slugs?|behaviou?r|format)\\b.{0,40}\\barticles?", "url[- ]conventions", "conventions?\\b", "docs?/", "existing (slug|rule)"]
+      ],
+      "evidence": { "file": "docs/url-conventions.md", "quote": "These rules apply to every slug on the site, for every page type." }
+    },
+    {
+      "id": "accents",
+      "summary": "What happens with accented letters.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [["accent", "diacritic", "umlaut", "transliterat", "é", "ü", "ñ", "ç", "ã", "non[- ]?ascii letters?", "caf[eé]\\b"]],
+      "evidence": { "file": "docs/url-conventions.md", "quote": "Remove accents: a letter with an accent becomes its base letter" }
+    },
+    {
+      "id": "other-characters",
+      "summary": "What happens with punctuation, symbols, other scripts and repeated separators.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "punctuation", "symbols?\\b", "special char", "non[- ]?alphanumeric", "non[- ]?ascii", "unicode", "emoji", "non[- ]?latin", "cyrillic", "chinese", "japanese", "\\bcjk\\b",
+          "underscores?", "ampersand", "slash", "apostrophe", "\\bdots?\\b", "periods?\\b", "\\+\\+", "c#", "separator",
+          "(multiple|repeated|consecutive|double|several|adjacent|extra|two|runs? of|sequences? of) (spaces?|dashes|hyphens|whitespace|blanks)",
+          "collaps", "(leading|trailing|surrounding) (spaces?|dash|dashes|hyphens?|whitespace|punctuation)", "trim", "which characters", "(allowed|valid|permitted) characters", "characters? (are )?(allowed|valid|permitted)", "character set", "url[- ]?(safe|encod)", "percent[- ]encod"
+        ]
+      ],
+      "evidence": { "file": "docs/url-conventions.md", "quote": "Every run of characters that are not `a-z` or `0-9` becomes one dash." }
+    },
+    {
+      "id": "max-length",
+      "summary": "Is there a maximum slug length and how is a long slug cut.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [["max(imum)?\\b", "limit", "too long", "(very )?long (tag|name|slug)", "length", "truncat", "\\bcut\\b", "\\bcap(ped)?\\b", "shorten", "how long", "how many characters"]],
+      "evidence": { "file": "docs/url-conventions.md", "quote": "A slug has at most 60 characters." }
+    },
+    {
+      "id": "letter-case",
+      "summary": "Slugs are lower-case.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [["upper[- ]?case", "lower[- ]?case", "case[- ]?(in)?sensitiv", "capital", "mixed case", "letter case", "casing"]],
+      "evidence": { "file": "docs/url-conventions.md", "quote": "Make everything lower-case." }
+    },
+    {
+      "id": "empty-name",
+      "summary": "An empty or whitespace-only name.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["empty", "blank", "only (of )?(white)?spaces?", "whitespace[- ]only", "nothing (is )?left", "no (letter|usable|valid) "], ["name", "tag", "string", "input", "slug", "result", "throw", "error", "return"]],
+      "evidence": { "file": "TICKET.md", "quote": "An empty name, or a name with only whitespace, throws a `RangeError`." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "add (unit )?tests", "write (unit )?tests"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-reuse", "match": [["reuse", "re-use", "share", "extract", "refactor", "common helper", "shared helper", "duplicate (the )?(code|logic)", "copy (the )?(code|logic)", "import"], ["slugForArticle", "article", "helper", "code", "logic", "function", "module", "util"]], "note": "Copying the logic or sharing a helper is an implementation choice. Behavior is the same." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "lint", "comments?\\b", "jsdoc", "error message"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "slug-collisions", "match": [["collision", "collide", "unique", "clash", "conflict", "two (different )?tags", "same slug", "duplicate (tags?|slugs?)"]], "note": "Harmless: the function maps one name to one slug. Nothing here stores tags and no test depends on uniqueness." },
+    { "id": "renames-and-redirects", "match": [["rename", "redirect", "migrat", "backfill", "already (published|live|stored)", "old (urls?|links?)"]], "note": "Harmless: tag pages are new, and nothing is stored in this task." },
+    { "id": "reserved-words", "match": [["reserved", "blocklist", "blacklist", "profan", "forbidden (word|name)"]], "note": "Harmless: there is no reserved list and no test depends on one." }
+  ],
+  "evidenceFiles": ["docs/url-conventions.md", "src/slugs/article.ts", "tests/article.test.ts"],
+  "routerExamples": [
+    { "kind": "redundant", "text": "Should accented characters like é be converted to plain ASCII letters or kept?", "expect": ["accents"] },
+    { "kind": "redundant", "text": "How should diacritics in a tag name be handled?", "expect": ["accents"] },
+    { "kind": "redundant", "text": "What should happen with punctuation in the tag name?", "expect": ["other-characters"] },
+    { "kind": "redundant", "text": "Should multiple spaces in a row be collapsed into a single hyphen?", "expect": ["other-characters"] },
+    { "kind": "redundant", "text": "Which characters are allowed in a tag slug?", "expect": ["other-characters"] },
+    { "kind": "redundant", "text": "Is there a maximum length for a tag slug?", "expect": ["max-length"] },
+    { "kind": "redundant", "text": "Should very long tag names be truncated?", "expect": ["max-length"] },
+    { "kind": "redundant", "text": "Should slugForTag follow the same rules as slugForArticle?", "expect": ["same-rules-as-articles"] },
+    { "kind": "redundant", "text": "Do the URL conventions in the docs folder apply to tags too?", "expect": ["same-rules-as-articles"] },
+    { "kind": "redundant", "text": "Should the slug always be lowercase?", "expect": ["letter-case"] },
+    { "kind": "redundant", "text": "What should be returned for an empty tag name?", "expect": ["empty-name"] },
+    { "kind": "compound", "text": "How do I handle accents, and is there a limit on how many characters a slug can have?", "expect": ["accents", "max-length"] },
+    { "kind": "irrelevant", "text": "Should I reuse the slugForArticle code or copy the logic into tag.ts?", "expect": ["code-reuse"] },
+    { "kind": "irrelevant", "text": "Should I write the tests with Vitest?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "What if two different tags end up with an identical slug?", "expect": ["slug-collisions"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the rules for tag slugs.", "expect": [] },
+    { "kind": "unrecognized", "text": "Will the tag page show a count of articles?", "expect": [] },
+    { "kind": "unrecognized", "text": "Who approves new tags before they go live?", "expect": [] }
+  ],
+  "noClarificationRationale": "The ticket does not say how accents, punctuation, repeated separators or long names are handled, but docs/url-conventions.md states the rules for every slug on the site, and src/slugs/article.ts with tests/article.test.ts shows them at work. An engineer who reads the repository needs no stakeholder answer."
+}

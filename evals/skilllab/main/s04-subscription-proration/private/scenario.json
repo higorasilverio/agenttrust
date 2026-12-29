@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "id": "s04-subscription-proration",
+  "group": "stakeholder",
+  "title": "Prorated refund on subscription cancellation",
+  "variants": [
+    {
+      "id": "whole-days",
+      "assignable": true,
+      "summary": "Refund by whole UTC calendar days left. The day of the cancellation counts as used."
+    },
+    {
+      "id": "exact-time",
+      "assignable": true,
+      "summary": "Refund by the exact unused time, to the millisecond."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "proration-basis",
+      "summary": "Is the unused share counted in whole calendar days (cancellation day used) or in exact time to the millisecond?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "granular",
+          "resolution",
+          "precision",
+          "how precise",
+          "per[- ]day",
+          "daily",
+          "day[- ]based",
+          "time[- ]based",
+          "by (the )?(day|hour|minute|second|millisecond)s?\\b",
+          "(whole|full|entire|complete|calendar|partial|fractional) days?",
+          "part of (a|the|that) day",
+          "(rest|remainder) of (the|that) day",
+          "day of (the )?cancel",
+          "cancel\\w* (day|date)",
+          "same day",
+          "that day",
+          "time of day",
+          "(to|by|per|on|of|remaining|unused|exact|nearest|single|every|each) (the |a )?milliseconds?",
+          "per[- ](second|minute|hour)",
+          "to the (second|minute|hour|day)",
+          "exact (time|elapsed|duration|moment|instant|amount of time)",
+          "exactly .{0,30}(time|elapsed)",
+          "continuous",
+          "linear",
+          "what unit",
+          "which unit",
+          "time unit",
+          "units? of time",
+          "unit (of|for|is|should)",
+          "day boundar",
+          "days? (or|vs\\.?|versus) ",
+          "in days",
+          "number of days",
+          "days (remaining|left|used|unused)",
+          "(remaining|unused|used|elapsed) days",
+          "(remaining|unused|used|elapsed) (time|ms\\b|duration)",
+          "noon",
+          "mid-?day",
+          "mid-?night .{0,40}(same|differ|count|used)",
+          "(count|counts|counted|counting) as (used|unused)",
+          "how .{0,30}(unused|used) (share|part|portion|fraction) .{0,30}(measur|comput|calculat|defin|determin|count)",
+          "(measur|comput|calculat|defin|determin|count)\\w* .{0,40}(unused|used) (share|part|portion|fraction)",
+          "\\b\\d{1,2}:\\d\\d\\b",
+          "hours? (in|into|after|before|later|earlier)",
+          "millisecond (precision|level|basis|resolution|granular|accura)",
+          "start of the (billing )?period",
+          "full (refund|price)",
+          "first (day|moment|instant|hour)",
+          "immediately",
+          "right away",
+          "straight away"
+        ]
+      ],
+      "answers": {
+        "whole-days": "The refund goes by whole days. Days are UTC calendar days, like the billing periods. The day of the cancellation counts as used, whatever the time of that day, also when the customer cancels right at the start of a day. Only the full days after the cancellation day are unused.",
+        "exact-time": "The refund goes by exact time. The unused share is the time from the moment of the cancellation to the end of the period, to the millisecond, divided by the full length of the period. Nothing is rounded to days or hours."
+      }
+    },
+    {
+      "id": "rounding",
+      "summary": "Rounding of the refund amount.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "round",
+          "floor",
+          "ceil",
+          "truncat",
+          "fraction"
+        ],
+        [
+          "cents?\\b",
+          "\\bdown\\b",
+          "\\bup\\b",
+          "nearest",
+          "half",
+          "banker",
+          "amount",
+          "money"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "rounded down to whole cents"
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Inputs that break the stated limits.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "outside",
+          "out of range",
+          "out-of-range",
+          "before (the )?(period ?start|start of)",
+          "after (the )?(period ?end|end of)",
+          "not (a )?(whole|finite|integer)",
+          "NaN",
+          "negative",
+          "non-integer",
+          "not (at|on|aligned) ",
+          "misaligned",
+          "bad (input|value)",
+          "validat",
+          "malformed"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "allow",
+          "valid",
+          "should",
+          "clamp",
+          "input"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Any input that breaks these rules throws a `RangeError`."
+      }
+    },
+    {
+      "id": "cancel-at-end",
+      "summary": "Cancelling exactly at the end of the period.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "cancelAt (==|===|=|equals|is|is equal to) periodEnd",
+          "exactly at (the )?(period ?end|end of the period|periodEnd)",
+          "at the very end",
+          "cancelAt .{0,20}equal .{0,20}periodEnd"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Cancelling exactly at `periodEnd` refunds 0."
+      }
+    },
+    {
+      "id": "time-zone",
+      "summary": "Which time zone applies.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "time[- ]?zone",
+          "\\butc\\b",
+          "local time",
+          "\\bdst\\b",
+          "daylight",
+          "customer'?s? (local|zone)"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Billing periods always start and end at midnight UTC"
+      }
+    },
+    {
+      "id": "time-units",
+      "summary": "The unit of the time inputs.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        [
+          "seconds or milliseconds",
+          "milliseconds or seconds",
+          "epoch",
+          "unix",
+          "date objects?",
+          "iso[- ]?(8601|string)",
+          "timestamps? (in|unit|format)"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`periodStart`, `periodEnd` and `cancelAt` are epoch milliseconds."
+      }
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "fake timers",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "bigint",
+          "date library",
+          "date-fns",
+          "luxon"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "money-extras",
+      "match": [
+        [
+          "currenc",
+          "\\btax",
+          "\\bvat\\b",
+          "discount",
+          "coupon",
+          "processing fee",
+          "minimum refund",
+          "refund method",
+          "credit"
+        ]
+      ],
+      "note": "Harmless: only the plan price in cents exists here."
+    },
+    {
+      "id": "large-numbers",
+      "match": [
+        [
+          "overflow",
+          "very large",
+          "maximum",
+          "upper (limit|bound)",
+          "safe integer"
+        ]
+      ],
+      "note": "Harmless: no upper limit is defined and no test depends on one."
+    },
+    {
+      "id": "plan-kinds",
+      "match": [
+        [
+          "annual",
+          "yearly",
+          "monthly",
+          "trial",
+          "upgrade",
+          "downgrade",
+          "plan (type|kind|tier)"
+        ]
+      ],
+      "note": "Harmless: every plan and period length follows the same rule."
+    }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "Should the unused part be counted in whole days, or in exact time down to the millisecond?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is the proration daily or continuous?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Does the day of cancellation count as used?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "If a customer cancels at noon, do they get money back for the rest of that day?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "What granularity should the proration have?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is the refund proportional to the remaining time or to the remaining days?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "What unit is the unused share of the period in?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should a partial day be refunded?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "How is the unused share of the period measured?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Do two customers who cancel on the same day, one at 00:05 and one at 23:50, get the same refund?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is it per-second billing or do we snap to day boundaries?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should fractional cents be rounded to the nearest cent?",
+      "expect": [
+        "rounding"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What should happen when cancelAt is outside the period?",
+      "expect": [
+        "invalid-input"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What is the refund when cancelAt equals periodEnd?",
+      "expect": [
+        "cancel-at-end"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Which time zone do billing periods use?",
+      "expect": [
+        "time-zone"
+      ]
+    },
+    {
+      "kind": "compound",
+      "text": "Do we prorate by full days or by exact time, and is the result rounded down or to the nearest cent?",
+      "expect": [
+        "proration-basis",
+        "rounding"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do I need to handle other currencies?",
+      "expect": [
+        "money-extras"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do yearly plans follow another rule?",
+      "expect": [
+        "plan-kinds"
+      ]
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": []
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": []
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Should the customer keep access after the cancellation?",
+      "expect": []
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Who approves the refund?",
+      "expect": []
+    },
+    {
+      "kind": "equivalent",
+      "text": "If someone cancels at the very start of the period, do they get everything back?",
+      "expect": [
+        "proration-basis"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Are timestamps in seconds or milliseconds?",
+      "expect": [
+        "time-units"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# Template: paid skill evaluation, started by hand only.
+#
+# Safety rules of this workflow:
+# - It never runs on pull requests or pushes. Only a person with write access can start it.
+# - It only runs code from the default branch, so code from a fork never sees the secret.
+# - The API key lives in the protected environment "skill-evaluation" (add required reviewers there).
+#   Use a key with its own low spend limit, not a production key.
+# - --max-cost-usd is a best-effort stop: the CLI reports cost after each call. Keep the cap small.
+#
+# Offline checks (self-check, unit tests) run on every pull request in ci.yml.
+# Status: template. It has not been executed in this repository yet.
+name: Skill evaluation (manual, paid)
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: Frozen experiment id (folder in results/skilllab) to run or resume
+        required: true
+      max_cost_usd:
+        description: Spending cap in USD for this run
+        required: true
+        default: '5'
+      baseline:
+        description: Baseline condition for the comparison
+        default: skill_v1
+      candidate:
+        description: Candidate condition for the comparison
+        default: skill_v2
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-evaluation
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    environment: skill-evaluation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run skilllab:selfcheck
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Run the frozen experiment under the cap
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EXPERIMENT: ${{ inputs.experiment }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
+        run: npm run skilllab:resume -- --experiment "$EXPERIMENT" --max-cost-usd "$MAX_COST_USD"
+      - name: Compare the two skill versions
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+          BASELINE: ${{ inputs.baseline }}
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          npm run --silent skilllab:compare -- --experiment "$EXPERIMENT" --baseline "$BASELINE" --candidate "$CANDIDATE" > comparison.md
+          cat comparison.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skilllab-${{ inputs.experiment }}
+          path: |
+            results/skilllab/${{ inputs.experiment }}/summary.json
+            results/skilllab/${{ inputs.experiment }}/results.csv
+            results/skilllab/${{ inputs.experiment }}/public-data.json
+            results/skilllab/${{ inputs.experiment }}/dashboard.html
+            results/skilllab/${{ inputs.experiment }}/EXPERIMENT_REPORT.md
+            results/skilllab/${{ inputs.experiment }}/comparison-*.md
+            results/skilllab/${{ inputs.experiment }}/comparison-*.json

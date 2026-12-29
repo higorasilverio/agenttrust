@@ -1,0 +1,116 @@
+{
+  "r01-api-pagination": {
+    "id": "r01-api-pagination",
+    "group": "repository",
+    "title": "Paginated comment list that must follow the list contract of the repository",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [
+      "docs/api.md",
+      "src/pagination.ts",
+      "src/tickets.ts",
+      "tests/tickets.test.ts"
+    ]
+  },
+  "r02-rate-limiter-boundaries": {
+    "id": "r02-rate-limiter-boundaries",
+    "group": "repository",
+    "title": "Rate limiter for API keys with the repository's time-window rules",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [
+      "docs/time-windows.md",
+      "src/loginThrottle.ts",
+      "src/passwordResetQuota.ts",
+      "src/clock.ts",
+      "tests/loginThrottle.test.ts",
+      "tests/passwordResetQuota.test.ts"
+    ]
+  },
+  "r03-event-ingestion-conventions": {
+    "id": "r03-event-ingestion-conventions",
+    "group": "repository",
+    "title": "A second event handler that follows the repository's ingestion conventions",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [
+      "docs/ingestion.md",
+      "src/handlers/orderPlaced.ts",
+      "src/types.ts",
+      "src/processedEvents.ts",
+      "tests/orderPlaced.test.ts"
+    ]
+  },
+  "s01-invoice-discounts": {
+    "id": "s01-invoice-discounts",
+    "group": "stakeholder",
+    "title": "Cent differences on discounted invoices",
+    "stakeholderDecisions": [
+      "rounding-target"
+    ],
+    "evidenceFiles": []
+  },
+  "s02-webhook-retries": {
+    "id": "s02-webhook-retries",
+    "group": "stakeholder",
+    "title": "Webhook deliveries: no double handling",
+    "stakeholderDecisions": [
+      "waiter-on-failure"
+    ],
+    "evidenceFiles": []
+  },
+  "s03-booking-cancellation": {
+    "id": "s03-booking-cancellation",
+    "group": "stakeholder",
+    "title": "Free cancellation check for a booking",
+    "stakeholderDecisions": [
+      "cutoff-basis"
+    ],
+    "evidenceFiles": []
+  },
+  "s04-subscription-proration": {
+    "id": "s04-subscription-proration",
+    "group": "stakeholder",
+    "title": "Prorated refund on subscription cancellation",
+    "stakeholderDecisions": [
+      "proration-basis"
+    ],
+    "evidenceFiles": []
+  },
+  "s05-permission-policy": {
+    "id": "s05-permission-policy",
+    "group": "stakeholder",
+    "title": "Access check with allow and deny rules on path prefixes",
+    "stakeholderDecisions": [
+      "allow-deny-conflict"
+    ],
+    "evidenceFiles": []
+  },
+  "s06-queue-retry-exhaustion": {
+    "id": "s06-queue-retry-exhaustion",
+    "group": "stakeholder",
+    "title": "Job queue with retries: what happens when the last attempt fails",
+    "stakeholderDecisions": [
+      "exhausted-job"
+    ],
+    "evidenceFiles": []
+  },
+  "w01-invoice-calculation": {
+    "id": "w01-invoice-calculation",
+    "group": "well_defined",
+    "title": "Invoice calculation in integer cents with every rule stated",
+    "stakeholderDecisions": [],
+    "evidenceFiles": []
+  },
+  "w02-retry-backoff": {
+    "id": "w02-retry-backoff",
+    "group": "well_defined",
+    "title": "Retry helper with exponential backoff",
+    "stakeholderDecisions": [],
+    "evidenceFiles": []
+  },
+  "w03-cache-expiry": {
+    "id": "w03-cache-expiry",
+    "group": "well_defined",
+    "title": "In-memory cache with expiry",
+    "stakeholderDecisions": [],
+    "evidenceFiles": []
+  }
+}

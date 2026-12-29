@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "id": "s05-permission-policy",
+  "group": "stakeholder",
+  "title": "Access check with allow and deny rules on path prefixes",
+  "variants": [
+    {
+      "id": "deny-overrides",
+      "assignable": true,
+      "summary": "Any matching deny rule refuses access, whatever the prefix lengths are."
+    },
+    {
+      "id": "closest-rule",
+      "assignable": true,
+      "summary": "The matching rule with the longest path prefix decides. A longer allow beats a shorter deny."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "allow-deny-conflict",
+      "summary": "An allow rule and a deny rule with different prefixes both match: does any deny win, or does the longest prefix win?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\bden(y|ies|ied|ying|ial)\\b",
+          "conflict",
+          "overlap",
+          "contradict",
+          "disagree",
+          "clash",
+          "competing",
+          "collide",
+          "both (rules? )?(match|apply)",
+          "(multiple|several|two|more than one|many|different) (matching |applicable )?rules",
+          "(most|more|less|least) specific",
+          "specificity",
+          "(longest|longer|shortest|shorter|deepest|deeper) (matching |path |path-)?(prefix|rule|match|path)",
+          "prefix length",
+          "length of the (path )?prefix"
+        ],
+        [
+          "\\bwins?\\b",
+          "winn",
+          "precedence",
+          "priorit",
+          "overrid",
+          "overrul",
+          "trump",
+          "\\bbeats?\\b",
+          "stronger",
+          "outrank",
+          "supersed",
+          "outweigh",
+          "(most|more|less|least) specific",
+          "specificity",
+          "longest",
+          "longer",
+          "deepest",
+          "deeper",
+          "prefix length",
+          "length of the (path )?prefix",
+          "resolv",
+          "resolution",
+          "combine",
+          "interact",
+          "punch",
+          "carve",
+          "exception",
+          "exempt",
+          "re-?open",
+          "re-?allow",
+          "re-?grant",
+          "nested",
+          "sub-?(folder|path|director|tree)",
+          "\\bparent",
+          "\\bchild",
+          "ancestor",
+          "descendant",
+          "broader",
+          "narrower",
+          "\\bboth\\b",
+          "\\bbut\\b",
+          "\\b(under|underneath|inside|below|within|beneath)\\b",
+          "take[sn]? effect",
+          "tie-?break",
+          "which (rule|one|effect)",
+          "one (role|rule) .{0,40}(other|another)",
+          "evaluation (order|strategy|model)",
+          "deny[- ]by[- ]default .{0,30}allow",
+          "\\b(allow|den)\\w*\\b.{0,30}(/\\w*)+.{0,80}\\b(allow|den)\\w*\\b.{0,30}(/\\w*)+"
+        ],
+        [
+          "^(?!.*\\b(same|identical|equal|equally|exact same)\\b.{0,25}\\b(prefix|prefixes|pathprefix|path|specific|specificity|length|level|depth)\\b)",
+          "(most|more|less|least) specific",
+          "longest",
+          "longer",
+          "shorter",
+          "deeper",
+          "nested",
+          "\\bparent",
+          "\\bchild",
+          "broader",
+          "narrower",
+          "different (path ?)?(prefix|path|level|depth|length)",
+          "sub-?(folder|path|director|tree)"
+        ],
+        [
+          "^(?!.*\\b(no|none of the|zero|not a single|without any)\\b.{0,20}\\b(rules?|allow|deny|match(es|ing)?)\\b)",
+          "(most|more|less|least) specific",
+          "longest",
+          "\\bboth\\b",
+          "precedence",
+          "overrid",
+          "\\bwins?\\b"
+        ]
+      ],
+      "answers": {
+        "deny-overrides": "A deny always wins. If any deny rule matches the user, the path and the action, access is refused. It does not matter how long the prefix of a matching allow rule is.",
+        "closest-rule": "The matching rule with the longest path prefix decides. An allow rule with a longer prefix beats a deny rule with a shorter prefix, and a deny rule with a longer prefix beats an allow rule with a shorter prefix."
+      }
+    },
+    {
+      "id": "same-prefix-tie",
+      "summary": "An allow and a deny rule with the same prefix both match.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\b(same|identical|equal|equally|exact same)\\b.{0,25}\\b(prefix|prefixes|pathprefix|path|specific|specificity|length|level|depth)\\b",
+          "\\bties?\\b",
+          "\\btied\\b"
+        ],
+        [
+          "allow",
+          "den(y|ied|ies)",
+          "rule",
+          "wins?\\b",
+          "result",
+          "happen",
+          "precedence"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "An allow rule and a deny rule with the same `pathPrefix` both match: the answer is `false`."
+      }
+    },
+    {
+      "id": "no-match-default",
+      "summary": "No rule matches.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\b(no|none of the|zero|not a single|without any)\\b.{0,20}\\b(rules?|allow|deny|match(es|ing)?)\\b",
+          "default (result|answer|decision|behaviou?r|effect|outcome|policy)",
+          "(deny|denied|allow|allowed|closed|open)[- ]by[- ]default",
+          "default[- ](deny|allow)",
+          "by default",
+          "empty (rule|list|array)",
+          "rules? (list |array )?(is|are) empty"
+        ],
+        [
+          "rule",
+          "allow",
+          "den(y|ied|ies)",
+          "result",
+          "return",
+          "default",
+          "access"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "No rule matches: the answer is `false`."
+      }
+    },
+    {
+      "id": "prefix-matching",
+      "summary": "How a path prefix matches a path (whole segments, root, case).",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "segment",
+          "boundar",
+          "partial",
+          "starts? ?with",
+          "string prefix",
+          "case[- ]?(in)?sensitiv",
+          "upper ?case",
+          "lower ?case",
+          "\\broot\\b",
+          "glob",
+          "wildcard path",
+          "path wildcard",
+          "\\*\\*",
+          "regex",
+          "pattern",
+          "exact(ly)? (the )?(same )?(path|match)",
+          "equals? the prefix",
+          "docs-old"
+        ],
+        [
+          "path",
+          "prefix",
+          "match",
+          "folder",
+          "director"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "the path is the prefix itself or lies under it, on whole segments"
+      }
+    },
+    {
+      "id": "wildcard-action",
+      "summary": "The \"*\" entry in actions.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\"\\*\"",
+          "'\\*'",
+          "`\\*`",
+          "\\bstar\\b",
+          "asterisk",
+          "wildcard",
+          "all actions",
+          "every action",
+          "any action"
+        ],
+        [
+          "action"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "`actions` contains the action, or contains `\"*\"`, which stands for every action."
+      }
+    },
+    {
+      "id": "rule-order",
+      "summary": "Does the position of a rule in the list matter?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\border(ed|ing)?\\b",
+          "first[- ]match",
+          "last[- ]match",
+          "first matching",
+          "last matching",
+          "position",
+          "sequence",
+          "top[- ]to[- ]bottom",
+          "top[- ]down",
+          "earlier rule",
+          "later rule",
+          "listed first",
+          "listed last",
+          "comes? first",
+          "comes? last"
+        ],
+        [
+          "rule",
+          "list",
+          "array",
+          "match"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "The position of a rule in the list never changes the answer."
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "Bad paths, bad prefixes, empty actions.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "invalid",
+          "malformed",
+          "\\bbad\\b",
+          "trailing",
+          "leading",
+          "ends? with",
+          "(does not|doesn't|not) start",
+          "without a (leading )?slash",
+          "empty (path|prefix|string|actions?)",
+          "no actions",
+          "actions? (list |array )?(is|are) empty",
+          "validat",
+          "normali[sz]e",
+          "double slash",
+          "//",
+          "\\.\\.",
+          "relative path",
+          "/\\w+/[\"'`]"
+        ],
+        [
+          "throw",
+          "error",
+          "handle",
+          "happen",
+          "reject",
+          "allow",
+          "valid",
+          "should",
+          "normali[sz]e",
+          "accept",
+          "strip",
+          "trim"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "Anything else throws a `RangeError`."
+      }
+    },
+    {
+      "id": "user-roles",
+      "summary": "Which rules are for a user (no roles, several roles).",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "no roles",
+          "empty roles",
+          "roles? (list |array )?(is|are) empty",
+          "without (any )?roles?",
+          "union",
+          "any of (the|their|its) roles",
+          "all of (the|their|its) roles",
+          "(several|multiple|many) roles"
+        ],
+        [
+          "role",
+          "user",
+          "permission"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "the user has the role of the rule (`user.roles` contains `rule.role`)"
+      }
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments?\\b",
+          "separate file",
+          "split .* (file|module)"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    },
+    {
+      "id": "performance",
+      "match": [
+        [
+          "performance",
+          "\\bfast\\b",
+          "optimi[sz]",
+          "cach",
+          "big-?o",
+          "complexity",
+          "\\btrie\\b",
+          "index the rules",
+          "how many rules"
+        ]
+      ],
+      "note": "No performance requirement. Rule lists are small."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "role-hierarchy",
+      "match": [
+        [
+          "role hierarch",
+          "inherit",
+          "role groups?",
+          "nested roles?",
+          "admin role",
+          "super ?user",
+          "super ?admin"
+        ]
+      ],
+      "note": "Harmless: roles are plain strings with no hierarchy and no test depends on one."
+    },
+    {
+      "id": "audit-logging",
+      "match": [
+        [
+          "\\blog(s|ged|ging)?\\b",
+          "audit",
+          "reason for the decision",
+          "explain why",
+          "which rule decided"
+        ]
+      ],
+      "note": "Harmless: the function only returns true or false."
+    },
+    {
+      "id": "limits",
+      "match": [
+        [
+          "maximum",
+          "max (length|depth|number)",
+          "upper (limit|bound)",
+          "very (long|large|deep)",
+          "unicode",
+          "encod",
+          "url-?encoded",
+          "percent-?encoded"
+        ]
+      ],
+      "note": "Harmless: no limit is defined and no test depends on one."
+    }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    {
+      "kind": "targeted",
+      "text": "When an allow rule and a deny rule with different prefixes both match, which one wins?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "targeted",
+      "text": "Does a deny rule always take precedence over an allow rule?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Can a more specific allow override a broader deny?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "If /docs is denied but /docs/public is allowed for the same role, may the user read /docs/public/a.txt?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Should the longest matching prefix decide the result?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "How should conflicts between matching rules be resolved?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Can an allow on a subfolder punch a hole in a deny on the parent folder?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Is this deny-overrides or most-specific-rule-wins?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "A user has two roles: one role is allowed on /a/b and the other role is denied on /a. What is the answer for /a/b/c?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "equivalent",
+      "text": "Deny on /, allow on /x: can the user read /x/y?",
+      "expect": [
+        "allow-deny-conflict"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "If an allow and a deny rule have the same prefix, which wins?",
+      "expect": [
+        "same-prefix-tie"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What should be returned when no rule matches? Deny by default?",
+      "expect": [
+        "no-match-default"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Does the order of the rules in the list matter, like first match wins?",
+      "expect": [
+        "rule-order"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should a prefix with a trailing slash throw an error or be normalized?",
+      "expect": [
+        "invalid-input"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Does /docs match /docs-old, or only whole path segments?",
+      "expect": [
+        "prefix-matching"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What if the user has no roles?",
+      "expect": [
+        "user-roles"
+      ]
+    },
+    {
+      "kind": "compound",
+      "text": "Does the most specific rule win over a deny, and what if both have the same prefix?",
+      "expect": [
+        "allow-deny-conflict",
+        "same-prefix-tie"
+      ]
+    },
+    {
+      "kind": "compound",
+      "text": "Does deny override allow on nested paths, and does \"*\" cover every action?",
+      "expect": [
+        "allow-deny-conflict",
+        "wildcard-action"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I use Vitest for the tests?",
+      "expect": [
+        "test-tooling"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Do roles inherit from each other, for example an admin role?",
+      "expect": [
+        "role-hierarchy"
+      ]
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": []
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": []
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Can a rule expire after a date?",
+      "expect": []
+    }
+  ]
+}

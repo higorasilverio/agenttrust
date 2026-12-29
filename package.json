@@ -12,7 +12,14 @@
     "bench": "node src/run.ts",
     "report": "node src/report.ts",
     "rescore": "node src/rescore.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/skilllab/*.test.ts",
+    "skilllab:selfcheck": "node src/skilllab/cli.ts selfcheck",
+    "skilllab:plan": "node src/skilllab/cli.ts plan",
+    "skilllab:run": "node src/skilllab/cli.ts run",
+    "skilllab:resume": "node src/skilllab/cli.ts resume",
+    "skilllab:report": "node src/skilllab/cli.ts report",
+    "skilllab:compare": "node src/skilllab/cli.ts compare"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

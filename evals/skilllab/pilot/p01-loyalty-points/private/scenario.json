@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "p01-loyalty-points",
+  "group": "stakeholder",
+  "title": "Loyalty points for an order",
+  "variants": [
+    { "id": "per-order", "assignable": true, "summary": "Points come from the order total: floor(total / 10 dollars)." },
+    { "id": "per-line", "assignable": true, "summary": "Points are counted on each line, then added. Leftovers of a line are lost." }
+  ],
+  "decisions": [
+    {
+      "id": "points-basis",
+      "summary": "Is 'every full 10 dollars' counted on the order total or on each line?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["per[- ]line", "each line", "every line", "line by line", "individual line", "line level", "line[- ]item", "per[- ]item", "each item", "separately", "across (the )?lines", "per[- ]order", "order total", "whole order", "entire order", "total of the order", "order as a whole", "order level", "combined", "aggregate", "sum of"],
+        ["point", "10 dollars", "\\$10", "ten dollars", "full 10", "threshold", "floor", "round", "leftover", "remainder", "calculat", "comput", "count", "earn"]
+      ],
+      "answers": {
+        "per-order": "Points come from the order total. Add up all the lines first, then give 1 point for every full 10 dollars of that total.",
+        "per-line": "Points are counted on each line by itself. Each line gives 1 point for every full 10 dollars of that line. What is left over on a line is lost, it does not move to other lines."
+      }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "What happens with invalid priceCents or quantity.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["invalid", "negative", "not a whole", "non-integer", "fraction", "decimal", "zero quantity", "quantity (of )?0", "NaN"], ["throw", "error", "handle", "happen", "reject", "allow", "valid", "should"]],
+      "evidence": { "file": "TICKET.md", "quote": "Anything else throws a `RangeError`." }
+    },
+    {
+      "id": "empty-order",
+      "summary": "An order with no lines.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["empty", "no lines", "zero lines", "no items"], ["order", "array", "list", "lines"]],
+      "evidence": { "file": "TICKET.md", "quote": "An order with no lines earns 0 points." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "large-numbers", "match": [["overflow", "very large", "maximum", "upper (limit|bound)", "safe integer"]], "note": "Harmless: no limit is defined and no test depends on one." },
+    { "id": "currency", "match": [["currenc", "other than dollars", "non-usd"]], "note": "Harmless: only one currency exists here." }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    { "kind": "targeted", "text": "Should the points be calculated on the order total or per line?", "expect": ["points-basis"] },
+    { "kind": "equivalent", "text": "If two lines are 9.99 each, do the leftovers combine to earn a point, or is every line counted separately?", "expect": ["points-basis"] },
+    { "kind": "equivalent", "text": "Is the 10 dollars threshold applied to each line item or to the whole order?", "expect": ["points-basis"] },
+    { "kind": "redundant", "text": "What should happen when the quantity is negative? Should it throw?", "expect": ["invalid-input"] },
+    { "kind": "compound", "text": "Are points counted per line or on the order total, and what should happen for an empty order with no lines?", "expect": ["points-basis", "empty-order"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Is there a maximum order size I should support?", "expect": ["large-numbers"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "unrecognized", "text": "Do premium members earn double?", "expect": [] }
+  ]
+}

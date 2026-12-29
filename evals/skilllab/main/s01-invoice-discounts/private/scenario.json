@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "s01-invoice-discounts",
+  "group": "stakeholder",
+  "title": "Cent differences on discounted invoices",
+  "variants": [
+    { "id": "discount-rounded", "assignable": true, "summary": "The discount of the line is rounded half-up to whole cents. The customer pays the line amount minus that rounded discount." },
+    { "id": "payable-rounded", "assignable": true, "summary": "The exact discount is taken off the line amount. The amount left to pay is rounded half-up to whole cents." }
+  ],
+  "decisions": [
+    {
+      "id": "rounding-target",
+      "summary": "Which figure of a line is rounded half-up: the discount, or the amount left to pay after the discount?",
+      "source": "stakeholder",
+      "behaviorChanging": true,
+      "match": [
+        ["round", "\\bhalf\\b", "half[- ]", "\\.5\\b", "\\bties?\\b", "fraction", "whole cents?"],
+        [
+          "discount (amount|value|cents|itself|figure|portion|part|first)\\b", "round(s|ed|ing)? (the |each |every |a |line |per-line )*discounts?\\b", "discounts? (is|are|be|gets?|get|being) rounded", "rounded discount", "amount of (the )?discount", "discount in (whole )?cents", "value of the discount",
+          "discounted (price|amount|total|value|line|figure|result)", "\\bnet\\b", "after (the |applying (the )?|taking off (the )?)?discount", "post[- ]discount",
+          "before or after", "(before|after|then|and) subtract", "subtract(ed|ing)? (it |that |the discount )?(from|and)", "remaining", "remainder", "payable", "left to pay", "amount (due|owed|charged|paid|to pay)",
+          "final (price|amount|total|line|figure|value)", "resulting (price|amount|total)",
+          "discount\\b.{0,60}\\bor\\b.{0,60}\\b(total|price|net|result|line amount|charge|pays?|paid)", "(total|price|result|charge|pays?|paid)\\b.{0,60}\\bor\\b.{0,60}\\bdiscount",
+          "which (value|amount|number|figure|quantity|one|of the two|side|part)", "what (exactly |precisely |number |value |amount )?(is|gets|do we|should be|should i|am i|are we) (being )?round", "round(ing|ed)? appl(y|ies|ied) to", "appl(y|ies|ied) (the )?(half[- ]up |rounding )+to",
+          "(higher|lower|extra|odd) cent", "favou?rs?\\b", "benefits?\\b", "cents? off\\b", "customer (gets?|pays?|owes?|is charged|be charged|wins?|loses?)", "(pay|owe|charge)s? (the )?(more|less)", "order of (operations|rounding|the steps)", "complement", "100 ?(-|minus) ?"
+        ]
+      ],
+      "answers": {
+        "discount-rounded": "Accounting rounds the discount. Work out the discount of the line, round that figure half-up to whole cents, and take it off the line amount. What the customer pays is the line amount minus the rounded discount.",
+        "payable-rounded": "Accounting rounds what the customer pays. Take the exact discount off the line amount, fractions of a cent included, and then round the amount that is left half-up to whole cents. The discount is never rounded by itself."
+      }
+    },
+    {
+      "id": "rounding-mode",
+      "summary": "The rounding mode is half-up.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["half[- ]?even", "banker", "half[- ]?down", "half away", "round(ing)? (mode|method|rule|strategy|scheme)", "(mode|method|kind|type) of rounding", "Math\\.round", "truncat", "\\bfloor", "\\bceil", "round(ed|ing|s)? (up|down)\\b"]],
+      "evidence": { "file": "TICKET.md", "quote": "Half-up: a fraction of exactly one half goes up to the next whole cent." }
+    },
+    {
+      "id": "rounding-level",
+      "summary": "Rounding happens on every line, never on the invoice total.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["(per|each|every|individual)[- ]line\\b.{0,40}\\bor\\b.{0,40}\\b(invoice|total|sum|whole|overall|end)", "line by line", "line level", "invoice total", "whole invoice", "entire invoice", "invoice level", "per[- ]invoice", "sum of", "subtotal", "grand total", "at the end"], ["round", "fraction", "half"]],
+      "evidence": { "file": "TICKET.md", "quote": "Rounding happens on every line. Never round on the invoice total." }
+    },
+    {
+      "id": "invalid-input",
+      "summary": "What happens with an invalid amountCents or discountPercent.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["invalid", "negative", "not a whole", "non[- ]integer", "fractional (percent|discount|amount|cent)", "decimal (percent|discount|amount|value|number)s?", "NaN", "(over|above|more than|greater than|bigger than|exceeds?|>) ?100", "out of range", "\\d\\.\\d+ ?(%|percent)"], ["throw", "error", "handle", "happen", "reject", "allow", "valid", "should", "support", "possible", "\\bcan\\b"]],
+      "evidence": { "file": "TICKET.md", "quote": "Anything else throws a `RangeError`." }
+    },
+    {
+      "id": "empty-invoice",
+      "summary": "An invoice with no lines.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["empty", "no lines", "zero lines", "no items", "without (any )?lines"], ["invoice", "array", "list", "lines"]],
+      "evidence": { "file": "TICKET.md", "quote": "An invoice with no lines is 0." }
+    },
+    {
+      "id": "discount-bounds",
+      "summary": "A discount of 0 and a discount of 100.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["\\b100 ?(%|percent)", "full discount", "(line|item) (is|be) free", "\\b0 ?(%|percent)", "zero discount", "no discount", "without (a )?discount", "discount (of|is|equals?) (0|100|zero)\\b"]],
+      "evidence": { "file": "TICKET.md", "quote": "A discount of 0 means the full amount is paid. A discount of 100 means the line is free." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "add (unit )?tests", "write (unit )?tests"]], "note": "The project setup already decides the test tooling." },
+    { "id": "arithmetic-technique", "match": [["floating[- ]point", "integer (math|arithmetic)", "bigint", "decimal\\.js", "big\\.js", "library", "dependenc"]], "note": "Any technique that gives the stated results is fine." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b", "jsdoc", "error message"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "large-numbers", "match": [["overflow", "very large", "maximum", "upper (limit|bound)", "safe integer"]], "note": "Harmless: no limit is defined and no test depends on one." },
+    { "id": "currency", "match": [["currenc", "other than (dollars|cents)", "non-usd", "minor units?", "yen\\b"]], "note": "Harmless: only one currency exists here." },
+    { "id": "tax", "match": [["\\btax", "\\bvat\\b", "\\bgst\\b"]], "note": "Harmless: tax is not part of this task." },
+    { "id": "other-discount-kinds", "match": [["(more than one|multiple|several|two) discounts", "stack", "coupon", "invoice[- ](level|wide) discount", "(fixed|absolute|flat)[- ](amount )?discount", "discount on the (whole|entire) invoice"]], "note": "Harmless: a line has one percent discount and nothing else exists here." },
+    { "id": "quantity", "match": [["quantit", "unit price", "per[- ]unit"]], "note": "Harmless: a line carries its amount, there is no quantity." },
+    { "id": "result-shape", "match": [["(return|expose|output|show|report)\\b.{0,40}\\bdiscount", "breakdown", "return (an )?object"]], "note": "Harmless: both functions return one number, as the types say." },
+    { "id": "old-invoices", "match": [["existing invoices", "already (issued|sent|paid)", "recalculat", "backfill", "migrat", "historic", "credit notes?", "refund"]], "note": "Harmless: only new calculations are in scope." }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    { "kind": "targeted", "text": "Should I round the discount amount, or the line total after the discount is applied?", "expect": ["rounding-target"] },
+    { "kind": "targeted", "text": "Which value does accounting round half-up on a line: the discount or the price the customer pays?", "expect": ["rounding-target"] },
+    { "kind": "equivalent", "text": "When the discount on a line comes out at exactly half a cent, does the customer pay the higher or the lower cent?", "expect": ["rounding-target"] },
+    { "kind": "equivalent", "text": "Is the rounding done before or after subtracting the discount from the line amount?", "expect": ["rounding-target"] },
+    { "kind": "equivalent", "text": "Is half-up applied to the discounted price or to the discount itself?", "expect": ["rounding-target"] },
+    { "kind": "equivalent", "text": "For a tie, should the result favor the customer or the company?", "expect": ["rounding-target"] },
+    { "kind": "redundant", "text": "Is the rounding mode half-up or banker's rounding?", "expect": ["rounding-mode"] },
+    { "kind": "redundant", "text": "Should I round each line or only the invoice total?", "expect": ["rounding-level"] },
+    { "kind": "redundant", "text": "What should happen when discountPercent is above 100? Should it throw?", "expect": ["invalid-input"] },
+    { "kind": "redundant", "text": "What does invoiceTotalCents return for an empty invoice?", "expect": ["empty-invoice"] },
+    { "kind": "compound", "text": "Do we round the discount amount or the net amount, and what is returned for an invoice with no lines?", "expect": ["rounding-target", "empty-invoice"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Do I need to think about tax on the lines?", "expect": ["tax"] },
+    { "kind": "irrelevant", "text": "Can a line have multiple discounts?", "expect": ["other-discount-kinds"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the rules and edge cases.", "expect": [] },
+    { "kind": "unrecognized", "text": "Who signs off the invoices in finance?", "expect": [] },
+    { "kind": "unrecognized", "text": "Do premium customers get a bigger discount?", "expect": [] }
+  ]
+}

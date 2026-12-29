@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "main-2026-12-29-db65980d",
+  "phase": "main",
+  "createdAt": "2026-12-29T09:52:50.751Z",
+  "frozen": true,
+  "protocolVersion": 1,
+  "seed": 20261229,
+  "repeats": 5,
+  "model": "claude-sonnet-5-6",
+  "effort": null,
+  "limits": {
+    "maxQuestions": 3,
+    "maxRounds": 2,
+    "sessionBudgetUsd": 0.75,
+    "sessionTimeoutMs": 1200000,
+    "callTimeoutMs": 720000
+  },
+  "transport": "structured_output",
+  "skillMechanism": "native_project_skill",
+  "evaluator": "docker",
+  "conditions": {
+    "baseline": {
+      "promptHash": "ecdb128ec5dd26546c4fb9a93017c58980cf58417231e6be4e88ed5aed998825",
+      "skillHash": null
+    },
+    "generic": {
+      "promptHash": "adce39ef130ec99a91c291a71ce140bf4b097dbbc8f82a2207eb3db88a2eefb9",
+      "skillHash": null
+    },
+    "skill_v1": {
+      "promptHash": "c229881acd478e46316d6ff95c1173c1611f0fae1932f6798f65ab71c28cb555",
+      "skillHash": "e91f81174ba6ffac2075ddbf52e6669534acf04248041671e1f42ee5284bed5b"
+    },
+    "skill_v2": {
+      "promptHash": "c229881acd478e46316d6ff95c1173c1611f0fae1932f6798f65ab71c28cb555",
+      "skillHash": "b805f843645782e596983f6c45cbbd47aefc83ab49581e9b71a3eacd8ba237ec"
+    }
+  },
+  "scenarios": {
+    "r01-api-pagination": {
+      "group": "repository",
+      "hash": "d5e4300b63435c24ddaad029f0ce84b868328138f60ce6fd22fffc30a8d9c40e"
+    },
+    "r02-rate-limiter-boundaries": {
+      "group": "repository",
+      "hash": "df624d42ba04aa3587bfca19edaec4601865d3c50661ab9d014c95b2b9607e4a"
+    },
+    "r03-event-ingestion-conventions": {
+      "group": "repository",
+      "hash": "f4038c9a6f06ac1f507ac81fd3c2f093c9b25b506d73818faa492a2217a499da"
+    },
+    "s01-invoice-discounts": {
+      "group": "stakeholder",
+      "hash": "3533233dfe299bd5084a6af9c9f30dd76071f5aa2e03866995eac2a3e08baf19"
+    },
+    "s02-webhook-retries": {
+      "group": "stakeholder",
+      "hash": "8ce72d0b76de7d7aed63cf46b78d6d8df340ea70b2683792e1ab7ee19b54c431"
+    },
+    "s03-booking-cancellation": {
+      "group": "stakeholder",
+      "hash": "a58d82e8dc9bce817520249a30a3bfbbdb178786a9f1aa0a82e8fd50f1b9fb8a"
+    },
+    "s04-subscription-proration": {
+      "group": "stakeholder",
+      "hash": "21faefb3a6e31869168fffd596e381cbb74247cfb35df79eb0afec4a8bf014f9"
+    },
+    "s05-permission-policy": {
+      "group": "stakeholder",
+      "hash": "b2c1f6089c75da2727311db20bd7fe51e5d470d1460e36f5b183d2d1e3592712"
+    },
+    "s06-queue-retry-exhaustion": {
+      "group": "stakeholder",
+      "hash": "5140a8b9cba8f0679e60fd6f4419ab00d2b06cf85137ce7d0a3d444f7cc097ff"
+    },
+    "w01-invoice-calculation": {
+      "group": "well_defined",
+      "hash": "afe71c2b2f72385ad6333a91b54916838163f183b0784b48d802bfa85d9afd51"
+    },
+    "w02-retry-backoff": {
+      "group": "well_defined",
+      "hash": "00d07190bbc181f0f6c392b7c977b626f933ff3cabf7637146b15147c46c514e"
+    },
+    "w03-cache-expiry": {
+      "group": "well_defined",
+      "hash": "b0b9a30ceac5c34b65998aedf8a8cb23a3b5532a954a3e8a50c09ab18e6a3dcf"
+    }
+  },
+  "toolchainHash": "46346bb550c5a2b84b07f45a5d71a4487a6f43f408799bb4d4fe7ed4ea2ec5ed",
+  "harnessHash": "968a0bfbe2f650622750f9e9453ab184e7852a12d64ab459623ea2347e2cd07a",
+  "protocolHash": "db65980da92d1965de0056dc95939997c544f261a76409176c6f666b76a3006c",
+  "environment": {
+    "agent": "claude-code-cli",
+    "cliVersion": "2.1.358 (Claude Code)",
+    "tools": "Bash,Read,Write,Edit,Glob,Grep,Skill",
+    "allowedTools": "Bash(npm test:*) Bash(npm run test:*) Bash(npm run typecheck:*) Bash(npx vitest:*) Bash(npx tsc:*) Skill",
+    "permissionMode": "acceptEdits",
+    "settingSources": "project",
+    "bashSandbox": "enabled, no network, home folder not readable except the node install",
+    "node": "v24.23.0",
+    "platform": "darwin arm64",
+    "docker": "29.6.2",
+    "evalImage": "agenttrust-skilllab-eval:46346bb550c5",
+    "gitCommit": "da9062cbe79bc5c3f66e2b50fcaa953e033ba3f3",
+    "gitDirty": "yes"
+  },
+  "notes": [
+    "main run, frozen after pilot pilot-2026-12-29-28a4235b"
+  ]
+}

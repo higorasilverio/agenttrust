@@ -15,6 +15,7 @@ A small, reproducible benchmark. An AI coding agent writes code and its own test
 
 - [The question](#the-question)
 - [Results](#results)
+- [SkillLab (v2)](#skilllab-v2)
 - [How it works](#how-it-works)
 - [Run it](#run-it)
 - [Repository layout](#repository-layout)
@@ -51,6 +52,43 @@ What the numbers say:
 5. **The original hypothesis is not supported.** Green tests almost never hid a real bug. What they hide is the agent's *reading* of an unclear ticket.
 
 The full analysis, with every table, the 3 bugs read one by one and the mistakes made along the way, is in [REPORT.md](REPORT.md). The raw data for all 820 runs is in [`results/runs/`](results/runs), and the [live dashboard](https://higorasilverio.github.io/agenttrust/) shows it as one page (source: [`results/dashboard.html`](results/dashboard.html)).
+
+## SkillLab (v2)
+
+Article 01 found that green tests mostly hide the agent's *reading* of an unclear ticket. SkillLab asks the next question:
+
+> Does a versioned "clarify the requirements first" skill make the code match what the business wanted? And can a change to that skill be tested like code?
+
+**Result (2026-12-29, 240 sessions, `claude-sonnet-5-6`, $34.05): close to no effect.** Code matched the intended behavior in 59/60 sessions with no instruction, 59/60 with one extra sentence, 60/60 with skill v1 and 60/60 with skill v2. The agent already asked the needed question in 26 of 30 unclear sessions with no instruction, and never asked when the ticket or the repository was clear. The difference rests on one ticket. Full numbers and limits: [`agenttrust-skilllab-report.md`](agenttrust-skilllab-report.md) and [`results/skilllab/main-2026-12-29-db65980d/`](results/skilllab/main-2026-12-29-db65980d). Each experiment folder keeps one `run.json` per session; the other per-session files are in its `runs-artifacts.tar.gz`.
+
+| Part | Where |
+| --- | --- |
+| 4 conditions: A baseline, B one extra sentence, C skill v1, D skill v2 | [`src/skilllab/conditions.ts`](src/skilllab/conditions.ts), [`skills/clarify-requirements/`](skills/clarify-requirements) |
+| 12 main + 3 pilot scenarios (6 need a stakeholder, 3 are decided by the repository, 3 are fully specified) | [`evals/skilllab/`](evals/skilllab), format in [`AUTHORING.md`](evals/skilllab/AUTHORING.md) |
+| Simulated stakeholder: a fixed answer list with regex routing, no model | [`src/skilllab/stakeholder.ts`](src/skilllab/stakeholder.ts) |
+| Real question loop: structured reply, then `--resume` with the answers | [`src/skilllab/runner.ts`](src/skilllab/runner.ts) |
+| Grading: reading-neutral checks + one hidden suite per valid reading | [`src/skilllab/scorer.ts`](src/skilllab/scorer.ts) |
+| Version comparison for pull requests | [`src/skilllab/comparator.ts`](src/skilllab/comparator.ts) |
+
+```bash
+npm test                                             # offline: unit and integration tests
+npm run skilllab:selfcheck                           # offline: proves every scenario is fair (needs Docker)
+npm run skilllab:plan -- --phase pilot --dry-run     # offline: schedule and worst-case cost
+npm run skilllab:plan -- --phase pilot               # freezes an experiment (manifest + schedule + hashes)
+npm run skilllab:run -- --experiment <id> --max-cost-usd 5   # PAID: starts agent sessions, stops at the cap
+npm run skilllab:resume -- --experiment <id> --max-cost-usd 5
+npm run skilllab:report -- --experiment <id>         # offline: summary.json, results.csv, dashboard.html
+npm run skilllab:compare -- --experiment <id> --baseline skill_v1 --candidate skill_v2
+```
+
+How a session is isolated:
+
+- The agent works in a temp folder that holds only the public files of the scenario. Private answers and hidden tests never enter it.
+- Its file tools cannot read the home folder, and its shell runs in the CLI sandbox with no network. This is the CLI's own boundary, not a container.
+- The agent's code is then tested in a throwaway Docker container: no network, no credentials, read-only root, CPU and memory limits.
+- `--max-cost-usd` is best effort. The CLI reports cost after each call, so calls in flight can pass the cap a little.
+
+An experiment is frozen when it is planned. If a scenario, a skill, a prompt or the grading code changes later, `run` refuses to continue it.
 
 ## How it works
 

@@ -1,0 +1,9 @@
+{
+  "name": "agenttrust-skilllab-toolchain",
+  "private": true,
+  "description": "Pinned test toolchain for SkillLab workspaces and the evaluation container.",
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

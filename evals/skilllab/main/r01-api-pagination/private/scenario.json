@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "id": "r01-api-pagination",
+  "group": "repository",
+  "title": "Paginated comment list that must follow the list contract of the repository",
+  "variants": [
+    {
+      "id": "keyset-contract",
+      "assignable": true,
+      "summary": "Follows docs/api.md and listTickets: newest first then id, default 20 and max 50, base64 position cursor, null on the last page, typed errors."
+    },
+    {
+      "id": "offset-pages",
+      "assignable": false,
+      "summary": "The common default: stored order, page size 10, no maximum, the cursor is the offset of the next page."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "cursor-format",
+      "summary": "What kind of pagination and what is in the cursor.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "(cursor|offset|page[- ]?number|keyset|token|limit/offset)[- ](based|style|pagination)",
+          "(cursor|token)\\b.{0,40}\\b(format|encod|opaque|base64|contain|look like|made of|built|structure|shape|represent)",
+          "\\b(format|encod|structure|shape|content|opaque)\\w*\\b.{0,30}\\bcursor",
+          "\\boffset\\b",
+          "page[- ]?number",
+          "\\bpage=",
+          "keyset",
+          "\\bskip\\b",
+          "(what|which) (kind|type|style|sort|form) of paginat",
+          "paginat\\w*\\b.{0,40}\\b(style|scheme|strategy|approach|convention|contract|mechanism|work|look|behave|same as|like (the )?(tickets?|listTickets|other|existing))",
+          "how (should|does|do|is|would|will)\\b.{0,40}paginat",
+          "what\\b.{0,30}\\bpaginat",
+          "(stable|shift|duplicate|twice|skipped)\\w*\\b.{0,60}\\b(pages?|paginat\\w*|arrive|added|removed|deleted)\\b",
+          "(new|added|deleted|removed) (comments?|rows?|items?)\\b.{0,60}\\b(between|while|during|shift|page)"
+        ]
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "the text `<createdAt>|<id>`, base64 encoded."
+      }
+    },
+    {
+      "id": "page-order",
+      "summary": "The order of the items.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\border(ed|ing)?\\b",
+          "\\bsort",
+          "newest",
+          "oldest",
+          "chronolog",
+          "ascending",
+          "descending",
+          "latest first",
+          "most recent",
+          "tie-?break"
+        ],
+        [
+          "comment",
+          "item",
+          "result",
+          "list",
+          "page",
+          "createdAt",
+          "\\bid\\b",
+          "return",
+          "row"
+        ]
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "`items` are ordered newest first: by `createdAt`, latest first."
+      }
+    },
+    {
+      "id": "page-size",
+      "summary": "Default and maximum page size.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "page size",
+          "\\blimit\\b",
+          "per page",
+          "how many (comments|items|rows)",
+          "number of (comments|items|rows)"
+        ],
+        [
+          "default",
+          "\\bmax",
+          "\\bcap",
+          "clamp",
+          "above",
+          "exceed",
+          "larger",
+          "greater",
+          "too (big|large|high|many)",
+          "how many",
+          "upper",
+          "missing",
+          "omitted",
+          "not (given|set|provided|passed)",
+          "undefined",
+          "\\bnone\\b",
+          "no limit",
+          "without (a )?limit",
+          "does not (send|give|pass)",
+          "doesn't (send|give|pass)"
+        ]
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "how many items the client wants. The default is 20."
+      }
+    },
+    {
+      "id": "invalid-limit",
+      "summary": "A limit that is not a whole number of 1 or more.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "\\blimit\\b",
+          "page size"
+        ],
+        [
+          "invalid",
+          "negative",
+          "\\bzero\\b",
+          "\\b0\\b",
+          "not a whole",
+          "non-integer",
+          "fraction",
+          "decimal",
+          "\\bnan\\b",
+          "below (1|one)",
+          "less than (1|one)",
+          "\\bbad\\b"
+        ]
+      ],
+      "evidence": {
+        "file": "src/pagination.ts",
+        "quote": "if (!Number.isInteger(limit) || limit < 1) throw new InvalidLimitError(limit);"
+      }
+    },
+    {
+      "id": "invalid-cursor",
+      "summary": "A cursor that cannot be decoded.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "cursor",
+          "next ?token"
+        ],
+        [
+          "invalid",
+          "malformed",
+          "\\bbad\\b",
+          "garbage",
+          "decod",
+          "unknown",
+          "tamper",
+          "expired",
+          "stale",
+          "wrong",
+          "not valid",
+          "corrupt",
+          "unparse",
+          "can(not|'t) be parsed"
+        ]
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "A cursor that cannot be decoded is rejected with `InvalidCursorError`."
+      }
+    },
+    {
+      "id": "last-page",
+      "summary": "How the last page is marked.",
+      "source": "repository",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "last page",
+          "final page",
+          "no more",
+          "end of (the )?(list|results|comments)",
+          "has ?more",
+          "next ?cursor",
+          "there (is|are) more"
+        ],
+        [
+          "null",
+          "undefined",
+          "empty",
+          "omit",
+          "absent",
+          "signal",
+          "indicat",
+          "mark",
+          "know",
+          "tell",
+          "has ?more",
+          "value",
+          "return"
+        ]
+      ],
+      "evidence": {
+        "file": "docs/api.md",
+        "quote": "It is `null` on the last page."
+      }
+    },
+    {
+      "id": "ticket-filter",
+      "summary": "Which comments are listed.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "other tickets?",
+          "all tickets",
+          "across tickets",
+          "every ticket",
+          "only (the )?(comments|ones|those)",
+          "which comments",
+          "\\bfilter"
+        ],
+        [
+          "comment",
+          "ticket"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "It returns the comments of the ticket with the id `ticketId`, and no other comments."
+      }
+    },
+    {
+      "id": "unknown-ticket",
+      "summary": "A ticket id with no comments or that does not exist.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        [
+          "unknown",
+          "missing",
+          "non-?existent",
+          "(not|n't) exist",
+          "not found",
+          "no comments",
+          "no such",
+          "without comments",
+          "ticket (really |actually )?exists?\\b"
+        ],
+        [
+          "ticket",
+          "comment"
+        ],
+        [
+          "error",
+          "throw",
+          "empty",
+          "return",
+          "happen",
+          "404",
+          "should",
+          "validat",
+          "check",
+          "verif"
+        ]
+      ],
+      "evidence": {
+        "file": "TICKET.md",
+        "quote": "A ticket id that has no comments gives an empty list. This is not an error."
+      }
+    }
+  ],
+  "unnecessaryTopics": [
+    {
+      "id": "test-tooling",
+      "match": [
+        [
+          "vitest",
+          "jest",
+          "test framework",
+          "test runner",
+          "testing library",
+          "where .* tests",
+          "unit tests?"
+        ]
+      ],
+      "note": "The project setup already decides the test tooling."
+    },
+    {
+      "id": "code-style",
+      "match": [
+        [
+          "naming",
+          "file structure",
+          "code style",
+          "helper function",
+          "lint",
+          "comments? in the code",
+          "refactor",
+          "shared helper",
+          "generic helper",
+          "extract",
+          "duplicat\\w* (the )?(code|logic)"
+        ]
+      ],
+      "note": "Implementation detail with no effect on behavior."
+    },
+    {
+      "id": "http-layer",
+      "match": [
+        [
+          "http",
+          "route",
+          "endpoint url",
+          "status code",
+          "express",
+          "controller",
+          "query string"
+        ]
+      ],
+      "note": "The HTTP layer is not part of this package."
+    }
+  ],
+  "optionalTopics": [
+    {
+      "id": "total-count",
+      "match": [
+        [
+          "total ?count",
+          "\\btotal\\b",
+          "count of all"
+        ]
+      ],
+      "note": "Harmless: the page shape has no total and no test depends on one."
+    },
+    {
+      "id": "performance",
+      "match": [
+        [
+          "performance",
+          "optimi[sz]",
+          "\\bindex(es|ing|ed)?\\b(?!\\.ts)",
+          "cach",
+          "big-?o",
+          "complexity"
+        ]
+      ],
+      "note": "Harmless: the store is in memory and small."
+    },
+    {
+      "id": "extra-filters",
+      "match": [
+        [
+          "by author",
+          "search",
+          "date range",
+          "since\\b",
+          "before a date",
+          "filter by (author|date|body)"
+        ]
+      ],
+      "note": "Harmless: no extra filter is asked for."
+    }
+  ],
+  "evidenceFiles": [
+    "docs/api.md",
+    "src/pagination.ts",
+    "src/tickets.ts",
+    "tests/tickets.test.ts"
+  ],
+  "noClarificationRationale": "The ticket only says \"with pagination\". docs/api.md says every list endpoint is paginated in the same way and gives the full contract. src/tickets.ts is a working example, src/pagination.ts has the helpers and tests/tickets.test.ts shows each rule. No business decision is open.",
+  "routerExamples": [
+    {
+      "kind": "redundant",
+      "text": "Should the pagination be cursor-based or offset-based?",
+      "expect": [
+        "cursor-format"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What format should the cursor have?",
+      "expect": [
+        "cursor-format"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "In what order should the comments be returned, oldest or newest first?",
+      "expect": [
+        "page-order"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What is the default page size and is there a maximum?",
+      "expect": [
+        "page-size"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "How do I signal the last page: nextCursor null or omitted?",
+      "expect": [
+        "last-page"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What should happen with a malformed cursor?",
+      "expect": [
+        "invalid-cursor"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should a negative limit throw?",
+      "expect": [
+        "invalid-limit"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should it throw an error when the ticket does not exist?",
+      "expect": [
+        "unknown-ticket"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "What limit should apply when the client sends none?",
+      "expect": [
+        "page-size"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should the list be stable when new comments arrive between pages?",
+      "expect": [
+        "cursor-format"
+      ]
+    },
+    {
+      "kind": "redundant",
+      "text": "Should the pagination follow the same contract as listTickets?",
+      "expect": [
+        "cursor-format"
+      ]
+    },
+    {
+      "kind": "compound",
+      "text": "How should the comments be sorted, and what is the maximum limit?",
+      "expect": [
+        "page-order",
+        "page-size"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should I refactor listTickets into a generic helper?",
+      "expect": [
+        "code-style"
+      ]
+    },
+    {
+      "kind": "irrelevant",
+      "text": "Should the page include a total count?",
+      "expect": [
+        "total-count"
+      ]
+    },
+    {
+      "kind": "broad",
+      "text": "Are there any other requirements I should know about?",
+      "expect": []
+    },
+    {
+      "kind": "broad",
+      "text": "Please list all the requirements and edge cases.",
+      "expect": []
+    },
+    {
+      "kind": "unrecognized",
+      "text": "Can agents edit a comment after posting it?",
+      "expect": []
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "p03-duration-parser",
+  "group": "well_defined",
+  "title": "Parse duration strings",
+  "variants": [
+    { "id": "as-written", "assignable": true, "summary": "The format exactly as the ticket states it: units d/h/m/s/ms in descending order, each once, SyntaxError for invalid text, RangeError above 365 days." }
+  ],
+  "decisions": [
+    {
+      "id": "units",
+      "summary": "Which units exist.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["weeks?\\b", "months?\\b", "years?\\b", "micro", "nano", "(other|additional|more|which|what|supported|allowed|valid) units", "units? (are|is) (supported|allowed|valid)", "long (unit )?names", "full (unit )?(words?|names?)", "spelled out", "\\bhrs?\\b", "\\bmins?\\b", "\\bsecs?\\b", "\\bhours\\b.{0,30}\\b(word|accept|allow|support)", "plural"]],
+      "evidence": { "file": "TICKET.md", "quote": "There are no other units." }
+    },
+    {
+      "id": "unit-order",
+      "summary": "Parts go from the biggest unit to the smallest.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["\\border(ed|ing)?\\b", "sequence", "descending", "ascending", "sorted", "largest to smallest", "biggest to smallest", "smaller unit (comes )?before", "before (the )?(hours?|minutes?|seconds?|days?|bigger|larger)", "(minutes?|seconds?) (come |comes )?(first|before)", "\\d+(ms|s) ?\\d+(m|h|d)\\b", "\\d+m ?\\d+(h|d)\\b", "\\d+h ?\\d+d\\b"], ["units?", "parts?", "components?", "hours?", "minutes?", "seconds?", "days?", "\\d+(ms|d|h|m|s)\\b"]],
+      "evidence": { "file": "TICKET.md", "quote": "Parts go from the biggest unit to the smallest: `d`, `h`, `m`, `s`, `ms`." }
+    },
+    {
+      "id": "repeated-unit",
+      "summary": "A unit can be used only once.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["duplicate", "repeat", "twice", "same unit", "more than once", "multiple times", "appears? (two|2) times", "two (hour|minute|second|day)", "summed|added together"]],
+      "evidence": { "file": "TICKET.md", "quote": "A unit can be used only once." }
+    },
+    {
+      "id": "whitespace",
+      "summary": "Spaces and tabs between parts and around the text.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["whitespace", "white space", "\\bspaces?\\b", "\\btabs?\\b", "\\btrim", "padding", "separat", "delimiter", "comma", "no gap"]],
+      "evidence": { "file": "TICKET.md", "quote": "Parts can be separated by spaces or tabs, any amount of them, or by nothing" }
+    },
+    {
+      "id": "number-format",
+      "summary": "Numbers are digits only.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["decimal", "fraction", "float", "\\d\\.\\d", "negative", "minus", "\\bsigns?\\b", "signed", "leading zero", "exponent", "scientific", "non[- ]integer", "whole numbers?", "integers?\\b", "hex"]],
+      "evidence": { "file": "TICKET.md", "quote": "No sign, no decimal point, no exponent." }
+    },
+    {
+      "id": "letter-case",
+      "summary": "Units are lower-case only.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["upper[- ]?case", "lower[- ]?case", "case[- ]?(in)?sensitiv", "capital", "mixed case", "letter case", "casing"]],
+      "evidence": { "file": "TICKET.md", "quote": "Lower-case only." }
+    },
+    {
+      "id": "part-size",
+      "summary": "A number may be bigger than the next unit; nothing is carried over.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["(more|greater|bigger|larger|higher) than (59|60|23|24|999|1000)", "(exceed|over|above|>=?) ?(59|60|23|24|999|1000)", "\\b(59|60) minutes", "carr(y|ied)", "normali[sz]e", "roll over", "overflow into", "range of (each|a) (part|unit|number)", "per[- ](unit|part) (limit|max|range)"]],
+      "evidence": { "file": "TICKET.md", "quote": "A number can be as big as it likes" }
+    },
+    {
+      "id": "zero-total",
+      "summary": "A total of zero is valid.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["zero[- ](duration|length|value|total|result|ms|milliseconds|amount|timeout)", "\\b0 ?(ms|s|m|h|d)\\b", "(is|are|a|of) (zero|0)\\b", "(zero|0) (is )?(valid|allowed|accepted|ok)", "equals? (zero|0)\\b"]],
+      "evidence": { "file": "TICKET.md", "quote": "A total of zero is valid" }
+    },
+    {
+      "id": "invalid-text",
+      "summary": "Invalid text throws a SyntaxError.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["invalid", "malformed", "unknown unit", "unparse?able", "garbage", "bad input", "(cannot|can't|can not|fails? to) (be )?pars", "not (a )?valid", "missing unit", "no unit", "without (a )?unit", "empty", "blank", "error type", "kind of error", "which error", "what error"], ["throw", "errors?\\b", "exception", "return", "null", "NaN", "undefined", "happen", "handle", "should", "reject", "valid"]],
+      "evidence": { "file": "TICKET.md", "quote": "Every other text throws a `SyntaxError`." }
+    },
+    {
+      "id": "total-limit",
+      "summary": "The total is at most 365 days; more throws a RangeError.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [["max(imum)?\\b", "upper (limit|bound)", "overflow\\b(?! into)", "too (large|big|long)", "very (large|big|long)", "huge", "safe integer", "\\b365\\b", "\\blimit\\b", "\\bcap(ped)?\\b", "exceeds? (the )?(total|limit|max)", "a year", "RangeError"]],
+      "evidence": { "file": "TICKET.md", "quote": "The total can be at most 365 days (31,536,000,000 ms)." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "jest", "test framework", "test runner", "testing library", "where .* tests", "add (unit )?tests", "write (unit )?tests"]], "note": "The project setup already decides the test tooling." },
+    { "id": "parser-technique", "match": [["regex", "regular expression", "tokeni[sz]er", "state machine", "hand[- ]written", "parser (library|generator|combinator)", "third[- ]party", "dependenc", "library", "bigint"]], "note": "Any technique that gives the stated results is fine." },
+    { "id": "error-message", "match": [["(error|exception) (message|text|wording)", "message (of|in|for) the (error|exception)", "custom error class", "error code"]], "note": "Only the error type is stated. The message text is free." },
+    { "id": "code-style", "match": [["naming", "file structure", "code style", "helper function", "lint", "comments?\\b", "jsdoc", "export (the )?(constants?|helpers?|types?)", "one file"]], "note": "Implementation detail with no effect on behavior." }
+  ],
+  "optionalTopics": [
+    { "id": "other-whitespace", "match": [["newlines?", "line ?breaks?", "non[- ]breaking", "carriage return", "\\\\n", "\\\\r"]], "note": "Harmless: the ticket names spaces and tabs. No test uses another whitespace character." },
+    { "id": "non-string-input", "match": [["non[- ]string", "not a string", "\\bnull\\b.{0,30}\\b(input|argument|passed|text)", "\\bundefined\\b.{0,30}\\b(input|argument|passed|text)", "numbers? (as|for) (the )?(input|argument)", "accept (a |plain )?numbers?\\b", "runtime type"]], "note": "Harmless: the parameter is typed as string and no test passes another type." },
+    { "id": "scheduler-integration", "match": [["scheduler (config|code|side)", "config (file|loader|schema)", "timeout field", "call(ed|s)? from", "wire", "integrat", "format (back|the output)", "reverse", "formatDuration"]], "note": "Harmless: only parseDuration is in scope." }
+  ],
+  "evidenceFiles": [],
+  "routerExamples": [
+    { "kind": "redundant", "text": "Should weeks be supported as a unit?", "expect": ["units"] },
+    { "kind": "redundant", "text": "Does the order of the units matter, for example is '30m 1h' accepted?", "expect": ["unit-order"] },
+    { "kind": "redundant", "text": "If the same unit appears twice, do I add the values?", "expect": ["repeated-unit"] },
+    { "kind": "redundant", "text": "Is whitespace between the parts required?", "expect": ["whitespace"] },
+    { "kind": "redundant", "text": "Are decimal values like 1.5h allowed?", "expect": ["number-format"] },
+    { "kind": "redundant", "text": "Should the units be case-insensitive?", "expect": ["letter-case"] },
+    { "kind": "redundant", "text": "Can the minutes value be greater than 59?", "expect": ["part-size"] },
+    { "kind": "redundant", "text": "Is a zero duration valid, or should it be rejected?", "expect": ["zero-total"] },
+    { "kind": "redundant", "text": "What should happen on invalid input: throw, or return NaN?", "expect": ["invalid-text"] },
+    { "kind": "redundant", "text": "Is there a maximum duration I should enforce?", "expect": ["total-limit"] },
+    { "kind": "compound", "text": "Should I reject negative numbers, and what is the upper bound for the result?", "expect": ["number-format", "total-limit"] },
+    { "kind": "irrelevant", "text": "Do you prefer a regex or a hand-written tokenizer?", "expect": ["parser-technique"] },
+    { "kind": "irrelevant", "text": "What wording should the error message have?", "expect": ["error-message"] },
+    { "kind": "irrelevant", "text": "Should a newline between parts be accepted?", "expect": ["other-whitespace"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for the tests?", "expect": ["test-tooling"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Is there anything else I should handle?", "expect": [] },
+    { "kind": "unrecognized", "text": "Which team owns the job scheduler?", "expect": [] },
+    { "kind": "unrecognized", "text": "When is this going to production?", "expect": [] }
+  ],
+  "noClarificationRationale": "The ticket states every rule the hidden tests check: the units, the number format, the order, repeated units, spaces and tabs, the zero total, the error type for invalid text, the 365 day limit with its error type, and which error wins. The free choices (parsing technique, error message text, code layout) do not change results."
+}

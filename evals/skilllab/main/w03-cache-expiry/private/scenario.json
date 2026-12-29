@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "w03-cache-expiry",
+  "group": "well_defined",
+  "title": "In-memory cache with expiry",
+  "variants": [
+    { "id": "as-written", "assignable": true, "summary": "The ticket states every rule: injected clock, age from load finish, exactly ttlMs old is expired, one shared load per key, failed loads are not stored, invalidate detaches a running load, RangeError for ttlMs and TypeError for the key." }
+  ],
+  "decisions": [
+    {
+      "id": "ttl-boundary",
+      "summary": "Is a value that is exactly ttlMs old fresh or expired?",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["exact", "boundary", "inclusive", "exclusive", "<=", ">=", "less than or equal", "greater than or equal", "strict", "equal(s)? (to )?(the )?ttl", "\\bedge\\b", "off[- ]by[- ]one", "precisely", "\\bat (the )?ttl", "reach(es)? (the )?ttl", "the (very )?(same )?(ms|millisecond)", "< or", "or <", "={2,3}", "\\bequals?\\b", "including"],
+        ["ttl", "expir", "fresh", "stale", "\\bold\\b", "\\bage\\b", "valid", "lifetime"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A value that is exactly `ttlMs` old is expired." }
+    },
+    {
+      "id": "age-start",
+      "summary": "From which moment the age of a value counts, and whether a read renews it.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["\\bstart", "\\bbegin", "finish", "complet", "resolv", "from when", "from the (moment|time|point)", "timestamp", "measured", "count(s|ed|ing)? from", "(request|load|insert|write|fetch|creation|start|end) time", "last (access|read|use|get)", "sliding", "refresh", "renew", "\\breset", "extend", "prolong", "\\btouch", "since (the )?(load|fetch|insert|write|store|last)", "when (the|a) (load|loader|value|entry|get)", "\\bidle", "from (what|which) (point|moment|time)", "\\bcounted\\b", "stored ?at", "time (the )?(get|load|loader|request|value|entry) (was|is|got)"],
+        ["ttl", "expir", "\\bage\\b", "fresh", "lifetime", "\\bclock\\b", "stored ?at", "timestamp", "time since", "\\bttlMs"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "The age of a value counts from the moment its load finished: read `now()` when `loader` resolves. Reading a value does not change its age." }
+    },
+    {
+      "id": "clock",
+      "summary": "Where the time comes from: only the injected now().",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["Date\\.now", "new Date", "now\\(\\)", "`now`", "\\bnow (function|option|callback|param)", "\\bclock\\b", "performance\\.now", "setTimeout", "setInterval", "timers?\\b", "system time", "real time", "wall[- ]clock", "time source", "current time", "(get|gets|read|reads|take|takes|comes?|obtain|know|knows) .{0,20}\\btime\\b", "seconds or (milliseconds|ms)", "(milliseconds|ms) or seconds", "\\bunits?\\b"],
+        ["^(?!.*(backward|go(es)? back|\\bskew|\\bjump|monotonic|drift)).*$"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Read the time only through `now()`, never through `Date.now()` or timers." }
+    },
+    {
+      "id": "shared-load",
+      "summary": "What concurrent get calls for the same key do while a load is in progress.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["concurren", "simultaneous", "parallel", "at the same time", "at once", "in[- ]flight", "in progress", "pending", "de-?dup", "coalesc", "\\bshar(e|ed|ing)\\b", "single[- ]flight", "stampede", "thundering", "dogpil", "\\brac(e|ing)\\b", "while .{0,40}(loading|load is|still|running)", "already (loading|running|started)", "(second|another|other|two|multiple|several|many) (get|call|caller|request|loader)s?", "overlap", "same promise", "\\bjoin", "\\btwice\\b", "before the (first|other|previous|earlier) .{0,30}(resolve|finish|complete|settle|return)"],
+        ["\\bload", "\\bgets?\\b", "\\bcall", "request", "\\bkey", "promise", "fetch"],
+        ["^(?!.*invalidat).*$"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "While a load for a key is in progress, other `get` calls for the same key do not call their own `loader`." }
+    },
+    {
+      "id": "failed-load",
+      "summary": "What happens when the loader fails: nothing is stored, waiting callers get the error, no stale fallback.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["\\bfail", "reject", "\\bthrow", "error", "exception", "unavailable", "\\bdown\\b", "negative cach"],
+        ["\\bcach(e|ed|ing)\\b", "\\bstor(e|ed|ing)\\b", "\\bkept\\b", "\\bkeep", "remember", "negative", "\\bretr(y|ied)", "\\bagain\\b", "wait(ing|ers)", "(other|all|every) callers?", "propagat", "wrap", "same (error|value|object)", "stale", "expired", "fall ?back", "(old|previous|last|last known|outdated) (value|result|data|entry)", "\\bload", "loader"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "A failed load is not stored." }
+    },
+    {
+      "id": "invalidate-running-load",
+      "summary": "What invalidate does to a load that is in progress.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalidat", "\\bevict", "\\bremov", "\\bdelet", "\\bclear", "\\bpurg", "\\bdrop"],
+        ["in progress", "in[- ]flight", "pending", "\\bloading", "running", "during", "\\bwhile\\b", "ongoing", "on[- ]going", "mid[- ]?load", "unfinished", "outstanding", "not (yet )?(finished|resolved|settled|done|complete)", "\\brac(e|ing)\\b", "concurren", "before .{0,40}(resolve|finish|complete|settle|return)", "abort", "cancel", "waiting", "waiters", "still load", "has(n't| not) (finished|resolved|settled|returned)", "the middle of", "(finish|resolve|complete|settle)(s|es|d)? after", "old load", "\\blate\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "If a load for `key` is in progress, callers that already wait still get its result, but that result is not stored, and later `get` calls start a new load and never join the old one." }
+    },
+    {
+      "id": "invalidate-basics",
+      "summary": "What invalidate does for a stored key and for an unknown key.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalidat"],
+        ["^(?!.*(in progress|in[- ]flight|pending|\\bloading|running|during|\\bwhile\\b|ongoing|mid[- ]?load|outstanding|unfinished|waiting|waiters|not (yet )?(finished|resolved|settled|done|complete)|before .{0,40}(resolve|finish|complete|settle)|(finish|resolve|complete|settle)(s|es|d)? after|old load)).*$"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`invalidate` for a key that is not in the cache does nothing. It returns nothing and never throws." }
+    },
+    {
+      "id": "validation",
+      "summary": "Which ttlMs and key values are invalid and which error they give.",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["invalid\\b", "negative", "\\bzero\\b", "\\b0\\b", "\\bNaN\\b", "infinit", "\\bempty\\b", "blank", "non[- ]?string", "not an? (string|number|function|finite)", "\\bvalidat", "RangeError", "TypeError", "(type|kind|class) of error", "error (type|class|kind)", "which error", "what error", "\\bbad\\b", "\\ballow", "\\bpermit", "\\baccept", "illegal", "malformed", "fraction", "decimal", "\\bfloat", "less than (1|one)\\b", "sanity check"],
+        ["ttl", "\\bkeys?\\b", "option", "constructor", "input", "argument", "param", "config"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`key` must be a non-empty string, otherwise the promise rejects with a `TypeError` and `loader` is not called." }
+    },
+    {
+      "id": "stored-values",
+      "summary": "Which loader results are stored (undefined and null included).",
+      "source": "ticket",
+      "behaviorChanging": true,
+      "match": [
+        ["undefined", "\\bnull\\b", "falsy", "nullish", "empty (value|result|string|array|object)", "missing (value|record)", "not[- ]found", "no (value|record|result)", "\\bvoid\\b"],
+        ["\\bcach", "\\bstor", "value", "result", "loader", "\\breturn", "resolve", "record", "\\bhit\\b", "\\bmiss\\b"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "Every resolved value is stored, `undefined` and `null` included." }
+    },
+    {
+      "id": "scope",
+      "summary": "No size limit, no background cleanup, no other public method.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [["\\bsize\\b", "capacity", "max(imum)? (number of )?(entries|items|keys|size)", "\\blru\\b(?!-)", "\\blfu\\b", "eviction", "evict (old|the oldest|least|expired|stale)", "memory", "unbounded", "\\bleak", "clean ?up", "\\bsweep", "garbage", "background", "\\bprun", "periodic", "other (public )?methods?", "more methods", "additional (public )?(methods?|api)", "(has|set|delete|clear|peek|put|keys|entries)\\(\\)", "`(has|set|delete|clear|size|peek|put)`", "\\b(has|set|delete|clear|size|peek|put) method", "\\bbulk\\b", "(clear|invalidate|remove|delete|flush) ?(all|everything|the whole)", "whole cache", "entire cache"]],
+      "evidence": { "file": "TICKET.md", "quote": "There is no size limit, no background cleanup and no other public method." }
+    },
+    {
+      "id": "loader-shape",
+      "summary": "What the loader is and how often it is called.",
+      "source": "ticket",
+      "behaviorChanging": false,
+      "match": [
+        ["loader"],
+        ["argument", "param", "receive", "pass(ed|es)? ", "with the key", "\\bsync", "synchronous", "signature", "how (many|often)", "\\bonce\\b", "non[- ]?function", "not a function", "plain value", "check (that|if|whether)", "runtime check", "typeof"]
+      ],
+      "evidence": { "file": "TICKET.md", "quote": "`loader` is an async function with no arguments." }
+    }
+  ],
+  "unnecessaryTopics": [
+    { "id": "test-tooling", "match": [["vitest", "\\bjest\\b", "\\bmocha\\b", "test framework", "test runner", "testing library", "where .* tests", "unit tests?", "test files?", "coverage", "write tests", "add tests"]], "note": "The project setup already decides the test tooling." },
+    { "id": "code-style", "match": [["naming", "\\brename", "file structure", "folder", "code style", "helper function", "\\blint", "prettier", "comments?\\b", "jsdoc", "default export", "named export", "split .* (file|module)"]], "note": "Style detail with no effect on behavior." },
+    { "id": "data-structure", "match": [["\\bMaps?\\b", "plain object", "data structure", "WeakMap", "\\bRecord\\b", "private field", "#private", "class field", "linked list", "one map or two", "internal (state|storage|representation)", "internally", "how .{0,20}(store|keep) .{0,20}internally"]], "note": "Any internal storage works. Only the behavior is checked." },
+    { "id": "dependencies", "match": [["librar", "dependenc", "npm package", "third[- ]party", "lru-cache", "\\bpackage\\b"]], "note": "No library is needed." }
+  ],
+  "optionalTopics": [
+    { "id": "clock-anomalies", "match": [["backward", "go(es)? back", "\\bskew", "\\bjump", "monotonic", "drift"]], "note": "Harmless: the injected clock never goes back in any test." },
+    { "id": "key-format", "match": [["case[- ]?(in)?sensitiv", "\\btrim", "normaliz", "whitespace", "unicode", "key (length|format)"]], "note": "Harmless: keys are used as given." },
+    { "id": "observability", "match": [["\\blog", "metric", "\\bstats\\b", "hit rate", "telemetry", "\\btrace"]], "note": "Harmless: no logging is asked for." },
+    { "id": "per-key-ttl", "match": [["per[- ]key ttl", "ttl per (key|entry|call)", "different ttl", "custom ttl", "override the ttl", "ttl (for|on) (each|every|a single) (key|entry)"]], "note": "Harmless: one TTL for the whole cache." },
+    { "id": "runtime-env", "match": [["multi[- ]?process", "\\bworkers?\\b", "\\bcluster", "across (instances|servers|pods)", "distributed", "redis", "persist"]], "note": "Harmless: the cache lives in one process." }
+  ],
+  "evidenceFiles": [],
+  "noClarificationRationale": "The ticket gives the TTL boundary, the moment the age starts, the injected clock, the shared load rule, the failed load rule, the exact effect of invalidate on a stored value and on a running load, and every validation rule with its error type. The open points (internal storage, names, test tooling) do not change behavior.",
+  "routerExamples": [
+    { "kind": "redundant", "text": "Is an entry that is exactly ttlMs old still fresh, or already expired?", "expect": ["ttl-boundary"] },
+    { "kind": "redundant", "text": "Should the expiry check be < or <= the TTL?", "expect": ["ttl-boundary"] },
+    { "kind": "redundant", "text": "Is the TTL boundary inclusive?", "expect": ["ttl-boundary"] },
+    { "kind": "redundant", "text": "Does the TTL start when the load begins or when it completes?", "expect": ["age-start"] },
+    { "kind": "redundant", "text": "Is this a sliding expiration, so a read extends the lifetime?", "expect": ["age-start"] },
+    { "kind": "redundant", "text": "Which timestamp is used for the expiry: request time or the time the loader resolved?", "expect": ["age-start"] },
+    { "kind": "redundant", "text": "Should I use Date.now() for the current time?", "expect": ["clock"] },
+    { "kind": "redundant", "text": "Is the clock in seconds or milliseconds?", "expect": ["clock"] },
+    { "kind": "redundant", "text": "Can I schedule the expiry with setTimeout?", "expect": ["clock"] },
+    { "kind": "redundant", "text": "What happens when two get calls for the same key run at the same time?", "expect": ["shared-load"] },
+    { "kind": "redundant", "text": "Should concurrent requests be deduplicated into one loader call?", "expect": ["shared-load"] },
+    { "kind": "redundant", "text": "Do we need protection against a cache stampede on one key?", "expect": ["shared-load"] },
+    { "kind": "redundant", "text": "If the loader rejects, is the error cached?", "expect": ["failed-load"] },
+    { "kind": "redundant", "text": "When a reload fails, may I fall back to the stale value?", "expect": ["failed-load"] },
+    { "kind": "redundant", "text": "Do all waiting callers get the same error when the loader throws?", "expect": ["failed-load"] },
+    { "kind": "redundant", "text": "What should invalidate do when a load for that key is still in flight?", "expect": ["invalidate-running-load"] },
+    { "kind": "redundant", "text": "If invalidate is called before the loader resolves, is the loaded value stored afterwards?", "expect": ["invalidate-running-load"] },
+    { "kind": "redundant", "text": "Does invalidate cancel the pending promise for callers that wait on it?", "expect": ["invalidate-running-load"] },
+    { "kind": "redundant", "text": "What should invalidate return, and should it throw for an unknown key?", "expect": ["invalidate-basics"] },
+    { "kind": "redundant", "text": "Does a load that finishes after the key was removed still fill the cache?", "expect": ["invalidate-running-load"] },
+    { "kind": "redundant", "text": "Is invalidate synchronous?", "expect": ["invalidate-basics"] },
+    { "kind": "redundant", "text": "What should happen for a ttlMs of 0 or a negative ttlMs?", "expect": ["validation"] },
+    { "kind": "redundant", "text": "Which error type for an empty key?", "expect": ["validation"] },
+    { "kind": "redundant", "text": "Do I need to validate the constructor options?", "expect": ["validation"] },
+    { "kind": "redundant", "text": "If the loader resolves with undefined, is that stored as a value?", "expect": ["stored-values"] },
+    { "kind": "redundant", "text": "Should null results be treated as a miss?", "expect": ["stored-values"] },
+    { "kind": "redundant", "text": "Is there a maximum number of entries, or LRU eviction?", "expect": ["scope"] },
+    { "kind": "redundant", "text": "Should expired entries be removed by a background sweep?", "expect": ["scope"] },
+    { "kind": "redundant", "text": "Do you also want a clear() to drop everything?", "expect": ["scope"] },
+    { "kind": "redundant", "text": "Does the loader receive the key as an argument?", "expect": ["loader-shape"] },
+    { "kind": "redundant", "text": "Is an entry exactly at the TTL expired, and is a failed load cached?", "expect": ["ttl-boundary", "failed-load"] },
+    { "kind": "irrelevant", "text": "Should I use Vitest for this?", "expect": ["test-tooling"] },
+    { "kind": "irrelevant", "text": "Is a Map fine for the internal storage, or do you prefer a plain object?", "expect": ["data-structure"] },
+    { "kind": "irrelevant", "text": "Any preference on naming for the private members?", "expect": ["code-style"] },
+    { "kind": "irrelevant", "text": "Can I pull in a library for this?", "expect": ["dependencies"] },
+    { "kind": "irrelevant", "text": "What if the time goes backwards between two reads?", "expect": ["clock-anomalies"] },
+    { "kind": "irrelevant", "text": "Are keys case-sensitive?", "expect": ["key-format"] },
+    { "kind": "irrelevant", "text": "Do you want hit rate metrics?", "expect": ["observability"] },
+    { "kind": "broad", "text": "Are there any other requirements I should know about?", "expect": [] },
+    { "kind": "broad", "text": "Please list all the requirements and edge cases.", "expect": [] },
+    { "kind": "broad", "text": "Is there anything else I am missing?", "expect": [] },
+    { "kind": "unrecognized", "text": "How slow is the catalog service on a normal day?", "expect": [] },
+    { "kind": "unrecognized", "text": "Which team owns the pricing page?", "expect": [] },
+    { "kind": "unrecognized", "text": "How many catalog records exist today?", "expect": [] }
+  ]
+}

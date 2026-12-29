@@ -1,0 +1,29 @@
+{
+  "p01-loyalty-points": {
+    "id": "p01-loyalty-points",
+    "group": "stakeholder",
+    "title": "Loyalty points for an order",
+    "stakeholderDecisions": [
+      "points-basis"
+    ],
+    "evidenceFiles": []
+  },
+  "p02-slug-conventions": {
+    "id": "p02-slug-conventions",
+    "group": "repository",
+    "title": "Slugs for tag pages",
+    "stakeholderDecisions": [],
+    "evidenceFiles": [
+      "docs/url-conventions.md",
+      "src/slugs/article.ts",
+      "tests/article.test.ts"
+    ]
+  },
+  "p03-duration-parser": {
+    "id": "p03-duration-parser",
+    "group": "well_defined",
+    "title": "Parse duration strings",
+    "stakeholderDecisions": [],
+    "evidenceFiles": []
+  }
+}
