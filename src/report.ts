@@ -34,12 +34,16 @@ function dataSection(runs: RunRecord[]): string {
 </section>`;
 }
 
+/** The article sections, without the page shell. Also used by the tabbed site (src/site/build.ts). */
+export function articleBody(runs: RunRecord[]): string {
+  return runs.length === 0
+    ? `<header class="hero"><h1>All tests passed. Is the code correct?</h1><p class="lead">No runs yet. Start with <code>npm run bench</code>.</p></header>`
+    : [hero(runs), howItWorks(), everyRun(runs), otherReadings(runs), bugs(runs), guardrails(runs), modelsCompared(runs), takeaways(), dataSection(runs)].join('\n');
+}
+
 export function writeReport(): string {
   const runs = loadRuns();
-  const body =
-    runs.length === 0
-      ? `<header class="hero"><h1>All tests passed. Is the code correct?</h1><p class="lead">No runs yet. Start with <code>npm run bench</code>.</p></header>`
-      : [hero(runs), howItWorks(), everyRun(runs), otherReadings(runs), bugs(runs), guardrails(runs), modelsCompared(runs), takeaways(), dataSection(runs)].join('\n');
+  const body = articleBody(runs);
 
   const html = `<!doctype html>
 <html lang="en">

@@ -22,14 +22,28 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Use the dashboard as the home page
+      - name: Use the tabbed site as the home page (built by `npm run site`, committed)
         run: |
           mkdir _site
-          cp results/dashboard.html _site/index.html
-      - name: Add the SkillLab (v2) dashboard at /skilllab/
+          cp results/site/index.html _site/index.html
+      - name: Add the detailed explorer at /explorer/
+        run: |
+          mkdir _site/explorer
+          cp results/skilllab/explorer/index.html _site/explorer/index.html
+      - name: Keep old /skilllab/ links working (redirect to the tab)
         run: |
           mkdir _site/skilllab
-          cp results/skilllab/main-2026-12-29-db65980d/dashboard.html _site/skilllab/index.html
+          cat > _site/skilllab/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=../#clarification-skill">
+          <title>AgentTrust</title>
+          </head>
+          <body><p>This page moved. <a href="../#clarification-skill">Open the clarification skill tab</a>.</p></body>
+          </html>
+          HTML
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
