@@ -59,7 +59,7 @@ Article 01 found that green tests mostly hide the agent's *reading* of an unclea
 
 > Does a versioned "clarify the requirements first" skill make the code match what the business wanted? And can a change to that skill be tested like code?
 
-**Result (2026-12-29, 240 sessions, `claude-sonnet-5-6`, $34.05): close to no effect.** Code matched the intended behavior in 59/60 sessions with no instruction, 59/60 with one extra sentence, 60/60 with skill v1 and 60/60 with skill v2. The agent already asked the needed question in 26 of 30 unclear sessions with no instruction, and never asked when the ticket or the repository was clear. The difference rests on one ticket. Full numbers and limits: [`agenttrust-skilllab-report.md`](agenttrust-skilllab-report.md) and [`results/skilllab/main-2026-12-29-db65980d/`](results/skilllab/main-2026-12-29-db65980d).
+**Result (2026-12-29, 240 sessions, `claude-sonnet-5-6`, $34.05): close to no effect.** Code matched the intended behavior in 59/60 sessions with no instruction, 59/60 with one extra sentence, 60/60 with skill v1 and 60/60 with skill v2. The agent already asked the needed question in 26 of 30 unclear sessions with no instruction, and never asked when the ticket or the repository was clear. The difference rests on one ticket. Full numbers and limits: [`agenttrust-skilllab-report.md`](agenttrust-skilllab-report.md) and [`results/skilllab/main-2026-12-29-db65980d/`](results/skilllab/main-2026-12-29-db65980d). Each experiment folder keeps one `run.json` per session; the other per-session files are in its `runs-artifacts.tar.gz`.
 
 | Part | Where |
 | --- | --- |

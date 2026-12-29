@@ -57,7 +57,7 @@ function runTool(mode: EvaluatorMode, dir: string, script: string, args: string[
       '--network', 'none',
       '--read-only', '--tmpfs', '/tmp:rw,size=256m',
       // Vite needs scratch space next to its packages. It lives in memory and dies with the container.
-      ...['.vite-temp', '.vite', '.vitest'].flatMap((name) => ['--tmpfs', `/lab/node_modules/${name}:rw,size=64m`]),
+      ...['.vite-temp', '.vite', '.vitest'].flatMap((name) => ['--tmpfs', `/lab/node_modules/${name}:rw,size=64m,mode=1777`]),
       '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
       '--pids-limit', '256', '--memory', '1g', '--cpus', '1',
       ...user,

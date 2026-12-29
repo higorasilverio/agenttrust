@@ -28,3 +28,6 @@ Thumbs.db
 results/skilllab/*/runs/*/trace-*.jsonl
 results/skilllab/*/.lock
 results/skilllab/test-*/
+# Per-run artifacts other than run.json are packed in runs-artifacts.tar.gz (one per experiment).
+results/skilllab/*/runs/*/*
+!results/skilllab/*/runs/*/run.json

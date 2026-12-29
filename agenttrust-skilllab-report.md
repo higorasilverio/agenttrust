@@ -264,7 +264,7 @@ npm run skilllab:resume -- --experiment <id> --max-cost-usd <cap>
 
 Paths:
 - Protocol and data: `results/skilllab/main-2026-12-29-db65980d/{manifest.json,schedule.json,summary.json,results.csv,public-data.json}`
-- Per-run records: `results/skilllab/main-2026-12-29-db65980d/runs/<run-id>/` (run.json, grading.json, questions.json, prompt.txt, final code; raw traces stay local and are git-ignored)
+- Per-run records: `results/skilllab/main-2026-12-29-db65980d/runs/<run-id>/run.json`. The other per-run files (grading.json, questions.json, prompt.txt, final code, per-call code copies) are packed in `results/skilllab/main-2026-12-29-db65980d/runs-artifacts.tar.gz`. Unpack it inside the experiment folder (`tar -xzf runs-artifacts.tar.gz`) before `skilllab:report`, so the rebuilt dashboard can show the final code. Raw traces stay local and are git-ignored.
 - Dashboard: `results/skilllab/main-2026-12-29-db65980d/dashboard.html` (static, opens from disk)
 - Comparison: `results/skilllab/main-2026-12-29-db65980d/comparison-v1-v2/`
 - Skills: `skills/clarify-requirements/{v1,v2}/SKILL.md`; scenarios: `evals/skilllab/{pilot,main}/`
